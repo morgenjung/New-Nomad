@@ -104,7 +104,8 @@ const {
   .tour-dots li:nth-child(2n) .tour-dot::before { animation-delay: .9s; }
   .tour-dots li:nth-child(3n) .tour-dot::before { animation-delay: 1.6s; }
   @keyframes tour-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
-  .tour-dot:hover { transform: scale(1.1); }
+  @media (hover: hover) and (pointer: fine) { .tour-dot:hover { transform: scale(1.1); } }
+  .tour-dot:active { transform: scale(.94); }
   .tour-dot[aria-expanded="true"] { background: var(--ink); color: #fff; }
   .tour-dot[aria-expanded="true"] svg { transform: rotate(45deg); }
   .tour-dot[aria-expanded="true"]::before { animation: none; opacity: 0; }

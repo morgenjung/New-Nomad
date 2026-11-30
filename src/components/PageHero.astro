@@ -29,7 +29,7 @@ const { eyebrow, title, lead, crumbs = [] } = Astro.props;
   .page-hero { background: var(--ink); color: #fff; padding: clamp(130px, 17vw, 220px) 0 clamp(56px, 8vw, 110px); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
   .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 clamp(28px, 4vw, 56px); padding: 0; font-size: 14px; color: rgba(255,255,255,.55); }
   .crumbs li + li::before { content: '/'; margin-right: 10px; opacity: .5; }
-  .crumbs a { text-decoration: none; }
+  .crumbs a { text-decoration: none; display: inline-block; padding: 12px 0; margin: -12px 0; }
   .crumbs a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .crumbs [aria-current] { color: rgba(255,255,255,.85); }
   .eyebrow { color: var(--accent); margin-bottom: 20px; }
