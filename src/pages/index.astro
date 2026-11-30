@@ -7,15 +7,15 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
 const mail = (subject: string) => `mailto:${business.email}?subject=${encodeURIComponent(subject)}`;
 
 const bases = [
-  { id: 'n7', name: 'N°7', meta: 'Sprinter 4×4 · 7 m', tag: 'Mehr Raum', text: 'Mehr Länge schafft mehr Möglichkeiten. Der 7-Meter-Sprinter bietet Raum für einen großzügigen Wohnbereich und mehr Stauraum, ohne auf die Fähigkeiten des 4×4 zu verzichten.' },
-  { id: 'n6', name: 'N°6', meta: 'Sprinter 4×4 · 6 m', tag: 'Kompakt', text: 'Wendiger, kompakter, kompromisslos mobil. Der 6-Meter-Sprinter passt durch enge Straßen und Städte und nimmt auch den spontanen Abstecher abseits der Route mit.' },
-  { id: 'eigen', name: 'Eigenes Fahrzeug', meta: 'Du bringst die Basis mit', tag: 'Individuell', text: 'Du hast schon ein Fahrzeug oder ein anderes Modell im Kopf? Wir schauen es uns gemeinsam an und sagen dir offen, was sich daraus machen lässt.' },
+  { id: 'n7', kind: 'serie', name: 'N°7', meta: 'Sprinter 4×4 · 7 m', tag: 'Serie', text: 'Mehr Länge schafft mehr Möglichkeiten. Der 7-Meter-Sprinter bietet Raum für einen großzügigen Wohnbereich und mehr Stauraum, ohne auf die Fähigkeiten des 4×4 zu verzichten.' },
+  { id: 'n6', kind: 'serie', name: 'N°6', meta: 'Sprinter 4×4 · 6 m', tag: 'Serie', text: 'Wendiger, kompakter, kompromisslos mobil. Der 6-Meter-Sprinter passt durch enge Straßen und Städte und nimmt auch den spontanen Abstecher abseits der Route mit.' },
+  { id: 'one', kind: 'one', name: 'N° ONE', meta: 'Individualausbau · Einzelstück', tag: 'Einzelstück', text: 'ONE steht für eins: ein Fahrzeug, das es so nur einmal gibt. Grundriss, Materialien und Technik planen wir gemeinsam mit dir von Grund auf, auf deiner Wunschbasis.' },
 ];
 
 const modules = [
-  { group: 'Interior', hint: 'Planung und Gestaltung', items: ['Innenraumgestaltung', 'Raumkonzept', 'Ausbauplanung', '3D-Planung & Visualisierung'] },
-  { group: 'Ausbau', hint: 'Möbel und Technik', items: ['Individueller Innenausbau', 'Fenster & Dachluken', 'Belüftung & Klimatisierung', 'Heizung & Sanitär', 'Elektrik & Licht'] },
-  { group: 'Exterior', hint: 'Alles für draußen', items: ['Dachträger', 'Heckträger', 'Seiten- & Heckleiter', 'Ersatzradhalter', 'Außenbeleuchtung'] },
+  { group: 'Interior', only: 'one', hint: 'Planung und Gestaltung', items: ['Innenraumgestaltung', 'Raumkonzept', 'Ausbauplanung', '3D-Planung & Visualisierung'] },
+  { group: 'Ausbau', only: 'one', hint: 'Möbel und Technik', items: ['Individueller Innenausbau', 'Fenster & Dachluken', 'Belüftung & Klimatisierung', 'Heizung & Sanitär', 'Elektrik & Licht'] },
+  { group: 'Exterior', only: '', hint: 'Alles für draußen', items: ['Dachträger', 'Heckträger', 'Seiten- & Heckleiter', 'Ersatzradhalter', 'Außenbeleuchtung'] },
 ];
 
 const chapters = [
@@ -42,7 +42,7 @@ const features = [
 ];
 
 const services = [
-  { title: 'Die Basis', text: 'Sprinter mit 6 oder 7 Metern, 4×4 oder individuell konfiguriert. Wir suchen das Fahrzeug, das zu deiner Art zu reisen passt.' },
+  { title: 'Die Basis', text: 'Sprinter mit 6 oder 7 Metern, 4×4 oder individuell konfiguriert. Beim N° ONE suchen wir das Fahrzeug, das zu deiner Art zu reisen passt.' },
   { title: 'Interior', text: 'Raumkonzept, Ausbauplanung und 3D-Visualisierung. Du siehst deinen Van, bevor wir anfangen zu bauen.' },
   { title: 'Ausbau', text: 'Innenausbau, Fenster und Dachluken, Heizung, Sanitär, Elektrik und Licht. Alles aus einer Hand.' },
   { title: 'Exterior', text: 'Dach- und Heckträger, Leitern, Ersatzradhalter und Beleuchtung für draußen.' },
@@ -56,9 +56,10 @@ const steps = [
 ];
 
 const faq = [
-  { q: 'Was kostet ein individuell ausgebautes Expeditionsmobil?', a: 'Das hängt vor allem vom Fahrzeug, der Technik und den Materialien ab. Eine ehrliche Zahl gibt es deshalb erst nach einem Gespräch. Danach bekommst du ein Konzept mit einem klaren Kostenrahmen.' },
-  { q: 'Welche Fahrzeuge baut ihr aus?', a: 'Vor allem Mercedes Sprinter mit 6 oder 7 Metern, gern als 4×4. Wenn du ein anderes Fahrzeug im Kopf hast, sprich uns einfach an.' },
-  { q: 'Kann ich mein eigenes Fahrzeug mitbringen?', a: 'Ja. Wir schauen es uns gemeinsam an und sagen dir offen, ob es zu deinem Vorhaben passt. Wenn du noch keins hast, helfen wir dir bei der Suche.' },
+  { q: 'Was ist der Unterschied zwischen N°6, N°7 und N° ONE?', a: 'N°6 und N°7 sind unsere beiden Serienmodelle auf Sprinter 4×4, mit 6 und mit 7 Metern. Grundriss und Ausbau sind erprobt und stehen fest. Der N° ONE ist ein Individualausbau: Wir planen ihn gemeinsam mit dir von Grund auf, und es gibt ihn nur einmal.' },
+  { q: 'Was kostet ein Nomad?', a: 'Bei N°6 und N°7 nennen wir dir den Preis auf Anfrage. Beim N° ONE hängt er vom Fahrzeug, der Technik und den Materialien ab. Eine ehrliche Zahl gibt es deshalb erst nach einem Gespräch, dann aber mit einem klaren Kostenrahmen.' },
+  { q: 'Welche Fahrzeuge baut ihr aus?', a: 'Unsere Serienmodelle bauen wir auf Mercedes Sprinter 4×4. Beim N° ONE sind wir offener. Wenn du ein anderes Fahrzeug im Kopf hast, sprich uns einfach an.' },
+  { q: 'Kann ich mein eigenes Fahrzeug mitbringen?', a: 'Ja, das ist dann ein N° ONE. Wir schauen uns dein Fahrzeug gemeinsam an und sagen dir offen, ob es zu deinem Vorhaben passt. Wenn du noch keins hast, helfen wir dir bei der Suche.' },
   { q: 'Wo ist eure Werkstatt?', a: `In Braunschweig, ${business.street}. Die meisten kommen aus der Region zwischen Hannover, Wolfsburg und Magdeburg zu uns. Wer von weiter weg kommt, ist genauso willkommen.` },
   { q: 'Kann ich bei euch auch selbst an meinem Van schrauben?', a: 'Ja, du kannst unsere Werkstatt tageweise mieten. Es gibt vier Pakete, vom Platz mit Strom und Lagerfläche bis zur Halle mit einer Stunde Support.' },
 ];
@@ -71,7 +72,7 @@ const faqSchema = {
 ---
 <Base
   title="Expeditionsmobil & Fernreisemobil Ausbau in Braunschweig | New Nomad"
-  description="New Nomad baut Fernreise- und Expeditionsmobile auf Sprinter 4×4. Jedes einzeln geplant und gefertigt in Braunschweig. Erzähl uns von deinem Van."
+  description="New Nomad baut Fernreise- und Expeditionsmobile in Braunschweig: die Serienmodelle N°6 und N°7 auf Sprinter 4×4 und den N° ONE als individuelles Einzelstück."
   schema={[faqSchema]}
 >
   <!-- HERO -->
@@ -86,7 +87,7 @@ const faqSchema = {
         <span class="line"><span data-hero-line>Expeditionsmobile,</span></span>
         <span class="line"><span data-hero-line>individuell gebaut.</span></span>
       </h1>
-      <p class="hero-sub">Wir bauen Fernreisemobile auf Sprinter 4×4. Jedes einzeln, in unserer Werkstatt in Braunschweig.</p>
+      <p class="hero-sub">Zwei Serienmodelle auf Sprinter 4×4 und der N° ONE als Einzelstück. Alle gebaut in unserer Werkstatt in Braunschweig.</p>
       <div class="hero-actions">
         <a class="btn btn--light" href="#anfrage">Projekt anfragen <Arrow /></a>
         <a class="btn btn--ghost" href="#nomads">Nomads ansehen</a>
@@ -137,9 +138,9 @@ const faqSchema = {
     <div class="section-head">
       <div>
         <p class="eyebrow" data-reveal>Unsere Nomads</p>
-        <h2 data-reveal>Stell dir deinen<br />Nomad zusammen.</h2>
+        <h2 data-reveal>Zwei in Serie.<br />Einer nur für dich.</h2>
       </div>
-      <p class="section-note" data-reveal>Wähle eine Basis und die Bausteine, die du brauchst. Deine Auswahl schickst du uns mit einem Klick.</p>
+      <p class="section-note" data-reveal>N°6 und N°7 sind fertig entwickelt. Der N° ONE entsteht nach deinen Vorstellungen. Wähle aus und schick uns deine Anfrage mit einem Klick.</p>
     </div>
 
     <form class="config" data-config>
@@ -167,13 +168,25 @@ const faqSchema = {
 
       <div class="config-steps">
         <fieldset>
-          <legend><span class="num">01</span> Basis wählen</legend>
+          <legend><span class="num">01</span> Modell wählen</legend>
           <div class="base-list">
-            {bases.map((b, i) => (
+            <p class="base-group">Serienmodelle <span>erprobt und fertig entwickelt</span></p>
+            {bases.filter((b) => b.kind === 'serie').map((b, i) => (
               <label class="base">
-                <input type="radio" name="basis" value={b.id} data-name={b.name} data-meta={b.meta} checked={i === 0} />
+                <input type="radio" name="basis" value={b.id} data-kind={b.kind} data-name={b.name} data-meta={b.meta} checked={i === 0} />
                 <span class="base-head">
-                  <span class="base-num">0{i + 1}</span>
+                  <span class="base-title"><strong>{b.name}</strong><em>{b.meta}</em></span>
+                  <span class="base-tag">{b.tag}</span>
+                  <span class="base-check" aria-hidden="true"></span>
+                </span>
+                <span class="base-text">{b.text}</span>
+              </label>
+            ))}
+            <p class="base-group">Individualausbau <span>gibt es nur einmal</span></p>
+            {bases.filter((b) => b.kind === 'one').map((b) => (
+              <label class="base base--one">
+                <input type="radio" name="basis" value={b.id} data-kind={b.kind} data-name={b.name} data-meta={b.meta} />
+                <span class="base-head">
                   <span class="base-title"><strong>{b.name}</strong><em>{b.meta}</em></span>
                   <span class="base-tag">{b.tag}</span>
                   <span class="base-check" aria-hidden="true"></span>
@@ -185,9 +198,10 @@ const faqSchema = {
         </fieldset>
 
         <fieldset>
-          <legend><span class="num">02</span> Bausteine wählen <small>optional</small></legend>
+          <legend><span class="num">02</span> <span data-out="step2">Zubehör wählen</span> <small>optional</small></legend>
+          <p class="step-note" data-out="step2-note">Grundriss und Ausbau stehen beim Serienmodell fest. Zubehör für außen kannst du dazu wählen.</p>
           {modules.map((m) => (
-            <div class="mod-group">
+            <div class="mod-group" data-only={m.only} hidden={m.only === 'one'}>
               <p class="mod-title">{m.group} <span>{m.hint}</span></p>
               <div class="chips">
                 {m.items.map((item) => (
@@ -201,9 +215,9 @@ const faqSchema = {
         <div class="config-summary">
           <div>
             <p class="eyebrow">Deine Auswahl</p>
-            <p class="summary-line" aria-live="polite"><strong data-out="sum-name">{bases[0].name}</strong> <span data-out="sum-mods">noch keine Bausteine gewählt</span></p>
+            <p class="summary-line" aria-live="polite"><strong data-out="sum-name">{bases[0].name}</strong> <span data-out="sum-mods">Serienmodell</span></p>
           </div>
-          <a class="btn btn--dark" data-config-send href={mail('Anfrage Nomad')}>Auswahl anfragen <Arrow /></a>
+          <a class="btn btn--dark" data-config-send href={mail('Anfrage N°7')}>Auswahl anfragen <Arrow /></a>
           <p class="summary-note">Öffnet eine E-Mail mit deiner Auswahl. Unverbindlich. Den Preis besprechen wir persönlich.</p>
         </div>
       </div>
@@ -239,7 +253,7 @@ const faqSchema = {
         <p class="eyebrow" data-reveal>Leistungen</p>
         <h2 data-reveal>Vom Fahrzeug<br />zum Fernreisemobil.</h2>
       </div>
-      <p class="section-note" data-reveal>Du kannst alles bei uns machen lassen oder nur einen Teil davon.</p>
+      <p class="section-note" data-reveal>Das alles steckt in jedem Nomad. Beim N° ONE entscheidest du über jeden Punkt mit.</p>
     </div>
     <div class="service-grid" data-stagger>
       {services.map((s, i) => (
@@ -379,19 +393,30 @@ const faqSchema = {
     let view = 'aussen';
     const render = () => {
       const base = form.querySelector<HTMLInputElement>('input[name="basis"]:checked')!;
+      const isOne = base.dataset.kind === 'one';
+      form.querySelectorAll<HTMLElement>('[data-only]').forEach((g) => {
+        const show = g.dataset.only !== 'one' || isOne;
+        g.hidden = !show;
+        if (!show) g.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
+      });
+      out('step2').forEach((el) => (el.textContent = isOne ? 'Bausteine wählen' : 'Zubehör wählen'));
+      out('step2-note').forEach((el) => (el.textContent = isOne ? 'Beim N° ONE ist alles offen. Wähle, was dir wichtig ist. Den Rest klären wir im Gespräch.' : 'Grundriss und Ausbau stehen beim Serienmodell fest. Zubehör für außen kannst du dazu wählen.'));
       const mods = [...form.querySelectorAll<HTMLInputElement>('input[name="modul"]:checked')];
       form.querySelectorAll<HTMLElement>('[data-stage]').forEach((el) => { el.hidden = !(view === 'aussen' && el.dataset.stage === base.value); });
       form.querySelectorAll<HTMLElement>('[data-stage-plan]').forEach((el) => { el.hidden = !(view === 'plan' && el.dataset.stagePlan === base.value); });
       out('name').forEach((el) => (el.textContent = base.dataset.name!));
       out('meta').forEach((el) => (el.textContent = base.dataset.meta!));
       out('sum-name').forEach((el) => (el.textContent = base.dataset.name!));
-      out('sum-mods').forEach((el) => (el.textContent = mods.length === 0 ? 'noch keine Bausteine gewählt' : mods.length === 1 ? 'mit 1 Baustein' : `mit ${mods.length} Bausteinen`));
+      const kind = isOne ? 'Einzelstück' : 'Serienmodell';
+      const word = isOne ? ['Baustein', 'Bausteinen'] : ['Zubehör', 'Zubehörteilen'];
+      out('sum-mods').forEach((el) => (el.textContent = mods.length === 0 ? kind : `${kind} mit ${mods.length} ${mods.length === 1 ? word[0] : word[1]}`));
       const groups: Record<string, string[]> = {};
       mods.forEach((m) => (groups[m.dataset.group!] ||= []).push(m.value));
       const lines = [
         'Hallo New Nomad,', '',
-        'ich interessiere mich für diesen Ausbau:', '',
-        `Basis: ${base.dataset.name} (${base.dataset.meta})`,
+        isOne ? 'ich interessiere mich für einen N° ONE, also einen individuellen Ausbau:' : `ich interessiere mich für das Serienmodell ${base.dataset.name}:`, '',
+        `Modell: ${base.dataset.name} (${base.dataset.meta})`,
+        ...(isOne ? ['Mein Fahrzeug oder Wunschfahrzeug:'] : []),
         ...Object.entries(groups).map(([g, items]) => `${g}: ${items.join(', ')}`),
         '', 'Wohin ich reisen will:', '', 'Wann es losgehen soll:', '',
       ];
@@ -474,6 +499,13 @@ const faqSchema = {
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .base-list { display: grid; gap: 10px; }
+  .base-group { margin: 14px 0 2px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .base-group:first-child { margin-top: 0; }
+  .base-group span { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-soft); margin-left: 8px; font-size: 14px; }
+  .base--one { border-style: dashed; border-color: var(--accent); }
+  .base--one .base-tag { background: var(--accent); color: #fff; padding: 5px 10px; border-radius: 999px; }
+  .base--one:has(input:checked) { border-style: solid; }
+  .step-note { margin: -8px 0 18px; font-size: 15px; color: var(--ink-soft); max-width: 52ch; }
   .base { display: block; border: 1.5px solid var(--stone-dark); border-radius: var(--radius-l); padding: 18px 20px; cursor: pointer; transition: border-color .25s, background .25s; }
   .base:hover { border-color: var(--ink-soft); }
   .base input { position: absolute; opacity: 0; pointer-events: none; }
@@ -484,7 +516,7 @@ const faqSchema = {
   .base-title em { font-style: normal; font-size: 14px; color: var(--ink-soft); }
   .base-tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
   .base-check { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--stone-dark); flex: none; position: relative; }
-  .base-text { display: none; color: var(--ink-soft); margin: 14px 0 2px 48px; max-width: 52ch; }
+  .base-text { display: none; color: var(--ink-soft); margin: 14px 0 2px; max-width: 56ch; }
   .base:has(input:checked) { border-color: var(--ink); background: #fff; box-shadow: 0 10px 40px rgba(22,22,20,.07); }
   .base:has(input:checked) .base-num { background: var(--ink); border-color: var(--ink); color: #fff; }
   .base:has(input:checked) .base-check { background: var(--ink); border-color: var(--ink); }
@@ -618,7 +650,6 @@ const faqSchema = {
     .config-summary { grid-template-columns: 1fr; }
     .config-summary .btn { justify-content: center; }
     .base-text { margin-left: 0; }
-    .base-tag { display: none; }
     .chapters:not([hidden]) { display: none; }
     .ghost { display: none; }
     .features { min-height: 0; }
