@@ -95,6 +95,12 @@ const contactPage = { '@context': 'https://schema.org', '@type': 'ContactPage', 
         if (!box.value) box.value = `Es geht um: ${thema.slice(0, 80)}\n\n`;
       }
     }
+    // Packliste aus „Ich packe meinen Nomad“ übernehmen (liegt nur im Browser, wird danach gelöscht)
+    try {
+      const liste = sessionStorage.getItem('nn-packliste');
+      const box = form.querySelector<HTMLTextAreaElement>('textarea')!;
+      if (liste && !box.value) { box.value = liste.slice(0, 1500); sessionStorage.removeItem('nn-packliste'); }
+    } catch { /* ohne Speicher bleibt das Feld leer */ }
     const fehler = params.get('fehler');
     const out = form.querySelector<HTMLElement>('[data-form-error]')!;
     if (fehler) {

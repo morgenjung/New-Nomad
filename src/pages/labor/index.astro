@@ -1,10 +1,12 @@
 ---
 // Labor: Ideen für neue Abschnitte, zum Ansehen und Aussuchen. Nicht für Google (noindex, nicht in der Sitemap).
 // Jede Idee steht für sich. Was gefällt, wandert als eigener Baustein auf die passende Seite.
-import Base from '../layouts/Base.astro';
-import Arrow from '../components/Arrow.astro';
-import { leistungen, leistungPath } from '../data/leistungen';
-import { nomads, nomadPath } from '../data/nomads';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import LaborGefuehl from '../../components/LaborGefuehl.astro';
+import LaborKoffer from '../../components/LaborKoffer.astro';
+import { leistungen, leistungPath } from '../../data/leistungen';
+import { nomads, nomadPath } from '../../data/nomads';
 
 // Idee 1: ein Tag unterwegs
 const tag = [
@@ -41,9 +43,14 @@ const one = nomads.find((n) => n.id === 'one')!;
 <Base title="Labor: Ideen für neue Abschnitte | New Nomad" description="Entwürfe für neue Abschnitte der New Nomad Webseite." noindex>
   <header class="lab-intro wrap">
     <p class="eyebrow">Labor · nur zum Ansehen</p>
-    <h1>Vier Ideen für neue Abschnitte.</h1>
-    <p>Jede Idee steht für sich und nutzt Texte, die es auf der Seite schon gibt. Sag einfach, welche dir gefallen, dann baue ich sie auf der passenden Seite ein.</p>
+    <h1>Zehn Ideen für neue Abschnitte.</h1>
+    <p>Oben stehen die Packliste und fünf neue Ideen rund um Reisen, Freiheit und Abenteuer, darunter die vier aus der ersten Runde. Sag einfach, welche dir gefallen, dann baue ich sie auf der passenden Seite ein.</p>
   </header>
+
+  <p class="lab-label wrap"><strong>Neu</strong> Die Seite als Reise: Video-Hero, eine Route von Braunschweig zum Nordkap durch alle Abschnitte und das Ausbau-Tagebuch. <a class="link" href="/labor/reise/">Zur Reise-Seite</a></p>
+
+  <LaborKoffer />
+  <LaborGefuehl />
 
   <!-- IDEE 1 -->
   <p class="lab-label wrap"><strong>Idee 1</strong> Ein Tag unterwegs. Die Uhr läuft beim Scrollen von morgens bis nachts, die Farbe wandert mit. Passt auf die Startseite oder die Modellseiten.</p>

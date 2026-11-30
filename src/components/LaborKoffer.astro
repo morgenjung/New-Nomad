@@ -1,0 +1,178 @@
+---
+// Labor, Idee 10: „Ich packe meinen Nomad und nehme mit …“
+// Der Besucher tippt an, wer und was mitkommt. Daraus entsteht eine Liste mit Themen fürs Gespräch,
+// die mit einem Klick als Vorauswahl ins Anfrage-Formular wandert (über sessionStorage, nichts in der Adresse).
+// Die Hinweise sind Gesprächsthemen, keine festen Zusagen. Levent kann sie in dieser Datei anpassen.
+import Arrow from './Arrow.astro';
+
+const gruppen = [
+  { id: 'wer', frage: 'Wer kommt mit?', wahl: [
+    { t: 'Ich allein' },
+    { t: 'Wir zu zweit' },
+    { t: 'Kinder', h: 'Schlaf- und Sitzplätze für alle' },
+    { t: 'Hund', h: 'Ein fester Platz für den Hund und die Außendusche für die Pfoten' },
+  ] },
+  { id: 'was', frage: 'Was muss mit?', wahl: [
+    { t: 'Fahrräder', h: 'Heckträger oder Stauraum unter dem Bett' },
+    { t: 'Surfbrett oder SUP', h: 'Dachträger und Außendusche' },
+    { t: 'Ski und Snowboard', h: 'Ein Platz für nasse Ausrüstung' },
+    { t: 'Kletterzeug', h: 'Stauraum, an den du von außen kommst' },
+    { t: 'Kamera und Drohne', h: 'Ladeplätze und sichere Fächer' },
+    { t: 'Laptop zum Arbeiten', h: 'Strom für den Arbeitstag und ein Platz zum Sitzen' },
+    { t: 'Gute Kaffeemaschine', h: 'Strom, der auch für die Siebträger reicht' },
+  ] },
+  { id: 'wohin', frage: 'Wohin zieht es dich?', wahl: [
+    { t: 'In den Norden', h: 'Heizung und Dämmung' },
+    { t: 'Ans Meer im Süden', h: 'Belüftung und Schatten' },
+    { t: 'In die Berge', h: 'Allrad und Bodenfreiheit' },
+    { t: 'In die Wüste', h: 'Wasservorrat, Belüftung und Bergematerial' },
+    { t: 'Weiß ich noch nicht' },
+  ] },
+  { id: 'wann', frage: 'Wann bist du unterwegs?', wahl: [
+    { t: 'Im Sommer' },
+    { t: 'Im Winter', h: 'Wasser und Heizung, die Frost aushalten' },
+    { t: 'Das ganze Jahr', h: 'Ein Ausbau für Frost genauso wie für vierzig Grad' },
+  ] },
+  { id: 'dauer', frage: 'Wie lange am Stück?', wahl: [
+    { t: 'Wochenenden' },
+    { t: 'Ein paar Wochen' },
+    { t: 'Monate', h: 'Mehr Stauraum und mehr Autarkie' },
+  ] },
+];
+---
+<p class="lab-label wrap"><strong>Neu · Idee 10</strong> Ich packe meinen Nomad. Der Besucher tippt an, wer und was mitkommt. Daraus entsteht eine Liste fürs Gespräch, die mit der Anfrage bei dir ankommt. Für die Seite N° ONE oder die Startseite.</p>
+<section class="pack" data-pack>
+  <div class="wrap pack-grid">
+    <div class="pack-main">
+      <p class="eyebrow" data-reveal>Jeder N° ONE fängt mit einer Packliste an</p>
+      <h2 data-reveal>Ich packe meinen Nomad und nehme mit …</h2>
+      {gruppen.map((g) => (
+        <fieldset class="pack-group" data-pack-group={g.frage}>
+          <legend>{g.frage}</legend>
+          <div class="pack-chips">
+            {g.wahl.map((w) => (
+              <button type="button" class="pchip" aria-pressed="false" data-pack-chip data-hint={w.h}>
+                <span class="pchip-plus" aria-hidden="true"></span>{w.t}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </div>
+
+    <aside class="pack-side" aria-live="polite">
+      <div class="pack-case">
+        <p class="pack-count"><strong data-pack-count>0</strong> <span data-pack-count-text>Dinge im Gepäck</span></p>
+        <p class="pack-empty" data-pack-empty>Noch ist alles leer. Tipp links an, was mitkommt.</p>
+        <ul class="pack-tags" data-pack-tags></ul>
+        <div class="pack-hints" data-pack-hints-box hidden>
+          <p>Darüber sprechen wir dann:</p>
+          <ul data-pack-hints></ul>
+        </div>
+        <a class="btn btn--light" href="/kontakt/?thema=N° ONE" data-pack-send>Mit dieser Packliste anfragen <Arrow /></a>
+        <p class="pack-note">Deine Auswahl steht dann schon in der Nachricht. Du kannst sie dort noch ändern.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const pack = document.querySelector<HTMLElement>('[data-pack]');
+  if (pack) {
+    pack.classList.add('is-js');
+    const tags = pack.querySelector<HTMLElement>('[data-pack-tags]')!;
+    const hints = pack.querySelector<HTMLElement>('[data-pack-hints]')!;
+    const hintsBox = pack.querySelector<HTMLElement>('[data-pack-hints-box]')!;
+    const empty = pack.querySelector<HTMLElement>('[data-pack-empty]')!;
+    const count = pack.querySelector<HTMLElement>('[data-pack-count]')!;
+    const countText = pack.querySelector<HTMLElement>('[data-pack-count-text]')!;
+    const groups = [...pack.querySelectorAll<HTMLElement>('[data-pack-group]')];
+    const label = (b: HTMLElement) => b.textContent!.trim();
+
+    const render = (added?: string) => {
+      const chosen = [...pack.querySelectorAll<HTMLElement>('[data-pack-chip][aria-pressed="true"]')];
+      count.textContent = String(chosen.length);
+      countText.textContent = chosen.length === 1 ? 'Sache im Gepäck' : 'Dinge im Gepäck';
+      empty.hidden = chosen.length > 0;
+      tags.replaceChildren(...chosen.map((b) => {
+        const li = document.createElement('li');
+        li.textContent = label(b);
+        if (label(b) === added) li.className = 'is-new';
+        return li;
+      }));
+      const list = [...new Set(chosen.map((b) => b.dataset.hint).filter(Boolean))] as string[];
+      hintsBox.hidden = list.length === 0;
+      hints.replaceChildren(...list.map((h) => { const li = document.createElement('li'); li.textContent = h; return li; }));
+    };
+
+    pack.querySelectorAll<HTMLButtonElement>('[data-pack-chip]').forEach((b) => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      render(on ? label(b) : undefined);
+    }));
+
+    // Auswahl als Text für das Anfrage-Formular merken. Bleibt im Browser, nichts davon steht in der Adresse.
+    pack.querySelector('[data-pack-send]')!.addEventListener('click', () => {
+      const lines = groups.map((g) => {
+        const picked = [...g.querySelectorAll<HTMLElement>('[aria-pressed="true"]')].map(label);
+        return picked.length ? `${g.dataset.packGroup} ${picked.join(', ')}` : '';
+      }).filter(Boolean);
+      try {
+        if (lines.length) sessionStorage.setItem('nn-packliste', `Ich packe meinen Nomad und nehme mit:\n${lines.join('\n')}\n\n`);
+        else sessionStorage.removeItem('nn-packliste');
+      } catch { /* ohne Speicher geht es einfach ohne Vorauswahl weiter */ }
+    });
+  }
+</script>
+
+<style>
+  .lab-label { margin-top: clamp(56px, 8vw, 110px); margin-bottom: 20px; padding-top: 18px; padding-bottom: 0; max-width: 78ch; margin-left: 0; color: var(--ink-soft); font-size: 15px; }
+  .lab-label strong { display: inline-block; margin-right: 10px; padding: 5px 11px; border-radius: 999px; background: var(--accent-ink); color: #fff; font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+
+  .pack { background: var(--stone); padding: clamp(80px, 11vw, 150px) 0; }
+  .pack-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .pack .eyebrow { color: var(--accent-ink); }
+  .pack h2 { font-size: clamp(30px, 4.2vw, 64px); margin: 14px 0 clamp(20px, 3vw, 40px); max-width: 16ch; }
+  .pack-group { border: 0; padding: 0; margin: clamp(26px, 3vw, 38px) 0 0; min-width: 0; }
+  .pack-group legend { padding: 0; font: 600 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .pack-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .pchip { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; border: 1.5px solid rgba(22,22,20,.22); background: var(--paper); color: var(--ink); font: 600 16px/1 var(--font-body); cursor: pointer;
+    transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .16s ease-out; }
+  .pchip:active { transform: scale(.96); }
+  .pchip-plus { position: relative; width: 14px; height: 14px; flex: none; transition: transform .35s var(--ease); }
+  .pchip-plus::before, .pchip-plus::after { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 2px; background: currentColor; }
+  .pchip-plus::after { transform: rotate(90deg); }
+  .pchip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pchip[aria-pressed='true'] .pchip-plus { transform: rotate(45deg); color: var(--accent); }
+  .pchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .pchip:hover { border-color: var(--ink); } }
+
+  .pack-side { position: sticky; top: 96px; }
+  .pack-case { background: var(--night); color: #fff; border-radius: var(--radius-xl); padding: clamp(24px, 2.6vw, 38px); }
+  .pack:not(.is-js) .pack-count, .pack:not(.is-js) .pack-empty { display: none; }
+  .pack-count { margin: 0; display: flex; align-items: baseline; gap: 12px; font: 600 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .pack-count strong { font: 600 clamp(52px, 6vw, 88px)/.9 var(--font-display); letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
+  .pack-empty { margin: 18px 0 0; color: rgba(255,255,255,.6); }
+  .pack-tags { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pack-tags:empty { display: none; }
+  .pack-tags :global(li) { padding: 8px 13px; border-radius: 999px; background: rgba(255,255,255,.1); font: 600 14px/1 var(--font-body); }
+  .pack-tags :global(li.is-new) { animation: pack-in .5s var(--ease); background: var(--accent); color: var(--ink); }
+  .pack-hints { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); }
+  .pack-hints p { margin: 0 0 10px; font: 600 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .pack-hints ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: rgba(255,255,255,.85); font-size: 15px; }
+  .pack-hints :global(li) { padding-left: 18px; position: relative; }
+  .pack-hints :global(li)::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 2px; background: var(--accent); }
+  .pack-case .btn { margin-top: 26px; width: 100%; justify-content: center; }
+  .pack-note { margin: 12px 0 0; font-size: 13px; color: rgba(255,255,255,.5); }
+  @keyframes pack-in { from { opacity: 0; transform: translateY(-14px) scale(.9); } }
+
+  @media (max-width: 860px) {
+    .pack-grid { grid-template-columns: 1fr; }
+    .pack-side { position: static; }
+    .pchip { font-size: 15px; padding: 0 16px 0 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pchip, .pchip-plus { transition: none; }
+    .pack-tags :global(li.is-new) { animation: none; }
+  }
+</style>

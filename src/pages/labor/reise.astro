@@ -1,0 +1,346 @@
+---
+// Labor: „Die Seite als Reise“. Drei Bausteine in einem Durchlauf:
+// 1. Hero mit Platz für ein Video (Platzhalter, bis es echtes Material gibt)
+// 2. Eine Route von Braunschweig zum Nordkap, die sich beim Scrollen durch alle Abschnitte zieht
+// 3. Das Ausbau-Tagebuch als Scroll-Geschichte (Platzhalter für die Fotos aus der Werkstatt)
+// Dazu eine kurze Ladeanimation mit dem N°-Zeichen. Nicht für Google (noindex, nicht in der Sitemap).
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import { business } from '../../site';
+
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+
+// Beispielroute. Kilometer sind Luftlinie ab Braunschweig, aus Koordinaten berechnet und gerundet.
+const BS = { lat: 52.27, lon: 10.52 };
+const rad = (d: number) => (d * Math.PI) / 180;
+const km = (lat: number, lon: number) => {
+  const p1 = rad(BS.lat), p2 = rad(lat), dl = rad(lon - BS.lon);
+  return Math.round((2 * 6371 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2))) / 10) * 10;
+};
+const fmt = (n: number) => n.toLocaleString('de-DE');
+
+const halte = [
+  { ort: 'Kopenhagen', land: 'Dänemark', km: km(55.68, 12.57), titel: 'Der Alltag wird leiser.', text: 'Nach der ersten Fähre merkst du: Alles, was du brauchst, fährt mit. Die Küche aus Eiche und Fenix steht da, wo du sie morgens haben willst.', marke: 'Küche · Eiche × Fenix' },
+  { ort: 'Stockholm', land: 'Schweden', km: km(59.33, 18.07), titel: 'Du bleibst, wo es schön ist.', text: 'Strom, Wasser und Heizung sind so geplant, dass du nicht nach dem nächsten Stellplatz suchen musst. Der See vor der Tür reicht.', marke: 'Autarkie' },
+  { ort: 'Polarkreis', land: 'Finnland', km: km(66.55, 25.85), titel: 'Ab hier wird es im Sommer nicht mehr dunkel.', text: 'Schön für lange Abende draußen. Und wenn du schlafen willst, macht das Plissee die Nacht, die der Himmel nicht mehr liefert.', marke: 'Plissee' },
+  { ort: 'Alta', land: 'Norwegen', km: km(69.97, 23.27), titel: 'Die Straßen werden schmaler, die Landschaft größer.', text: 'Allrad bei beiden Serienmodellen, dazu ein leichter Ausbau. So kommst du auch dort an, wo der Asphalt aufgegeben hat.', marke: '4×4 · Leichtbau' },
+];
+const ziel = { ort: 'Nordkap', land: 'Norwegen', km: km(71.17, 25.78) };
+
+const tagebuch = [
+  { nr: '01', titel: 'Der leere Kasten', text: 'Ein leerer Sprinter. Blech, Holme und sehr viel Möglichkeit.', offen: 'Foto folgt: leerer Laderaum', a: '#5b5e60', b: '#2c2e30' },
+  { nr: '02', titel: 'Dämmung und Unterbau', text: 'Was du später nie wieder siehst, entscheidet darüber, ob es im Winter warm und unterwegs ruhig ist.', offen: 'Foto folgt: Dämmung und Unterkonstruktion', a: '#6a6558', b: '#34322b' },
+  { nr: '03', titel: 'Elektrik und Wasser', text: 'Kabel, Leitungen, Tanks. Ausgelegt auf deinen Verbrauch, bevor das erste Möbel steht.', offen: 'Foto folgt: Technik im Rohbau', a: '#7a6c52', b: '#3a3326' },
+  { nr: '04', titel: 'Möbelbau', text: 'Jetzt wird aus Technik ein Raum. Passgenau gefertigt und leicht gebaut.', offen: 'Foto folgt: Möbel werden eingepasst', a: '#96784c', b: '#463620' },
+  { nr: '05', titel: 'Übergabe', text: 'Wir gehen jedes System gemeinsam mit dir durch. Danach gehört die Straße dir.', offen: 'Foto folgt: fertiger Nomad vor der Werkstatt', a: '#c49a62', b: '#5a4326' },
+];
+---
+<Base title="Labor: Die Seite als Reise | New Nomad" description="Entwurf: Video-Hero, durchgehende Route und Ausbau-Tagebuch für die New Nomad Webseite." noindex>
+  <!-- Ladeanimation: nur beim ersten Aufruf in dieser Sitzung, ohne JavaScript und bei reduzierter Bewegung gar nicht -->
+  <div class="loader" data-loader aria-hidden="true">
+    <span class="loader-mark">N°</span>
+    <span class="loader-bar"><i></i></span>
+  </div>
+  <script is:inline>
+    (function () {
+      var el = document.querySelector('[data-loader]');
+      try {
+        if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('nn-loader')) return;
+        sessionStorage.setItem('nn-loader', '1');
+      } catch (e) { return; }
+      el.classList.add('is-on');
+      var done = function () { el.classList.add('is-out'); setTimeout(function () { el.classList.remove('is-on', 'is-out'); }, 900); };
+      setTimeout(done, 1100);
+    })();
+  </script>
+
+  <!-- 1. HERO MIT VIDEO-PLATZ -->
+  <section class="vhero" data-hero data-header-over data-vhero>
+    <div class="vhero-media" data-vhero-media>
+      <!-- Sobald das Video da ist: Dateien nach public/media/ legen und diesen Block einkommentieren.
+      <video autoplay muted loop playsinline preload="metadata" poster="/media/hero.avif" data-vhero-video>
+        <source src="/media/hero.webm" type="video/webm" /><source src="/media/hero.mp4" type="video/mp4" />
+      </video> -->
+      <p class="vhero-slot"><strong>Platzhalter für euer Video</strong>10 bis 15 Sekunden, Querformat, ohne Ton. Zum Beispiel: der Van fährt in der Dämmerung durchs Bild, Staub im Gegenlicht.</p>
+    </div>
+    <div class="vhero-shade"></div>
+    <div class="wrap vhero-copy" data-hero-copy>
+      <p class="eyebrow">Beispielroute · Braunschweig bis Nordkap</p>
+      <h1>
+        <span class="line"><span data-hero-line>Diese Seite</span></span>
+        <span class="line"><span data-hero-line>ist eine Reise.</span></span>
+      </h1>
+      <p class="vhero-sub">{fmt(ziel.km)} Kilometer Luftlinie liegen zwischen unserer Werkstatt und dem Ende der Straße. Scroll los.</p>
+    </div>
+    <button type="button" class="vhero-pause" data-vhero-pause aria-pressed="false"><span data-vhero-pause-text>Bewegung anhalten</span></button>
+  </section>
+
+  <div class="trip" data-trip>
+    <svg class="trip-line" data-trip-svg aria-hidden="true" focusable="false">
+      <defs><clipPath id="trip-clip"><rect data-trip-clip x="0" y="0" width="100%" height="0" /></clipPath></defs>
+      <path class="trip-ghost" data-trip-path />
+      <path class="trip-ink" data-trip-path clip-path="url(#trip-clip)" />
+      <g data-trip-dots></g>
+      <g class="trip-van" data-trip-van><circle r="13" /><circle r="5" /></g>
+    </svg>
+
+    <!-- START: BRAUNSCHWEIG + 3. AUSBAU-TAGEBUCH -->
+    <section class="stop stop--start wrap">
+      <p class="stop-km" data-trip-stop data-km="0" data-ort="Braunschweig"><strong>0 km</strong> Braunschweig · Werkstatt</p>
+      <h2 data-reveal>Bevor es losgeht, wird gebaut.</h2>
+      <p class="stop-text" data-reveal>Jeder Nomad entsteht in unserer Werkstatt in Braunschweig. So sieht der Weg vom leeren Kasten bis zur Übergabe aus.</p>
+    </section>
+
+    <section class="diary" data-diary aria-label="Ausbau-Tagebuch">
+      <div class="diary-stage">
+        <div class="wrap diary-inner">
+          <div class="diary-media">
+            {tagebuch.map((t, i) => (
+              <figure class="diary-img ph" data-diary-img data-label={t.offen} style={`--a:${t.a};--b:${t.b};--i:${i}`}></figure>
+            ))}
+          </div>
+          <ol class="diary-steps">
+            {tagebuch.map((t, i) => (
+              <li class="diary-step" data-diary-step data-active={i === 0 ? '' : undefined}>
+                <span class="diary-nr">{t.nr}<i> / 05</i></span>
+                <h3>{t.titel}</h3>
+                <p>{t.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div class="diary-progress" aria-hidden="true"><span data-diary-bar></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop stop--go wrap">
+      <p class="stop-km" data-trip-stop data-km="0" data-ort="Abfahrt"><strong>0 km</strong> Abfahrt</p>
+      <h2 data-reveal>Tank voll. Kühlschrank auch. Los.</h2>
+    </section>
+
+    <!-- UNTERWEGS -->
+    {halte.map((h) => (
+      <section class="stop wrap">
+        <p class="stop-km" data-trip-stop data-km={h.km} data-ort={h.ort}><strong>{fmt(h.km)} km</strong> {h.ort} · {h.land}</p>
+        <h2 data-reveal>{h.titel}</h2>
+        <p class="stop-text" data-reveal>{h.text}</p>
+        <p class="stop-tag" data-reveal>{h.marke}</p>
+      </section>
+    ))}
+
+    <!-- ZIEL -->
+    <section class="stop stop--ziel wrap">
+      <p class="stop-km" data-trip-stop data-km={ziel.km} data-ort={ziel.ort}><strong>{fmt(ziel.km)} km</strong> {ziel.ort} · {ziel.land}</p>
+      <h2 data-reveal>Hier hört die Straße auf. Und wohin fährst du?</h2>
+      <p class="stop-text" data-reveal>Das Nordkap ist nur ein Beispiel. Erzähl uns, wo deine Straße enden soll, dann planen wir den Nomad dafür.</p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn--light" href="/kontakt/">Projekt anfragen <Arrow /></a>
+        <a class="btn btn--ghost" href={tel}>Anrufen: {business.phoneDisplay}</a>
+      </div>
+      <p class="trip-note">Beispielroute. Kilometer als Luftlinie ab Braunschweig, gerundet.</p>
+    </section>
+
+    <p class="trip-hud" data-trip-hud hidden aria-hidden="true"><strong data-trip-hud-km>0 km</strong><span data-trip-hud-next>Nächster Halt: {halte[0].ort}</span></p>
+  </div>
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero: Bewegung anhalten (gilt für das Video, solange es keins gibt für den Platzhalter)
+  const vhero = document.querySelector<HTMLElement>('[data-vhero]');
+  if (vhero) {
+    const btn = vhero.querySelector<HTMLButtonElement>('[data-vhero-pause]')!;
+    const text = vhero.querySelector<HTMLElement>('[data-vhero-pause-text]')!;
+    const video = vhero.querySelector<HTMLVideoElement>('[data-vhero-video]');
+    if (reduce) video?.pause();
+    btn.addEventListener('click', () => {
+      const paused = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(paused));
+      text.textContent = paused ? 'Bewegung fortsetzen' : 'Bewegung anhalten';
+      vhero.classList.toggle('is-paused', paused);
+      if (video) paused ? video.pause() : video.play().catch(() => {});
+    });
+  }
+
+  // Route: eine Linie durch alle Abschnitte. Die Form wird aus der Höhe berechnet, gezeichnet wird über einen Ausschnitt.
+  const trip = document.querySelector<HTMLElement>('[data-trip]');
+  if (trip) {
+    const svg = trip.querySelector<SVGSVGElement>('[data-trip-svg]')!;
+    const paths = [...trip.querySelectorAll<SVGPathElement>('[data-trip-path]')];
+    const clip = trip.querySelector<SVGRectElement>('[data-trip-clip]')!;
+    const dots = trip.querySelector<SVGGElement>('[data-trip-dots]')!;
+    const van = trip.querySelector<SVGGElement>('[data-trip-van]')!;
+    const hud = trip.querySelector<HTMLElement>('[data-trip-hud]')!;
+    const hudKm = trip.querySelector<HTMLElement>('[data-trip-hud-km]')!;
+    const hudNext = trip.querySelector<HTMLElement>('[data-trip-hud-next]')!;
+    const stops = [...trip.querySelectorAll<HTMLElement>('[data-trip-stop]')];
+    let H = 0, cx = 0, amp = 0, ys: number[] = [], y = 0;
+    const xAt = (yy: number) => cx + amp * Math.sin(yy / 230);
+    const NS = 'http://www.w3.org/2000/svg';
+
+    const build = () => {
+      H = trip.offsetHeight;
+      const wide = window.innerWidth > 860;
+      const gutter = parseFloat(getComputedStyle(trip).getPropertyValue('--lane-x')) || 24;
+      cx = gutter; amp = wide ? 26 : 7;
+      svg.setAttribute('viewBox', `0 0 ${trip.offsetWidth} ${H}`);
+      const top = trip.getBoundingClientRect().top;
+      ys = stops.map((s) => { const r = s.getBoundingClientRect(); return r.top - top + r.height / 2; });
+      const from = ys[0], to = ys[ys.length - 1];
+      let d = `M${xAt(from).toFixed(1)} ${from.toFixed(1)}`;
+      for (let yy = from + 10; yy < to; yy += 10) d += `L${xAt(yy).toFixed(1)} ${yy}`;
+      d += `L${xAt(to).toFixed(1)} ${to.toFixed(1)}`;
+      paths.forEach((p) => p.setAttribute('d', d));
+      dots.replaceChildren(...ys.map((yy) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', String(xAt(yy))); c.setAttribute('cy', String(yy)); c.setAttribute('r', '6'); return c; }));
+      draw();
+    };
+    const draw = () => {
+      const from = ys[0] ?? 0, to = ys[ys.length - 1] ?? 0;
+      const yy = reduce ? to : gsap.utils.clamp(from, to, y);
+      clip.setAttribute('height', String(yy));
+      van.setAttribute('transform', `translate(${xAt(yy)} ${yy})`);
+      dots.querySelectorAll('circle').forEach((c, i) => c.classList.toggle('is-done', ys[i] <= yy + 1));
+      // Kilometerstand zwischen zwei Halten gleichmäßig hochzählen
+      let i = 0; while (i < ys.length - 2 && yy >= ys[i + 1]) i++;
+      const k0 = Number(stops[i].dataset.km), k1 = Number(stops[i + 1].dataset.km);
+      const t = gsap.utils.clamp(0, 1, (yy - ys[i]) / (ys[i + 1] - ys[i]));
+      hudKm.textContent = `${Math.round((k0 + (k1 - k0) * t) / 10) * 10} km`.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      hudNext.textContent = t >= 1 && i === ys.length - 2 ? `Angekommen: ${stops[i + 1].dataset.ort}` : `Nächster Halt: ${stops[i + 1].dataset.ort}`;
+    };
+    build();
+    new ResizeObserver(() => build()).observe(trip);
+    if (!reduce) {
+      ScrollTrigger.create({
+        trigger: trip, start: 'top 55%', end: 'bottom 55%',
+        onUpdate: (self) => { y = self.progress * H; draw(); },
+        onToggle: (self) => { hud.hidden = !self.isActive; },
+      });
+    }
+  }
+
+  // Ausbau-Tagebuch: Bilder schieben sich beim Scrollen übereinander, der Text wechselt mit
+  const diary = document.querySelector<HTMLElement>('[data-diary]');
+  if (diary && !reduce) {
+    diary.classList.add('is-js');
+    const imgs = [...diary.querySelectorAll<HTMLElement>('[data-diary-img]')];
+    const steps = [...diary.querySelectorAll<HTMLElement>('[data-diary-step]')];
+    const bar = diary.querySelector<HTMLElement>('[data-diary-bar]')!;
+    let active = -1;
+    ScrollTrigger.create({
+      trigger: diary, start: 'top top', end: 'bottom bottom', scrub: true,
+      onUpdate: (self) => {
+        const f = self.progress * (imgs.length - 1);
+        imgs.forEach((img, i) => {
+          const k = i === 0 ? 1 : gsap.utils.clamp(0, 1, (f - (i - 1) - 0.25) / 0.6);
+          img.style.clipPath = `inset(${(1 - k) * 100}% 0 0 0)`;
+        });
+        bar.style.transform = `scaleX(${self.progress})`;
+        const now = Math.round(f);
+        if (now !== active) { active = now; steps.forEach((s, n) => (n === now ? s.setAttribute('data-active', '') : s.removeAttribute('data-active'))); }
+      },
+    });
+  }
+</script>
+
+<style>
+  /* Ladeanimation */
+  .loader { display: none; }
+  .loader.is-on { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--night); color: #fff; clip-path: inset(0 0 0 0); transition: clip-path .8s var(--ease); }
+  .loader.is-out { clip-path: inset(0 0 100% 0); }
+  .loader-mark { font: 600 clamp(64px, 12vw, 150px)/1 var(--font-display); letter-spacing: -0.03em; animation: loader-mark .9s var(--ease) both; }
+  .loader-bar { width: 140px; height: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .loader-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: loader-bar 1s var(--ease) both; }
+  .loader.is-out .loader-mark, .loader.is-out .loader-bar { opacity: 0; transition: opacity .3s; }
+  @keyframes loader-mark { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes loader-bar { from { transform: scaleX(0); } }
+
+  /* 1. Hero mit Video-Platz */
+  .vhero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; color: #fff; display: flex; align-items: flex-end; background: #14130f; }
+  .vhero-media { position: absolute; inset: 0; background:
+    radial-gradient(60% 46% at 70% 78%, rgba(240, 190, 120, .75), transparent 70%),
+    linear-gradient(180deg, #0e1014 0%, #232733 38%, #6b4a36 72%, #c98f52 100%);
+    background-size: 140% 140%, 100% 100%; animation: vhero-drift 18s ease-in-out infinite alternate; }
+  .vhero-media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vhero.is-paused .vhero-media { animation-play-state: paused; }
+  .vhero-slot { position: absolute; right: var(--gutter); top: clamp(96px, 14vh, 150px); max-width: 30ch; margin: 0; padding: 14px 16px; border: 1.5px dashed rgba(255,255,255,.55); border-radius: 14px; font-size: 14px; line-height: 1.45; color: rgba(255,255,255,.85); }
+  .vhero-slot strong { display: block; margin-bottom: 4px; font: 600 12px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+  .vhero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 32%, rgba(0,0,0,.6) 100%); }
+  .vhero-copy { position: relative; padding-bottom: clamp(70px, 11vh, 120px); }
+  .vhero h1 { font-size: clamp(32px, 6vw, 96px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.04; margin: 18px 0 22px; }
+  .vhero .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  .vhero .line > span { display: inline-block; }
+  .vhero-sub { font-size: clamp(17px, 1.6vw, 21px); max-width: 40ch; opacity: .9; margin: 0; }
+  .vhero-pause { position: absolute; right: var(--gutter); bottom: clamp(24px, 4vh, 40px); min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.5); background: rgba(0,0,0,.25); color: #fff; font: 600 13px/1 var(--font-body); cursor: pointer; }
+  .vhero-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @keyframes vhero-drift { from { background-position: 30% 60%, 0 0; } to { background-position: 70% 40%, 0 0; } }
+
+  /* 2. Route */
+  .trip { --lane-x: calc(var(--gutter) + 34px); --lane: 120px; position: relative; color: #fff;
+    background: linear-gradient(180deg, #14130f 0%, var(--night) 12%, #161b22 62%, #2a3644 84%, #7d6247 96%, #c49a62 100%); }
+  .trip-line { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+  .trip-ghost { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+  .trip-ink { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+  .trip-line :global([data-trip-dots] circle) { fill: var(--night); stroke: rgba(255,255,255,.4); stroke-width: 2; transition: fill .3s, stroke .3s; }
+  .trip-line :global([data-trip-dots] circle.is-done) { fill: var(--accent); stroke: var(--accent); }
+  .trip-van circle:first-child { fill: rgba(176,141,87,.25); }
+  .trip-van circle:last-child { fill: #fff; }
+  .stop { position: relative; padding-top: clamp(90px, 13vw, 190px); padding-bottom: clamp(90px, 13vw, 190px); padding-left: calc(var(--gutter) + var(--lane)); }
+  .stop--start { padding-bottom: clamp(40px, 5vw, 70px); }
+  .stop--go { padding-top: clamp(40px, 5vw, 70px); }
+  .stop-km { margin: 0 0 18px; font: 600 13px/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .stop-km strong { color: var(--accent); margin-right: 10px; font-variant-numeric: tabular-nums; }
+  .stop h2 { font-size: clamp(30px, 4.6vw, 72px); margin: 0 0 20px; max-width: 16ch; }
+  .stop-text { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.5vw, 21px); color: rgba(255,255,255,.8); }
+  .stop-tag { display: inline-block; margin: 24px 0 0; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+  .stop--ziel { color: #fff; padding-bottom: clamp(110px, 14vw, 200px); }
+  .stop--ziel h2 { max-width: 18ch; }
+  .trip-note { margin: 36px 0 0; font-size: 13px; color: rgba(255,255,255,.7); }
+  .trip-hud:not([hidden]) { position: fixed; left: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 30; margin: 0; display: flex; align-items: baseline; gap: 12px; padding: 12px 18px; border-radius: 999px; background: rgba(18,19,17,.82); backdrop-filter: blur(12px); color: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  .trip-hud strong { font: 600 18px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--accent); min-width: 7ch; }
+  .trip-hud span { font-size: 13px; color: rgba(255,255,255,.75); }
+
+  /* 3. Ausbau-Tagebuch */
+  .diary-inner { padding-left: calc(var(--gutter) + var(--lane)); }
+  .diary-img { margin: 0 0 12px; aspect-ratio: 16 / 10; border-radius: var(--radius-l); background: linear-gradient(160deg, var(--a), var(--b)); color: #fff; }
+  .diary-img.ph::after { color: rgba(255,255,255,.8); }
+  .diary-steps { list-style: none; margin: 0; padding: 0; }
+  .diary-step { padding: 18px 0 30px; }
+  .diary-nr { font: 600 13px/1 var(--font-body); letter-spacing: .08em; color: var(--accent); }
+  .diary-nr i { font-style: normal; color: rgba(255,255,255,.45); }
+  .diary-step h3 { font-size: clamp(26px, 3.4vw, 52px); margin: 12px 0 12px; }
+  .diary-step p { margin: 0; max-width: 40ch; color: rgba(255,255,255,.8); font-size: clamp(17px, 1.4vw, 20px); }
+  .diary-progress { display: none; }
+  .diary:not(.is-js) .diary-media { display: none; }
+  .diary.is-js { height: 480svh; }
+  .diary.is-js .diary-stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+  .diary.is-js .diary-inner { width: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .diary.is-js .diary-media { position: relative; aspect-ratio: 16 / 10; max-height: 68svh; border-radius: var(--radius-l); overflow: hidden; }
+  .diary.is-js .diary-img { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; border-radius: 0; z-index: var(--i); will-change: clip-path; }
+  .diary.is-js .diary-img:not(:first-child) { clip-path: inset(100% 0 0 0); }
+  .diary.is-js .diary-steps { display: grid; }
+  .diary.is-js .diary-step { grid-area: 1 / 1; padding: 0; opacity: 0; transform: translateY(20px); transition: opacity .3s var(--ease), transform .6s var(--ease); }
+  .diary.is-js .diary-step[data-active] { opacity: 1; transform: none; transition-delay: .1s; }
+  .diary.is-js .diary-progress { display: block; grid-column: 1 / -1; height: 2px; background: rgba(255,255,255,.16); }
+  .diary-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+  @media (max-width: 860px) {
+    .vhero-slot { left: var(--gutter); right: var(--gutter); top: 96px; max-width: none; }
+    .vhero-pause { bottom: 16px; }
+    .vhero-copy { padding-bottom: 84px; }
+    .trip { --lane-x: calc(var(--gutter) + 6px); --lane: 30px; }
+    .diary.is-js .diary-inner { grid-template-columns: 1fr; gap: 20px; }
+    .diary.is-js .diary-media { max-height: 40svh; aspect-ratio: 4 / 3; }
+    .trip-hud:not([hidden]) { left: 12px; padding: 10px 14px; }
+    .trip-hud strong { font-size: 16px; }
+    .stop--ziel { padding-bottom: 150px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vhero-media { animation: none; }
+    .trip-van { display: none; }
+    .vhero-pause { display: none; }
+  }
+</style>
