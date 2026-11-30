@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Media from '../components/Media.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { faqSchema, abs } from '../seo';
+import { business } from '../site';
+
+const crumbs = [{ label: 'Werkstatt mieten' }];
+const base = ['Lagerfläche 20 m²', 'Nutzung der Werkstatt', 'Stromzugang', 'Eigenes Werkzeug mitbringen'];
+const pakete = [
+  { size: 'S', price: 59, time: '8 bis 12 Uhr', hl: ['Dein Camper steht draußen'], top: false },
+  { size: 'M', price: 79, time: '8 bis 17 Uhr', hl: ['Dein Camper steht draußen'], top: false },
+  { size: 'L', price: 129, time: '8 bis 17 Uhr', hl: ['Dein Camper steht in der Halle'], top: false },
+  { size: 'XL', price: 199, time: '8 bis 17 Uhr', hl: ['1 Stunde Support', 'Dein Camper steht in der Halle'], top: true },
+];
+const faq = [
+  { q: 'Muss ich Werkzeug mitbringen?', a: 'Ja, dein eigenes Werkzeug bringst du mit. Strom und Platz zum Arbeiten und Lagern stellen wir.' },
+  { q: 'Was bedeutet eine Stunde Support?', a: 'Im Paket XL nehmen wir uns eine Stunde Zeit für dich. Du kannst uns Fragen stellen, dir einen Arbeitsschritt zeigen lassen oder deinen Plan mit uns durchgehen.' },
+  { q: 'Kann ich mehrere Tage am Stück buchen?', a: 'Ja. Schreib uns, wie lange du brauchst, dann schauen wir, wann die Werkstatt frei ist.' },
+  { q: 'Wie buche ich einen Platz?', a: 'Schreib uns eine Nachricht mit deinem Wunschtermin und dem Paket. Wir bestätigen dir den Termin per E-Mail.' },
+];
+const offers = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Werkstatt mieten für den Van-Selbstausbau in Braunschweig',
+  url: abs('/werkstatt/'),
+  provider: { '@id': `${business.url}/#business` },
+  areaServed: { '@type': 'City', name: 'Braunschweig' },
+  offers: pakete.map((p) => ({ '@type': 'Offer', name: `Workspace Paket ${p.size}`, price: p.price.toFixed(2), priceCurrency: 'EUR', description: `Pro Tag, ${p.time}` })),
+};
+---
+<Base
+  title="Werkstatt mieten in Braunschweig für den Van-Ausbau | New Nomad"
+  description="Miete dir tageweise einen Platz zum Schrauben in Braunschweig: mit Strom, Lagerfläche und auf Wunsch in der Halle. Vier Pakete ab 59 € pro Tag."
+  crumbs={crumbs}
+  schema={[offers, faqSchema(faq)]}
+>
+  <PageHero eyebrow="Werkstatt mieten · Braunschweig" title="Dein Platz zum Schrauben. Bei jedem Wetter." lead="Du baust deinen Van selbst aus, aber dir fehlen der Platz, der Strom oder ein Dach über dem Kopf? Miete dir tageweise einen Workspace in unserer Werkstatt." crumbs={crumbs}>
+    <a class="btn btn--light" href="/kontakt/?thema=Werkstatt%20mieten">Termin anfragen <Arrow /></a>
+  </PageHero>
+
+  <section class="wrap pad">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Vier Pakete</p>
+        <h2 class="h2-m" data-reveal>Vom Vormittag bis zum Tag in der Halle.</h2>
+      </div>
+      <p class="section-note" data-reveal>Alle Preise pro Tag. In jedem Paket enthalten: {base.slice(0, 3).join(', ')}.</p>
+    </div>
+    <ul class="pkgs" data-stagger>
+      {pakete.map((p) => (
+        <li>
+          <div class:list={['pkg', p.top && 'pkg--top']}>
+            <span class="pkg-size">{p.size}</span>
+            <p class="pkg-price">{p.price} € <small>pro Tag</small></p>
+            <p class="pkg-time">{p.time}</p>
+            <ul>
+              {p.hl.map((h) => <li class="hl">{h}</li>)}
+              {base.map((b) => <li>{b}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap duo">
+      <Media name="werkstatt" class="duo-img duo-img--wide" />
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal>Für Selbstausbauer</p>
+        <h2 data-reveal>Selbst bauen, ohne allein zu sein.</h2>
+        <p data-reveal>Ein Ausbau auf der Straße vor dem Haus scheitert oft an Kleinigkeiten: Regen, Dunkelheit, kein Strom, kein Platz für die Platten. Bei uns hast du das alles, und nebenan arbeiten Leute, die jeden Tag Vans bauen.</p>
+        <p data-reveal>Wenn du merkst, dass du bei der Elektrik oder beim Fenster lieber Hilfe hättest, sprich uns an. Einzelne Schritte übernehmen wir gern.</p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn--ghost" href="/ratgeber/van-ausbauen-lassen-oder-selbst-ausbauen/">Selbst bauen oder bauen lassen?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Fragen zur Werkstatt-Miete" />
+  <Cta title="Wann willst du schrauben?" text="Schreib uns deinen Wunschtermin und das Paket. Wir sagen dir, ob die Werkstatt frei ist." subject="Werkstatt mieten" />
+</Base>

@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Media from '../../components/Media.astro';
+import PageHero from '../../components/PageHero.astro';
+import Blocks from '../../components/Blocks.astro';
+import ModelCards from '../../components/ModelCards.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { faqSchema, productSchema } from '../../seo';
+import { nomads, nomadPath, nomadImg, type Nomad } from '../../data/nomads';
+
+export function getStaticPaths() {
+  return nomads.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+const { n } = Astro.props as { n: Nomad };
+const crumbs = [{ label: 'Nomads', href: '/nomads/' }, { label: n.name }];
+---
+<Base title={n.seoTitle} description={n.seoDescription} crumbs={crumbs} schema={[productSchema(n.name, n.seoDescription, nomadPath(n)), faqSchema(n.faq)]}>
+  <PageHero eyebrow={`${n.tag} · ${n.meta}`} title={n.h1} lead={n.lead} crumbs={crumbs}>
+    <a class="btn btn--light" href={`/kontakt/?thema=${encodeURIComponent(n.name)}`}>{n.name} anfragen <Arrow /></a>
+    <a class="btn btn--ghost" href={`/nomads/?modell=${n.id}#konfigurator`}>Zusammenstellen</a>
+  </PageHero>
+
+  <section class="wrap gallery">
+    <Media name={nomadImg(n, 'aussen')} class="gallery-main" eager sizes="(max-width: 860px) 100vw, 62vw" />
+    <Media name={nomadImg(n, 'grundriss')} class="gallery-plan" sizes="(max-width: 860px) 100vw, 38vw" />
+  </section>
+
+  <section class="wrap facts-wrap">
+    <ul class="facts" data-stagger>
+      {n.facts.map((f) => <li><span>{f.label}</span><strong>{f.value}</strong></li>)}
+    </ul>
+  </section>
+
+  <Blocks blocks={n.blocks} />
+
+  <Faq items={n.faq} title={`Fragen zum ${n.name}`} />
+
+  <section class="wrap pad">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Die anderen Nomads</p>
+        <h2 class="h2-m" data-reveal>Oder passt einer von diesen besser?</h2>
+      </div>
+      <p class="section-note" data-reveal><a class="link" href="/nomads/">Alle drei im Vergleich</a></p>
+    </div>
+    <ModelCards exclude={n.slug} />
+  </section>
+
+  <Cta title={`${n.name} anfragen.`} text="Schreib uns, wohin du reisen willst und wann es losgehen soll. Wir melden uns mit einer ehrlichen Einschätzung und laden dich gern in die Werkstatt ein." subject={n.name} />
+</Base>
+
+<style>
+  .gallery { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; padding-top: 16px; }
+  .gallery-main, .gallery-plan { border-radius: var(--radius-xl); min-height: clamp(280px, 42vw, 620px); }
+  .gallery-plan.ph { background-image: linear-gradient(160deg, #e9e5da 0%, #d4cfc0 100%); }
+  .gallery-plan.ph::after { color: var(--ink-soft); }
+  .facts-wrap { padding-top: 16px; }
+  @media (max-width: 860px) {
+    .gallery { grid-template-columns: 1fr; }
+    .gallery-plan { min-height: 240px; }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+// Abschluss jeder Seite: Einladung zur Anfrage.
+import Arrow from './Arrow.astro';
+import { business } from '../site';
+interface Props { title?: string; text?: string; subject?: string }
+const {
+  title = 'Erzähl uns von<br />deinem Van.',
+  text = 'Schreib uns ein paar Zeilen oder ruf einfach an. Hilfreich sind dein Fahrzeug oder Wunschfahrzeug, wohin du reisen willst und wann es losgehen soll.',
+  subject,
+} = Astro.props;
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+const href = subject ? `/kontakt/?thema=${encodeURIComponent(subject)}` : '/kontakt/';
+---
+<section class="cta-section" id="anfrage" data-cta>
+  <div class="wrap cta-inner">
+    <p class="eyebrow">Projekt starten</p>
+    <h2 data-reveal set:html={title} />
+    <p class="cta-sub" data-reveal>{text}</p>
+    <div class="hero-actions" data-reveal>
+      <a class="btn btn--light" href={href}>Anfrage schreiben <Arrow /></a>
+      <a class="btn btn--ghost" href={tel}>Anrufen: {business.phoneDisplay}</a>
+    </div>
+    <p class="cta-meta" data-reveal>{business.email} · {business.street}, {business.zip} {business.city}</p>
+  </div>
+</section>

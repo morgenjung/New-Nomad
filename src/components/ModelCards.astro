@@ -1,0 +1,24 @@
+---
+// Die drei Nomads als Karten, mit Link auf die jeweilige Modellseite.
+import Arrow from './Arrow.astro';
+import Media from './Media.astro';
+import { nomads, nomadPath, nomadImg } from '../data/nomads';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const list = nomads.filter((n) => n.slug !== exclude);
+---
+<ul class:list={['model-cards', list.length === 2 && 'model-cards--two']} data-stagger>
+  {list.map((n) => (
+    <li>
+      <a class:list={['mcard', n.kind === 'one' && 'mcard--one']} href={nomadPath(n)}>
+        <Media name={nomadImg(n, 'aussen')} class="mcard-img" sizes="(max-width: 860px) 100vw, 33vw" />
+        <span class="mcard-tag">{n.tag}</span>
+        <span class="mcard-body">
+          <span class="mcard-head"><strong>{n.name}</strong><em>{n.meta}</em></span>
+          <span class="mcard-text">{n.text}</span>
+          <span class="mcard-more">Zum {n.name} <Arrow /></span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

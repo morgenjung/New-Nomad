@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import Blocks from '../../components/Blocks.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { faqSchema, serviceSchema } from '../../seo';
+import { leistungen, leistungPath, type Leistung } from '../../data/leistungen';
+
+export function getStaticPaths() {
+  return leistungen.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+}
+const { l } = Astro.props as { l: Leistung };
+const crumbs = [{ label: 'Leistungen', href: '/leistungen/' }, { label: l.name }];
+const others = leistungen.filter((x) => x.slug !== l.slug);
+---
+<Base title={l.seoTitle} description={l.seoDescription} crumbs={crumbs} schema={[serviceSchema(l.name, l.seoDescription, leistungPath(l)), faqSchema(l.faq)]}>
+  <PageHero eyebrow={`Leistung · ${l.name}`} title={l.h1} lead={l.lead} crumbs={crumbs}>
+    <a class="btn btn--light" href={`/kontakt/?thema=${encodeURIComponent(l.name)}`}>Dazu anfragen <Arrow /></a>
+  </PageHero>
+
+  <section class="wrap includes">
+    <p class="eyebrow eyebrow--accent" data-reveal>Das gehört dazu</p>
+    <ul class="pills" data-stagger>
+      {l.includes.map((i) => <li>{i}</li>)}
+    </ul>
+  </section>
+
+  <Blocks blocks={l.blocks} numbered />
+
+  <Faq items={l.faq} title={`Fragen zu ${l.name}`} />
+
+  <section class="wrap pad" style="padding-top:0">
+    <p class="eyebrow eyebrow--accent" data-reveal>Weitere Leistungen</p>
+    <ul class="next-list" data-reveal>
+      {others.map((o) => <li><a href={leistungPath(o)}>{o.name} <Arrow /></a></li>)}
+      <li><a href="/ablauf/">So läuft ein Ausbau ab <Arrow /></a></li>
+    </ul>
+  </section>
+
+  <Cta subject={l.name} />
+</Base>
+
+<style>
+  .includes { padding-top: clamp(48px, 7vw, 90px); }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills li { border: 1.5px solid var(--stone-dark); border-radius: 999px; padding: 12px 20px; font-weight: 500; }
+</style>

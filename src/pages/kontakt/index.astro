@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import { business } from '../../site';
+import { abs } from '../../seo';
+
+const crumbs = [{ label: 'Kontakt' }];
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+// Muss zur Liste THEMEN in public/kontakt/senden.php passen.
+const themen = ['Allgemeine Anfrage', 'N°7', 'N°6', 'N° ONE', 'Einzelne Leistung', 'Werkstatt mieten', 'Werkstattbesuch', 'Frage'];
+const contactPage = { '@context': 'https://schema.org', '@type': 'ContactPage', url: abs('/kontakt/'), about: { '@id': `${business.url}/#business` } };
+---
+<Base
+  title="Kontakt & Anfrage | New Nomad Braunschweig"
+  description="Schreib New Nomad in Braunschweig: Anfrage zu N°6, N°7 oder N° ONE, zu einzelnen Leistungen oder zur Werkstatt-Miete. Per Formular, E-Mail oder Telefon."
+  crumbs={crumbs}
+  schema={[contactPage]}
+>
+  <PageHero eyebrow="Kontakt" title="Erzähl uns von deinem Van." lead="Ein paar Zeilen reichen. Hilfreich sind dein Fahrzeug oder Wunschfahrzeug, wohin du reisen willst und wann es losgehen soll." crumbs={crumbs} />
+
+  <section class="wrap pad contact" id="formular">
+    <form class="form" action="/kontakt/senden.php" method="post" data-contact-form>
+      <p class="form-error full" data-form-error hidden role="alert"></p>
+
+      <div class="field">
+        <label for="f-name">Dein Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="f-email">E-Mail</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+      </div>
+      <div class="field">
+        <label for="f-telefon">Telefon <small>freiwillig</small></label>
+        <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" maxlength="60" />
+      </div>
+      <div class="field">
+        <label for="f-thema">Worum geht es?</label>
+        <select id="f-thema" name="thema" data-thema>
+          {themen.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </div>
+      <div class="field full">
+        <label for="f-nachricht">Deine Nachricht</label>
+        <textarea id="f-nachricht" name="nachricht" required minlength="10" maxlength="5000" placeholder="Wohin soll es gehen, mit wem und wann?"></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="f-website">Bitte leer lassen</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <label class="consent full">
+        <input type="checkbox" name="einwilligung" value="ja" required />
+        <span>Ich bin einverstanden, dass New Nomad meine Angaben nutzt, um meine Anfrage zu beantworten. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span>
+      </label>
+
+      <div class="full send">
+        <button class="btn btn--dark" type="submit">Anfrage senden <Arrow /></button>
+        <p class="form-note">Wir melden uns in der Regel innerhalb weniger Werktage.</p>
+      </div>
+    </form>
+
+    <aside class="contact-card">
+      <h2>Lieber direkt?</h2>
+      <dl>
+        <dt>Telefon</dt>
+        <dd><a href={tel}>{business.phoneDisplay}</a></dd>
+        <dt>E-Mail</dt>
+        <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+        <dt>Werkstatt</dt>
+        <dd>{business.name}<br />{business.street}<br />{business.zip} {business.city}</dd>
+        <dt>Besuche</dt>
+        <dd>Gern nach Absprache, damit wir Zeit für dich haben.</dd>
+        <dt>Instagram</dt>
+        <dd><a href={business.instagram} rel="noopener">@newnomad.de</a></dd>
+      </dl>
+    </aside>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    // Thema aus dem Link übernehmen, z. B. /kontakt/?thema=N°7
+    const thema = params.get('thema');
+    const select = form.querySelector<HTMLSelectElement>('[data-thema]')!;
+    if (thema) {
+      const hit = [...select.options].find((o) => o.value === thema);
+      select.value = hit ? hit.value : 'Einzelne Leistung';
+      if (!hit) {
+        const box = form.querySelector<HTMLTextAreaElement>('textarea')!;
+        if (!box.value) box.value = `Es geht um: ${thema.slice(0, 80)}\n\n`;
+      }
+    }
+    const fehler = params.get('fehler');
+    const out = form.querySelector<HTMLElement>('[data-form-error]')!;
+    if (fehler) {
+      out.textContent = fehler === 'versand'
+        ? 'Die Nachricht konnte gerade nicht verschickt werden. Bitte versuch es noch einmal oder schreib uns direkt per E-Mail.'
+        : 'Bitte prüfe deine Angaben: Name, eine gültige E-Mail-Adresse, eine kurze Nachricht und die Einwilligung werden gebraucht.';
+      out.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 6px; }
+  .send .btn { border: 0; cursor: pointer; }
+</style>

@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { articleSchema } from '../../seo';
+import { business } from '../../site';
+import { artikel, artikelPath, datumLang, type Artikel } from '../../data/ratgeber';
+
+export function getStaticPaths() {
+  return artikel.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: Artikel };
+const crumbs = [{ label: 'Ratgeber', href: '/ratgeber/' }, { label: a.title }];
+---
+<Base title={`${a.title} | New Nomad`} description={a.teaser} crumbs={crumbs} ogType="article" schema={[articleSchema(a.title, a.teaser, artikelPath(a), a.datum)]}>
+  <PageHero eyebrow={`Ratgeber · ${a.thema}`} title={a.title} crumbs={crumbs} />
+
+  <article class="article">
+    <p class="article-meta">
+      <span>Von {business.owner}</span>
+      <time datetime={a.datum}>{datumLang(a.datum)}</time>
+      <span>Lesezeit {a.lesezeit}</span>
+    </p>
+    <p class="article-lead">{a.lead}</p>
+    {a.blocks.map((b) => (
+      <section>
+        <h2>{b.h}</h2>
+        {b.p.map((p) => <p>{p}</p>)}
+        {b.list && <ul class="ticks">{b.list.map((li) => <li>{li}</li>)}</ul>}
+      </section>
+    ))}
+  </article>
+
+  <section class="article-next">
+    <p class="eyebrow eyebrow--accent">Weiterlesen</p>
+    <ul class="next-list">
+      {a.weiter.map((w) => <li><a href={w.href}>{w.label} <Arrow /></a></li>)}
+    </ul>
+  </section>
+
+  <Cta title="Noch Fragen?<br />Frag uns." text="Jede Reise ist anders. Schreib uns, was du vorhast, dann bekommst du eine Antwort, die zu deinem Fahrzeug passt." />
+</Base>
+
+<style>
+  .article-next { max-width: 780px; margin: 0 auto; padding: clamp(56px, 7vw, 90px) var(--gutter) clamp(80px, 11vw, 150px); }
+</style>

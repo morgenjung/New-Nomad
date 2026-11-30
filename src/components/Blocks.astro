@@ -1,0 +1,20 @@
+---
+// Textabschnitte im Zeitschriften-Raster: links die Überschrift, rechts der Text.
+import type { Block } from '../data/nomads';
+interface Props { blocks: Block[]; numbered?: boolean }
+const { blocks, numbered = false } = Astro.props;
+---
+<div class="blocks wrap">
+  {blocks.map((b, i) => (
+    <section class="block">
+      <div class="block-head" data-reveal>
+        {numbered && <span class="num">0{i + 1}</span>}
+        <h2>{b.h}</h2>
+      </div>
+      <div class="block-body" data-reveal>
+        {b.p.map((p) => <p>{p}</p>)}
+        {b.list && <ul class="ticks">{b.list.map((li) => <li>{li}</li>)}</ul>}
+      </div>
+    </section>
+  ))}
+</div>

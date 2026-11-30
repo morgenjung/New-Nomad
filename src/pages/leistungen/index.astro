@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Media from '../../components/Media.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { faqSchema, serviceSchema } from '../../seo';
+import { leistungen, leistungPath } from '../../data/leistungen';
+
+const crumbs = [{ label: 'Leistungen' }];
+const description = 'Alles für dein Fernreisemobil aus einer Hand: Planung in 3D, Innenausbau, Elektrik, Heizung, Wasser, Fenster und Zubehör für außen. Gebaut in Braunschweig.';
+const faq = [
+  { q: 'Macht ihr auch nur einzelne Arbeiten?', a: 'Unser Schwerpunkt sind komplette Ausbauten, weil Raum, Technik und Gewicht zusammen geplant werden müssen. Einzelne Arbeiten nehmen wir an, wenn sie zu uns passen. Frag einfach an.' },
+  { q: 'Welche Fahrzeuge baut ihr aus?', a: 'Unsere Serienmodelle bauen wir auf Mercedes Sprinter 4×4. Beim individuellen Ausbau sind wir offener. Wenn du ein anderes Fahrzeug im Kopf hast, sprich uns an.' },
+  { q: 'Kümmert ihr euch um TÜV und Eintragungen?', a: 'Wir stellen die Unterlagen und Nachweise über unsere Arbeiten bereit. Ob wir die Abnahme und Eintragung für dich übernehmen, vereinbaren wir im Angebot.' },
+  { q: 'Bekomme ich eine Gewährleistung?', a: 'Ja. Für unsere Ausbauarbeiten gelten die gesetzlichen Mängelrechte. Wenn etwas nicht stimmt, kommst du zu uns in die Werkstatt und wir bringen es in Ordnung.' },
+];
+---
+<Base
+  title="Leistungen: Van-Ausbau aus einer Hand | New Nomad Braunschweig"
+  description={description}
+  crumbs={crumbs}
+  schema={[serviceSchema('Ausbau von Fernreise- und Expeditionsmobilen', description, '/leistungen/'), faqSchema(faq)]}
+>
+  <PageHero eyebrow="Leistungen" title="Vom Fahrzeug zum Fernreisemobil." lead="Planung, Ausbau und Technik kommen bei uns aus einer Hand. So passt am Ende zusammen, was zusammengehört: der Raum, das Gewicht und die Anlage dahinter." crumbs={crumbs}>
+    <a class="btn btn--light" href="/kontakt/">Projekt anfragen <Arrow /></a>
+    <a class="btn btn--ghost" href="/ablauf/">So läuft es ab</a>
+  </PageHero>
+
+  <section class="wrap intro">
+    <p class="intro-text" data-reveal>Jedes Bauteil wird exakt gefertigt, damit aus vielen Teilen ein ruhiger, funktionaler Raum entsteht.</p>
+    <div class="intro-body" data-reveal>
+      <p>Ein Reisefahrzeug ist ein kleines Haus, das fährt, wackelt, friert und schwitzt. Möbel, Strom, Wasser und Heizung teilen sich wenige Quadratmeter und beeinflussen sich gegenseitig. Deshalb planen wir sie nicht nacheinander, sondern zusammen.</p>
+      <p>In unseren Serienmodellen N°6 und N°7 steckt jede dieser Leistungen bereits drin. Beim N° ONE entscheidest du über jeden Punkt mit.</p>
+    </div>
+  </section>
+
+  <section class="wrap pad">
+    <ul class="tiles" data-stagger>
+      {leistungen.map((l, i) => (
+        <li>
+          <a class="tile" href={leistungPath(l)}>
+            <span class="num">0{i + 1}</span>
+            <h3>{l.name}</h3>
+            <p>{l.text}</p>
+            <span class="more">Mehr dazu <Arrow /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap duo">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal>Die Basis</p>
+        <h2 data-reveal>Alles beginnt mit dem richtigen Fahrzeug.</h2>
+        <p data-reveal>Ob 6 oder 7 Meter, 4×4 oder individuell konfiguriert: Die Basis entscheidet, was später daraus werden kann. Wir wählen das Fahrzeug passend zu deinen Anforderungen und deiner Art zu reisen.</p>
+        <p data-reveal>Du hast schon ein Fahrzeug? Dann schauen wir es uns gemeinsam an, bevor wir etwas planen.</p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn--dark" href="/nomads/">Nomads ansehen <Arrow /></a>
+          <a class="btn btn--ghost" href="/ratgeber/sprinter-4x4-6-oder-7-meter/">6 oder 7 Meter?</a>
+        </div>
+      </div>
+      <Media name="stack-handwerk" class="duo-img duo-img--wide" />
+    </div>
+  </section>
+
+  <Faq items={faq} title="Fragen zu unseren Leistungen" />
+  <Cta />
+</Base>

@@ -1,52 +1,64 @@
 ---
 import { business } from '../site';
+import { nomadLinks, leistungLinks } from '../nav';
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
 ---
 <footer class="site-footer">
   <div class="wrap grid">
-    <div>
+    <div class="about">
       <p class="logo">NEW NOMAD</p>
       <p class="muted">Fernreise- und Expeditionsmobile aus Braunschweig. N°6 und N°7 in Serie, der N° ONE als Einzelstück.</p>
+      <address>
+        {business.street}, {business.zip} {business.city}<br />
+        <a href={tel}>{business.phoneDisplay}</a> · <a href={`mailto:${business.email}`}>{business.email}</a>
+      </address>
     </div>
-    <address>
-      <strong>{business.name}</strong><br />
-      {business.street}<br />
-      {business.zip} {business.city}<br />
-      <a href={`tel:${business.phone.replace(/\s/g, '')}`}>{business.phoneDisplay}</a><br />
-      <a href={`mailto:${business.email}`}>{business.email}</a>
-    </address>
-    <nav aria-label="Fußnavigation">
+    <nav aria-label="Nomads">
+      <p class="head">Nomads</p>
       <ul>
-        <li><a href="/#nomads">Nomads</a></li>
-        <li><a href="/#leistungen">Leistungen</a></li>
-        <li><a href="/#werkstatt">Werkstatt</a></li>
-        <li><a href="/#ueber-uns">Über uns</a></li>
-        <li><a href="/#anfrage">Anfragen</a></li>
+        {nomadLinks.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/nomads/">Alle Nomads</a></li>
+        <li><a href="/projekte/">Prototyp im Bau</a></li>
       </ul>
     </nav>
-    <nav aria-label="Rechtliches">
+    <nav aria-label="Leistungen">
+      <p class="head">Leistungen</p>
       <ul>
+        {leistungLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/ablauf/">Ablauf</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="New Nomad">
+      <p class="head">New Nomad</p>
+      <ul>
+        <li><a href="/van-ausbau-braunschweig/">Van-Ausbau Braunschweig</a></li>
+        <li><a href="/werkstatt/">Werkstatt mieten</a></li>
+        <li><a href="/ratgeber/">Ratgeber</a></li>
+        <li><a href="/ueber-uns/">Über uns</a></li>
+        <li><a href="/kontakt/">Kontakt</a></li>
         <li><a href={business.instagram} rel="noopener">Instagram</a></li>
-        <li><a href="/impressum/">Impressum</a></li>
-        <li><a href="/datenschutz/">Datenschutz</a></li>
-        <li><a href="/agb/">AGB</a></li>
       </ul>
     </nav>
   </div>
-  <div class="wrap bottom">© {new Date().getFullYear()} {business.name} · {business.city}</div>
+  <div class="wrap bottom">
+    <span>© {new Date().getFullYear()} {business.name} · {business.city}</span>
+    <span class="legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+  </div>
 </footer>
 
 <style>
   .site-footer { background: var(--night); color: #e9e7e1; padding: 80px 0 32px; }
-  .grid { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr; gap: 40px; }
+  .grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.1fr; gap: 40px; }
   .logo { font: 800 28px/1 var(--font-display); letter-spacing: -0.02em; color: #fff; }
-  .muted { color: rgba(233,231,225,.6); max-width: 32ch; }
-  address { font-style: normal; line-height: 1.8; }
+  .muted { color: rgba(233,231,225,.6); max-width: 34ch; }
+  .head { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(233,231,225,.5); margin-bottom: 12px; }
+  address { font-style: normal; line-height: 1.8; margin-top: 20px; }
   ul { list-style: none; margin: 0; padding: 0; line-height: 2; }
-  a { text-decoration: none; }
-  a { display: inline-block; padding: 2px 0; }
+  a { text-decoration: none; display: inline-block; padding: 2px 0; }
   a:hover { color: var(--accent); }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-  .bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; color: rgba(233,231,225,.5); }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; color: rgba(233,231,225,.5); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .legal { display: flex; gap: 24px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; } }
 </style>

@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { faqSchema } from '../seo';
+
+const crumbs = [{ label: 'Ablauf' }];
+const blocks = [
+  {
+    h: 'Kennenlernen',
+    p: [
+      'Am Anfang steht ein Gespräch, am Telefon oder bei uns in der Werkstatt. Du erzählst, wohin es gehen soll, mit wem du reist und was dir unterwegs wichtig ist. Wir hören zu und sagen dir ehrlich, was wir für sinnvoll halten.',
+      'Danach weißt du, ob ein Serienmodell zu dir passt oder ein N° ONE, und mit welchem Kostenrahmen du rechnen kannst. Das Gespräch kostet nichts.',
+    ],
+  },
+  {
+    h: 'Angebot und Auftrag',
+    p: [
+      'Du bekommst ein schriftliches Angebot, in dem steht, was wir bauen und was es kostet. Wenn du dein eigenes Fahrzeug mitbringst, schauen wir es uns vorher gemeinsam an. Finden wir dabei etwas, das den Ausbau schwieriger macht, erfährst du das vor dem Vertrag und nicht mittendrin.',
+      'Mit deiner Zusage und unserer Auftragsbestätigung steht der Vertrag. Bei größeren Aufträgen zahlst du in drei Schritten: die Hälfte zu Beginn, ein Viertel nach der Rohinstallation und ein Viertel zur Fertigstellung.',
+    ],
+  },
+  {
+    h: 'Konzept und 3D-Planung',
+    p: [
+      'Beim N° ONE entsteht jetzt dein Grundriss als 3D-Modell. Du gehst ihn durch, wir ändern, was nicht passt, und du suchst Materialien an echten Mustern aus. Gebaut wird erst, wenn du mit dem Plan zufrieden bist.',
+      'Bei N°6 und N°7 ist dieser Schritt kurz. Der Grundriss steht, du wählst nur noch das Zubehör für außen.',
+    ],
+  },
+  {
+    h: 'Bau in Braunschweig',
+    p: [
+      'Bei der Übergabe deines Fahrzeugs halten wir den Zustand gemeinsam mit Fotos fest. Dann beginnt die Arbeit: dämmen, verkabeln, Leitungen legen, Möbel bauen und einpassen.',
+      'Zwischendurch zeigen wir dir den Stand. Du kannst jederzeit vorbeikommen. Wenn du unterwegs noch etwas ändern möchtest, nennen wir dir vorher, was das für Preis und Termin bedeutet.',
+    ],
+  },
+  {
+    h: 'Übergabe',
+    p: [
+      'Wenn dein Nomad fertig ist, gehen wir jedes System gemeinsam durch: Strom, Wasser, Heizung, jede Klappe und jeden Schalter. Du bekommst die Unterlagen zu allem, was wir eingebaut haben.',
+      'Danach gehört die Straße dir. Wenn später etwas ist, weißt du, wo du uns findest.',
+    ],
+  },
+];
+const faq = [
+  { q: 'Wie lange dauert ein Ausbau?', a: 'Das hängt vom Umfang ab und davon, wie schnell Fahrzeug und Material da sind. Ein Serienmodell geht schneller als ein Einzelstück. Den voraussichtlichen Termin nennen wir dir mit dem Angebot.' },
+  { q: 'Kann ich während des Baus noch etwas ändern?', a: 'Ja. Wir halten Änderungen schriftlich fest und sagen dir vorher, was sie kosten und ob sich der Termin verschiebt.' },
+  { q: 'Muss ich aus der Region kommen?', a: 'Nein. Viele kommen aus dem Raum Braunschweig, Hannover und Wolfsburg, aber wir bauen für Menschen aus ganz Deutschland. Die Planung lässt sich gut aus der Ferne machen, für Übergabe und Abholung kommst du zu uns.' },
+  { q: 'Was passiert, wenn ihr am Fahrzeug einen versteckten Schaden findet?', a: 'Dann melden wir uns sofort. Nötige Zusatzarbeiten und ihre Kosten stimmen wir mit dir ab, bevor wir weiterbauen.' },
+];
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'So entsteht ein Nomad: Ablauf eines Van-Ausbaus bei New Nomad',
+  step: blocks.map((b, i) => ({ '@type': 'HowToStep', position: i + 1, name: b.h, text: b.p.join(' ') })),
+};
+---
+<Base
+  title="Ablauf: In 5 Schritten zum Expeditionsmobil | New Nomad"
+  description="Vom ersten Gespräch bis zur Übergabe: So läuft ein Van-Ausbau bei New Nomad in Braunschweig ab. Mit Angebot, 3D-Planung, Bau und Zahlungsplan."
+  crumbs={crumbs}
+  schema={[howTo, faqSchema(faq)]}
+>
+  <PageHero eyebrow="So entsteht dein Nomad" title="Fünf Schritte bis zur ersten Reise." lead="Ein Ausbau ist Vertrauenssache. Deshalb sagen wir dir vorher, was wann passiert, was es kostet und wo du mitentscheidest." crumbs={crumbs}>
+    <a class="btn btn--light" href="/kontakt/">Gespräch vereinbaren <Arrow /></a>
+  </PageHero>
+
+  <Blocks blocks={blocks} numbered />
+
+  <Faq items={faq} title="Fragen zum Ablauf" />
+  <Cta title="Der erste Schritt ist ein Gespräch." />
+</Base>

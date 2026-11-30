@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Media from '../components/Media.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Cta from '../components/Cta.astro';
+import { business } from '../site';
+import { abs } from '../seo';
+
+const crumbs = [{ label: 'Über uns' }];
+const blocks = [
+  {
+    h: 'Weniger, dafür richtig',
+    p: [
+      'In einem Van zählt jeder Zentimeter. Doch nicht jeder Zentimeter muss gefüllt werden. Manchmal entsteht Qualität durch Ruhe, klare Linien und Materialien, die sich gut anfühlen.',
+      'Wir lassen lieber etwas weg, als etwas einzubauen, das du nach drei Wochen nicht mehr benutzt.',
+    ],
+  },
+  {
+    h: 'Ehrlich, auch wenn es unbequem ist',
+    p: [
+      'Wir sagen dir, wenn ein Wunsch zu schwer wird, zu viel Strom braucht oder auf Pisten nicht lange hält. Und wir nennen Preise und Termine erst dann, wenn wir sie halten können.',
+    ],
+  },
+  {
+    h: 'Gebaut, um benutzt zu werden',
+    p: [
+      'Ein Nomad ist kein Ausstellungsstück. Er soll Sand, Regen, nasse Hunde und Wellblechpisten aushalten und nach Jahren noch gern bewohnt werden. Danach wählen wir Materialien und Technik aus.',
+    ],
+  },
+];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: abs('/ueber-uns/'),
+  mainEntity: { '@type': 'Person', name: business.owner, jobTitle: 'Gründer', worksFor: { '@id': `${business.url}/#business` } },
+};
+---
+<Base
+  title="Über uns: Levent Demir & die Idee dahinter | New Nomad"
+  description="Levent Demir hat New Nomad in Braunschweig gegründet. Er kommt aus dem UI/UX-Design und baut Fernreisemobile, die einfach und benutzerfreundlich sind."
+  crumbs={crumbs}
+  schema={[person]}
+>
+  <PageHero eyebrow="Über uns" title="Wir gestalten Räume, die bleiben." lead="New Nomad ist eine kleine Werkstatt in Braunschweig. Wir bauen Fernreisemobile für Menschen, die unterwegs zu Hause sein wollen." crumbs={crumbs} />
+
+  <section class="wrap pad duo">
+    <Media name="levent" class="duo-img" eager />
+    <div>
+      <p class="eyebrow eyebrow--accent" data-reveal>Der Gründer</p>
+      <h2 data-reveal>Hallo, ich bin Levent.</h2>
+      <p class="big" data-reveal>Ich habe New Nomad gegründet. Ursprünglich komme ich aus dem UI/UX-Design, wo moderne Ästhetik und Funktionalität an erster Stelle stehen. Diesen Anspruch findest du in jedem Van wieder, den wir ausbauen.</p>
+      <p data-reveal>Für mich gibt es Parallelen zwischen dem Bau eines Vans und dem Design einer Webseite: Beides muss einfach, kompakt und benutzerfreundlich sein. In beiden Fällen merkt man gute Arbeit daran, dass man nicht darüber nachdenken muss.</p>
+      <p data-reveal>Die Welt der Campervans ist so vielfältig wie die Menschen, die sie nutzen. Manche suchen eine Standardlösung für den Campingplatz. Andere träumen von Freiheit, Autarkie und Abenteuer, wie moderne Nomaden. Für die bauen wir.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="eyebrow eyebrow--accent" data-reveal>Wofür wir stehen</p>
+  </section>
+  <div class="tight"><Blocks blocks={blocks} /></div>
+
+  <section class="wrap pad">
+    <ul class="next-list" data-reveal>
+      <li><a href="/nomads/">Unsere Nomads <Arrow /></a></li>
+      <li><a href="/van-ausbau-braunschweig/">Die Werkstatt in Braunschweig <Arrow /></a></li>
+      <li><a href="/ablauf/">So arbeiten wir mit dir zusammen <Arrow /></a></li>
+      <li><a href="/projekte/">Der Prototyp im Bau <Arrow /></a></li>
+    </ul>
+  </section>
+
+  <Cta title="Lern uns kennen." text="Am besten bei einem Kaffee in der Werkstatt. Schreib uns oder ruf an, dann machen wir einen Termin aus." />
+</Base>
+
+<style>
+  .big { color: var(--ink) !important; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; }
+  .tight :global(.blocks) { padding-top: 16px; }
+</style>

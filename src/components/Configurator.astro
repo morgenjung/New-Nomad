@@ -1,0 +1,147 @@
+---
+// „Nomad zusammenstellen“: Modell und Bausteine wählen, daraus entsteht eine vorbereitete E-Mail.
+import Arrow from './Arrow.astro';
+import Media from './Media.astro';
+import type { MediaName } from '../media';
+import { business } from '../site';
+import { nomads, exteriorOptions } from '../data/nomads';
+
+const mail = (subject: string) => `mailto:${business.email}?subject=${encodeURIComponent(subject)}`;
+const bases = nomads.map((n) => ({ id: n.id, kind: n.kind, name: n.name, meta: n.meta, tag: n.tag, text: n.text }));
+const modules = [
+  { group: 'Interior', only: 'one', hint: 'Planung und Gestaltung', items: ['Innenraumgestaltung', 'Raumkonzept', 'Ausbauplanung', '3D-Planung & Visualisierung'] },
+  { group: 'Ausbau', only: 'one', hint: 'Möbel und Technik', items: ['Individueller Innenausbau', 'Fenster & Dachluken', 'Belüftung & Klimatisierung', 'Heizung & Sanitär', 'Elektrik & Licht'] },
+  { group: 'Exterior', only: '', hint: 'Alles für draußen', items: exteriorOptions },
+];
+---
+<form class="config" data-config id="konfigurator">
+  <div class="config-visual">
+    <div class="config-stage">
+      {bases.map((b, i) => (
+        <Media name={`${b.id}-aussen` as MediaName} class="stage-img" data-stage={b.id} hidden={i !== 0} />
+      ))}
+      {bases.map((b) => (
+        <Media name={`${b.id}-grundriss` as MediaName} class="stage-img stage-plan" data-stage-plan={b.id} hidden />
+      ))}
+      <span class="badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="c7" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs><text><textPath href="#c7">4×4 · OFFROAD · FERNREISE · </textPath></text></svg>
+      </span>
+      <div class="view-toggle" role="group" aria-label="Ansicht">
+        <button type="button" data-view="aussen" aria-pressed="true">Außen</button>
+        <button type="button" data-view="plan" aria-pressed="false">Grundriss</button>
+      </div>
+    </div>
+    <div class="stage-meta" aria-live="polite">
+      <strong data-out="name">{bases[0].name}</strong>
+      <span data-out="meta">{bases[0].meta}</span>
+    </div>
+  </div>
+
+  <div class="config-steps">
+    <fieldset>
+      <legend><span class="num">01</span> Modell wählen</legend>
+      <div class="base-list">
+        <p class="base-group">Serienmodelle <span>fester Grundriss, feste Ausstattung</span></p>
+        {bases.filter((b) => b.kind === 'serie').map((b, i) => (
+          <label class="base">
+            <input type="radio" name="basis" value={b.id} data-kind={b.kind} data-name={b.name} data-meta={b.meta} checked={i === 0} />
+            <span class="base-head">
+              <span class="base-title"><strong>{b.name}</strong><em>{b.meta}</em></span>
+              <span class="base-tag">{b.tag}</span>
+              <span class="base-check" aria-hidden="true"></span>
+            </span>
+            <span class="base-text">{b.text}</span>
+          </label>
+        ))}
+        <p class="base-group">Individualausbau <span>gibt es nur einmal</span></p>
+        {bases.filter((b) => b.kind === 'one').map((b) => (
+          <label class="base base--one">
+            <input type="radio" name="basis" value={b.id} data-kind={b.kind} data-name={b.name} data-meta={b.meta} />
+            <span class="base-head">
+              <span class="base-title"><strong>{b.name}</strong><em>{b.meta}</em></span>
+              <span class="base-tag">{b.tag}</span>
+              <span class="base-check" aria-hidden="true"></span>
+            </span>
+            <span class="base-text">{b.text}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="num">02</span> <span data-out="step2">Zubehör wählen</span> <small>optional</small></legend>
+      <p class="step-note" data-out="step2-note">Grundriss und Ausbau stehen beim Serienmodell fest. Zubehör für außen kannst du dazu wählen.</p>
+      {modules.map((m) => (
+        <div class="mod-group" data-only={m.only} hidden={m.only === 'one'}>
+          <p class="mod-title">{m.group} <span>{m.hint}</span></p>
+          <div class="chips">
+            {m.items.map((item) => (
+              <label class="chip"><input type="checkbox" name="modul" value={item} data-group={m.group} /><span>{item}</span></label>
+            ))}
+          </div>
+        </div>
+      ))}
+    </fieldset>
+
+    <div class="config-summary">
+      <div>
+        <p class="eyebrow">Deine Auswahl</p>
+        <p class="summary-line" aria-live="polite"><strong data-out="sum-name">{bases[0].name}</strong> <span data-out="sum-mods">Serienmodell</span></p>
+      </div>
+      <a class="btn btn--dark" data-config-send href={mail('Anfrage N°7')}>Auswahl anfragen <Arrow /></a>
+      <p class="summary-note">Öffnet eine E-Mail mit deiner Auswahl. Unverbindlich. Den Preis besprechen wir persönlich.</p>
+    </div>
+  </div>
+</form>
+
+<script>
+  // Nomad zusammenstellen
+  const form = document.querySelector<HTMLFormElement>('[data-config]');
+  if (form) {
+    const send = form.querySelector<HTMLAnchorElement>('[data-config-send]')!;
+    const email = new URL(send.href).pathname;
+    const out = (k: string) => form.querySelectorAll<HTMLElement>(`[data-out="${k}"]`);
+    let view = 'aussen';
+    const render = () => {
+      const base = form.querySelector<HTMLInputElement>('input[name="basis"]:checked')!;
+      const isOne = base.dataset.kind === 'one';
+      form.querySelectorAll<HTMLElement>('[data-only]').forEach((g) => {
+        const show = g.dataset.only !== 'one' || isOne;
+        g.hidden = !show;
+        if (!show) g.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
+      });
+      out('step2').forEach((el) => (el.textContent = isOne ? 'Bausteine wählen' : 'Zubehör wählen'));
+      out('step2-note').forEach((el) => (el.textContent = isOne ? 'Beim N° ONE ist alles offen. Wähle, was dir wichtig ist. Den Rest klären wir im Gespräch.' : 'Grundriss und Ausbau stehen beim Serienmodell fest. Zubehör für außen kannst du dazu wählen.'));
+      const mods = [...form.querySelectorAll<HTMLInputElement>('input[name="modul"]:checked')];
+      form.querySelectorAll<HTMLElement>('[data-stage]').forEach((el) => { el.hidden = !(view === 'aussen' && el.dataset.stage === base.value); });
+      form.querySelectorAll<HTMLElement>('[data-stage-plan]').forEach((el) => { el.hidden = !(view === 'plan' && el.dataset.stagePlan === base.value); });
+      out('name').forEach((el) => (el.textContent = base.dataset.name!));
+      out('meta').forEach((el) => (el.textContent = base.dataset.meta!));
+      out('sum-name').forEach((el) => (el.textContent = base.dataset.name!));
+      const kind = isOne ? 'Einzelstück' : 'Serienmodell';
+      const word = isOne ? ['Baustein', 'Bausteinen'] : ['Zubehör', 'Zubehörteilen'];
+      out('sum-mods').forEach((el) => (el.textContent = mods.length === 0 ? kind : `${kind} mit ${mods.length} ${mods.length === 1 ? word[0] : word[1]}`));
+      const groups: Record<string, string[]> = {};
+      mods.forEach((m) => (groups[m.dataset.group!] ||= []).push(m.value));
+      const lines = [
+        'Hallo New Nomad,', '',
+        isOne ? 'ich interessiere mich für einen N° ONE, also einen individuellen Ausbau:' : `ich interessiere mich für das Serienmodell ${base.dataset.name}:`, '',
+        `Modell: ${base.dataset.name} (${base.dataset.meta})`,
+        ...(isOne ? ['Mein Fahrzeug oder Wunschfahrzeug:'] : []),
+        ...Object.entries(groups).map(([g, items]) => `${g}: ${items.join(', ')}`),
+        '', 'Wohin ich reisen will:', '', 'Wann es losgehen soll:', '',
+      ];
+      send.href = `mailto:${email}?subject=${encodeURIComponent(`Anfrage ${base.dataset.name}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    };
+    form.addEventListener('change', render);
+    form.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((btn) => btn.addEventListener('click', () => {
+      view = btn.dataset.view!;
+      form.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b2) => b2.setAttribute('aria-pressed', String(b2 === btn)));
+      render();
+    }));
+    const want = new URLSearchParams(location.search).get('modell');
+    const wanted = want ? form.querySelector<HTMLInputElement>(`input[name="basis"][value="${want.replace(/[^a-z0-9]/g, '')}"]`) : null;
+    if (wanted) wanted.checked = true;
+    render();
+  }
+</script>

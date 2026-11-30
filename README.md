@@ -49,3 +49,34 @@ Die Seite besteht nach dem Build nur aus Dateien in `dist/` und läuft auf jedem
 - Renderings, Werkstattfotos und das Hero-Video liefern (Plätze siehe `src/media.ts`)
 - Unterseiten: Nomads, Leistungen, Werkstatt, Über uns, Kontakt (mit Formular), Impressum, Datenschutz, AGB
 - Vorschau-Subdomain und FTP-Zugang bei All-Inkl, später Domain-Umstellung
+
+## Seiten und Texte
+
+Die Seite besteht aus vielen einzelnen Unterseiten. Die Texte der Modelle, Leistungen und Ratgeber-Artikel
+stehen jeweils in einer Datei, aus der die Seiten automatisch entstehen:
+
+| Was | Datei | Adresse |
+| --- | --- | --- |
+| Nomads N°6, N°7, N° ONE | `src/data/nomads.ts` | `/nomads/…` |
+| Leistungen | `src/data/leistungen.ts` | `/leistungen/…` |
+| Ratgeber-Artikel | `src/data/ratgeber.ts` | `/ratgeber/…` |
+| Menü | `src/nav.ts` | |
+| Firmendaten | `src/site.ts` | |
+
+Ein neuer Ratgeber-Artikel ist ein weiterer Eintrag in `src/data/ratgeber.ts`. Er erscheint dann von selbst
+in der Übersicht, in der Sitemap und mit eigenen strukturierten Daten.
+
+Alle übrigen Seiten liegen als einzelne Dateien in `src/pages/`.
+
+### Kontaktformular
+
+Das Formular auf `/kontakt/` schickt an `public/kontakt/senden.php`. Das Skript prüft die Eingaben und
+verschickt sie per E-Mail an die Adresse oben in der Datei. Es speichert nichts. Es läuft nur auf dem
+Webspace bei All-Inkl, nicht in der lokalen Vorschau.
+
+### Vor dem Start auf newnomad.de noch offen
+
+- AGB von der alten Seite übernehmen (Seite `/agb/` fehlt noch)
+- Datenschutzerklärung und Impressum rechtlich prüfen lassen
+- Kontaktformular auf der Vorschau einmal testen (kommt die E-Mail an?)
+- Platzhalter durch Renderings und Fotos ersetzen

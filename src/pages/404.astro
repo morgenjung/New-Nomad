@@ -2,13 +2,18 @@
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 ---
-<Base title="Seite nicht gefunden | New Nomad" description="Diese Seite gibt es nicht mehr.">
-  <section class="nf">
+<Base title="Seite nicht gefunden | New Nomad" description="Diese Seite gibt es bei New Nomad nicht oder nicht mehr. Hier geht es zurück zu den Nomads, den Leistungen und zum Kontakt." noindex>
+  <section class="nf" data-header-over>
     <div class="wrap">
       <p class="eyebrow">Fehler 404</p>
       <h1>Hier geht es<br />nicht weiter.</h1>
       <p>Diese Seite gibt es nicht oder nicht mehr. Auf der Startseite findest du alles zu unseren Nomads.</p>
-      <a class="btn btn--light" href="/">Zur Startseite <Arrow /></a>
+      <div class="nf-actions">
+        <a class="btn btn--light" href="/">Zur Startseite <Arrow /></a>
+        <a class="btn btn--ghost" href="/nomads/">Nomads</a>
+        <a class="btn btn--ghost" href="/leistungen/">Leistungen</a>
+        <a class="btn btn--ghost" href="/kontakt/">Kontakt</a>
+      </div>
     </div>
   </section>
 </Base>
@@ -18,4 +23,5 @@ import Arrow from '../components/Arrow.astro';
   .nf .eyebrow { color: var(--accent); margin-bottom: 20px; }
   .nf h1 { font-size: clamp(46px, 9vw, 140px); margin-bottom: 28px; }
   .nf p { max-width: 44ch; color: rgba(255,255,255,.8); margin-bottom: 28px; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 </style>
