@@ -1,0 +1,353 @@
+---
+// Labor: Ideen für neue Abschnitte, zum Ansehen und Aussuchen. Nicht für Google (noindex, nicht in der Sitemap).
+// Jede Idee steht für sich. Was gefällt, wandert als eigener Baustein auf die passende Seite.
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { leistungen, leistungPath } from '../data/leistungen';
+import { nomads, nomadPath } from '../data/nomads';
+
+// Idee 1: ein Tag unterwegs
+const tag = [
+  { zeit: '07:10', bg: '#ead9bf', ink: '#161614', titel: 'Schiebetür auf.', text: 'Der Kaffee kocht, draußen ist noch niemand wach. Die Küche aus Eiche und Fenix steht genau da, wo du sie morgens brauchst.', stichwort: 'Küche · Eiche × Fenix' },
+  { zeit: '13:30', bg: '#efede7', ink: '#161614', titel: 'Die Straße hört auf. Du nicht.', text: 'Beide Serienmodelle fahren mit Allrad. Und weil wir leicht bauen, bleibt Zuladung für das, was du wirklich mitnehmen willst.', stichwort: '4×4 · Leichtbau' },
+  { zeit: '19:00', bg: '#c49a62', ink: '#161614', titel: 'Der Sand bleibt draußen.', text: 'Die Außendusche sitzt fest am Fahrzeug und ist sofort griffbereit. Für Füße, Fahrräder und Hundepfoten.', stichwort: 'Integrierte Außendusche' },
+  { zeit: '23:15', bg: '#121311', ink: '#ffffff', titel: 'Licht aus. Ruhe.', text: 'Das Plissee verschwindet tagsüber im Rahmen und macht es jetzt dunkel. Strom, Wasser und Heizung reichen, damit du morgen einfach noch bleibst.', stichwort: 'Plissee · Autarkie' },
+];
+
+// Idee 2: Kompass. Luftlinie und Richtung ab Braunschweig, aus Koordinaten berechnet.
+const BS = { lat: 52.27, lon: 10.52 };
+const rad = (d: number) => (d * Math.PI) / 180;
+const ziele = [
+  { name: 'Nordkap', land: 'Norwegen', lat: 71.17, lon: 25.78 },
+  { name: 'Reykjavík', land: 'Island', lat: 64.15, lon: -21.94 },
+  { name: 'Lissabon', land: 'Portugal', lat: 38.72, lon: -9.14 },
+  { name: 'Marrakesch', land: 'Marokko', lat: 31.63, lon: -7.99 },
+  { name: 'Istanbul', land: 'Türkei', lat: 41.01, lon: 28.98 },
+  { name: 'Tiflis', land: 'Georgien', lat: 41.72, lon: 44.83 },
+].map((z) => {
+  const p1 = rad(BS.lat), p2 = rad(z.lat), dl = rad(z.lon - BS.lon);
+  const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2));
+  const grad = ((Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) * 180) / Math.PI + 360) % 360;
+  const richtungen = ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'];
+  return { ...z, km: Math.round(km / 10) * 10, grad: Math.round(grad), richtung: richtungen[Math.round(grad / 45) % 8] };
+});
+const fmt = (n: number) => n.toLocaleString('de-DE');
+
+// Idee 4: Längenvergleich
+const n6 = nomads.find((n) => n.id === 'n6')!;
+const n7 = nomads.find((n) => n.id === 'n7')!;
+const one = nomads.find((n) => n.id === 'one')!;
+---
+<Base title="Labor: Ideen für neue Abschnitte | New Nomad" description="Entwürfe für neue Abschnitte der New Nomad Webseite." noindex>
+  <header class="lab-intro wrap">
+    <p class="eyebrow">Labor · nur zum Ansehen</p>
+    <h1>Vier Ideen für neue Abschnitte.</h1>
+    <p>Jede Idee steht für sich und nutzt Texte, die es auf der Seite schon gibt. Sag einfach, welche dir gefallen, dann baue ich sie auf der passenden Seite ein.</p>
+  </header>
+
+  <!-- IDEE 1 -->
+  <p class="lab-label wrap"><strong>Idee 1</strong> Ein Tag unterwegs. Die Uhr läuft beim Scrollen von morgens bis nachts, die Farbe wandert mit. Passt auf die Startseite oder die Modellseiten.</p>
+  <section class="day" data-day aria-label="Ein Tag im Nomad">
+    <div class="day-stage">
+      <div class="wrap day-inner">
+        <div class="day-clock" aria-hidden="true">
+          <span class="day-time" data-day-time>{tag[0].zeit}</span>
+          <span class="day-arc"><i data-day-sun></i></span>
+        </div>
+        <div class="day-panels">
+          {tag.map((t, i) => (
+            <article class="day-panel" data-day-panel data-zeit={t.zeit} data-bg={t.bg} data-ink={t.ink} data-active={i === 0 ? '' : undefined} style={`--bg:${t.bg};--fg:${t.ink}`}>
+              <p class="day-kicker"><span class="day-zeit">{t.zeit} Uhr · </span>{t.stichwort}</p>
+              <h2>{t.titel}</h2>
+              <p>{t.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEE 2 -->
+  <p class="lab-label wrap"><strong>Idee 2</strong> Kompass ab Braunschweig. Ziel antippen, die Nadel dreht sich in die Richtung. Verbindet Fernweh mit dem Standort, gut für die Startseite oder „Van-Ausbau Braunschweig“.</p>
+  <section class="compass" data-compass>
+    <div class="wrap compass-grid">
+      <div class="compass-copy">
+        <p class="eyebrow" data-reveal>Gebaut in Braunschweig</p>
+        <h2 data-reveal>Von hier aus liegt alles in Reichweite.</h2>
+        <p data-reveal>Unsere Werkstatt steht in Braunschweig. Wohin dein Nomad danach fährt, entscheidest du.</p>
+        <ul class="compass-list" data-reveal>
+          {ziele.map((z, i) => (
+            <li>
+              <button type="button" data-compass-ziel data-grad={z.grad} data-km={fmt(z.km)} data-richtung={z.richtung} data-name={z.name} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="n">{z.name}</span><span class="l">{z.land}</span><span class="k">{fmt(z.km)} km</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p class="compass-note">Entfernungen als Luftlinie ab Braunschweig, gerundet.</p>
+      </div>
+      <div class="compass-dial" aria-hidden="true">
+        <div class="dial">
+          <span class="dial-n">N</span>
+          <span class="dial-needle" data-compass-needle style={`--grad:${ziele[0].grad}deg`}></span>
+          <div class="dial-center">
+            <strong data-compass-km>{fmt(ziele[0].km)} km</strong>
+            <span data-compass-text>{ziele[0].name}, Richtung {ziele[0].richtung}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEE 3 -->
+  <p class="lab-label wrap"><strong>Idee 3</strong> Sechs Schichten, ein Nomad. Die Leistungen liegen als Platten übereinander und ziehen sich beim Scrollen auseinander. Passt auf die Leistungen-Übersicht.</p>
+  <section class="layers" data-layers>
+    <div class="wrap layers-grid">
+      <div class="layers-copy">
+        <p class="eyebrow" data-reveal>Leistungen</p>
+        <h2 data-reveal>Sechs Schichten, ein Nomad.</h2>
+        <ol class="layers-list">
+          {leistungen.map((l, i) => (
+            <li>
+              <a href={leistungPath(l)} data-layer-link={i}>
+                <span class="num">0{i + 1}</span>
+                <span class="t"><strong>{l.name}</strong><span>{l.text}</span></span>
+                <Arrow />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="layers-view" aria-hidden="true">
+        <div class="plates">
+          {leistungen.map((l, i) => (
+            <div class="plate" data-plate={i} style={`--i:${i}`}><span>0{i + 1}</span><em>{l.name}</em></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEE 4 -->
+  <p class="lab-label wrap"><strong>Idee 4</strong> Ein Meter Unterschied. N°6 und N°7 maßstäblich nebeneinander, der zusätzliche Meter ist hervorgehoben. Passt auf die Nomads-Übersicht.</p>
+  <section class="len wrap" data-len>
+    <p class="eyebrow" data-reveal>N°6 oder N°7</p>
+    <h2 data-reveal>Ein Meter Unterschied.</h2>
+    <div class="len-chart">
+      <div class="len-ruler" aria-hidden="true">{Array.from({ length: 8 }).map((_, i) => <span>{i} m</span>)}</div>
+      <a class="len-row" href={nomadPath(n6)}>
+        <span class="len-name">{n6.name}</span>
+        <span class="len-bar" style="--m:6"><i data-len-bar></i></span>
+        <span class="len-text"><strong>6 Meter.</strong> Wendig, kompakt und schnell abseits der Route.</span>
+      </a>
+      <a class="len-row" href={nomadPath(n7)}>
+        <span class="len-name">{n7.name}</span>
+        <span class="len-bar" style="--m:7"><i data-len-bar></i><b data-len-plus>+ 1 m</b></span>
+        <span class="len-text"><strong>7 Meter.</strong> Der Meter mehr wird Wohnbereich und Stauraum.</span>
+      </a>
+      <a class="len-row len-row--one" href={nomadPath(one)}>
+        <span class="len-name">{one.name}</span>
+        <span class="len-bar" style="--m:7"><i></i></span>
+        <span class="len-text"><strong>So lang wie dein Plan.</strong> Fahrzeug und Grundriss legen wir gemeinsam fest.</span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Idee 1: Uhr und Farbe folgen dem Scrollen
+  const day = document.querySelector<HTMLElement>('[data-day]');
+  if (day && !reduce) {
+    day.classList.add('is-js');
+    const stage = day.querySelector<HTMLElement>('.day-stage')!;
+    const panels = [...day.querySelectorAll<HTMLElement>('[data-day-panel]')];
+    const time = day.querySelector<HTMLElement>('[data-day-time]')!;
+    const sun = day.querySelector<HTMLElement>('[data-day-sun]')!;
+    const mins = panels.map((p) => { const [h, m] = p.dataset.zeit!.split(':').map(Number); return h * 60 + m; });
+    let active = -1;
+    ScrollTrigger.create({
+      trigger: day, start: 'top top', end: 'bottom bottom', scrub: true,
+      onUpdate: (self) => {
+        const f = self.progress * (panels.length - 1);
+        const i = Math.min(panels.length - 2, Math.floor(f)), t = f - i;
+        // Farbe erst im letzten Drittel jedes Abschnitts überblenden, damit der Text ruhig lesbar bleibt
+        const k = gsap.utils.clamp(0, 1, (t - 0.6) / 0.4);
+        stage.style.setProperty('--bg', gsap.utils.interpolate(panels[i].dataset.bg!, panels[i + 1].dataset.bg!, k));
+        stage.style.setProperty('--fg', gsap.utils.interpolate(panels[i].dataset.ink!, panels[i + 1].dataset.ink!, k));
+        const m = Math.round(mins[i] + (mins[i + 1] - mins[i]) * t);
+        time.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+        sun.style.setProperty('--p', String(self.progress));
+        const now = Math.round(f);
+        if (now !== active) { active = now; panels.forEach((p, n) => (n === now ? p.setAttribute('data-active', '') : p.removeAttribute('data-active'))); }
+      },
+    });
+  }
+
+  // Idee 2: Kompassnadel dreht auf dem kürzesten Weg zum gewählten Ziel
+  const compass = document.querySelector<HTMLElement>('[data-compass]');
+  if (compass) {
+    const needle = compass.querySelector<HTMLElement>('[data-compass-needle]')!;
+    const km = compass.querySelector<HTMLElement>('[data-compass-km]')!;
+    const text = compass.querySelector<HTMLElement>('[data-compass-text]')!;
+    const buttons = [...compass.querySelectorAll<HTMLButtonElement>('[data-compass-ziel]')];
+    let current = Number(buttons[0].dataset.grad);
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const target = Number(b.dataset.grad);
+      current += ((target - current + 540) % 360) - 180;
+      needle.style.setProperty('--grad', `${current}deg`);
+      km.textContent = `${b.dataset.km} km`;
+      text.textContent = `${b.dataset.name}, Richtung ${b.dataset.richtung}`;
+    }));
+  }
+
+  // Idee 3: Platten ziehen sich beim Scrollen auseinander, Liste und Platten heben sich gegenseitig hervor
+  const layers = document.querySelector<HTMLElement>('[data-layers]');
+  if (layers) {
+    const plates = [...layers.querySelectorAll<HTMLElement>('[data-plate]')];
+    if (!reduce) {
+      gsap.fromTo(layers.querySelector('.plates'), { '--gap': 0.12 }, { '--gap': 1, ease: 'none', scrollTrigger: { trigger: layers, start: 'top 80%', end: 'center 45%', scrub: true } });
+    }
+    layers.querySelectorAll<HTMLElement>('[data-layer-link]').forEach((a) => {
+      const p = plates[Number(a.dataset.layerLink)];
+      const on = () => { layers.classList.add('has-focus'); p.classList.add('is-on'); };
+      const off = () => { layers.classList.remove('has-focus'); p.classList.remove('is-on'); };
+      a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off);
+      a.addEventListener('focus', on); a.addEventListener('blur', off);
+    });
+  }
+
+  // Idee 4: Balken wachsen, wenn sie ins Bild kommen
+  const len = document.querySelector<HTMLElement>('[data-len]');
+  if (len && !reduce) {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: len.querySelector('.len-chart'), start: 'top 75%', once: true }, defaults: { ease: 'expo.out' } });
+    tl.from(len.querySelectorAll('[data-len-bar]'), { scaleX: 0, duration: 1.4, stagger: 0.15 })
+      .from(len.querySelector('[data-len-plus]'), { opacity: 0, x: -16, duration: 0.7 }, '-=0.7');
+  }
+</script>
+
+<style>
+  .lab-intro { padding-top: clamp(130px, 16vw, 200px); padding-bottom: 24px; }
+  .lab-intro h1 { font-size: clamp(32px, 4.8vw, 76px); font-weight: 600; margin: 14px 0 18px; }
+  .lab-intro p:last-child { max-width: 56ch; color: var(--ink-soft); font-size: 18px; }
+  .lab-label { margin-top: clamp(56px, 8vw, 110px); margin-bottom: 20px; padding-top: 18px; padding-bottom: 0; max-width: 78ch; margin-left: 0; color: var(--ink-soft); font-size: 15px; }
+  .lab-label strong { display: inline-block; margin-right: 10px; padding: 5px 11px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* IDEE 1: Ein Tag unterwegs */
+  .day-panel { background: var(--bg); color: var(--fg); padding: clamp(40px, 6vw, 80px) var(--gutter); }
+  .day-panel h2 { font-size: clamp(30px, 4.4vw, 68px); margin: 12px 0 16px; max-width: 14ch; }
+  .day-panel p:last-child { max-width: 44ch; font-size: clamp(17px, 1.4vw, 20px); margin: 0; opacity: .85; }
+  .day-kicker { font: 600 13px/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; margin: 0; opacity: .75; }
+  .day-clock { display: none; }
+  .day.is-js { height: 400svh; }
+  .day.is-js .day-stage { --bg: #ead9bf; --fg: #161614; position: sticky; top: 0; height: 100svh; background: var(--bg); color: var(--fg); overflow: hidden; display: flex; align-items: center; }
+  .day.is-js .day-inner { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+  .day.is-js .day-clock { display: block; position: relative; }
+  .day-time { display: block; font: 600 clamp(72px, 13vw, 220px)/.9 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .day-arc { display: block; position: relative; height: 2px; margin-top: clamp(20px, 3vw, 40px); background: currentColor; opacity: .25; max-width: 520px; }
+  .day-arc i { --p: 0; position: absolute; top: -7px; left: calc(var(--p) * 100%); width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: currentColor; }
+  .day.is-js .day-arc { opacity: 1; background: color-mix(in srgb, currentColor 25%, transparent); }
+  .day.is-js .day-panels { display: grid; }
+  .day.is-js .day-panel { grid-area: 1 / 1; background: none; color: inherit; padding: 0; opacity: 0; transform: translateY(24px); transition: opacity .35s var(--ease), transform .6s var(--ease); }
+  .day.is-js .day-panel[data-active] { opacity: 1; transform: none; transition-delay: .12s; }
+  .day.is-js .day-zeit { display: none; }
+
+  /* IDEE 2: Kompass */
+  .compass { background: var(--night); color: #fff; padding: clamp(80px, 11vw, 150px) 0; overflow: clip; }
+  .compass-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+  .compass .eyebrow { color: var(--accent); }
+  .compass h2 { font-size: clamp(30px, 4.2vw, 64px); margin: 14px 0 18px; max-width: 14ch; }
+  .compass-copy > p { color: rgba(255,255,255,.72); max-width: 44ch; }
+  .compass-list { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .compass-list button { width: 100%; display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: baseline; padding: 16px 0; min-height: 48px; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.6); text-align: left; cursor: pointer; transition: color .3s var(--ease), padding-left .4s var(--ease); }
+  .compass-list .n { font: 600 clamp(19px, 1.9vw, 26px)/1.1 var(--font-display); }
+  .compass-list .l { font-size: 14px; }
+  .compass-list .k { font-size: 14px; font-variant-numeric: tabular-nums; min-width: 8ch; text-align: right; }
+  .compass-list button[aria-pressed='true'] { color: #fff; padding-left: 12px; }
+  .compass-list button[aria-pressed='true'] .k { color: var(--accent); }
+  .compass-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .compass-list button:hover { color: #fff; } }
+  .compass-note { font-size: 13px; color: rgba(255,255,255,.45) !important; margin-top: 16px; }
+  .dial { position: relative; width: min(100%, 520px); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; border: 1px solid rgba(255,255,255,.18);
+    background: repeating-conic-gradient(from -0.4deg, rgba(255,255,255,.5) 0 .8deg, transparent .8deg 15deg); }
+  .dial::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: var(--night); }
+  .dial::after { content: ''; position: absolute; inset: 22%; border-radius: 50%; border: 1px dashed rgba(255,255,255,.14); }
+  .dial-n { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); font: 600 14px/1 var(--font-body); letter-spacing: .1em; color: var(--accent); }
+  .dial-needle { position: absolute; inset: 0; transform: rotate(var(--grad)); transition: transform 1.1s cubic-bezier(.34, 1.3, .4, 1); }
+  .dial-needle::before { content: ''; position: absolute; left: 50%; top: 9%; width: 2px; height: 20%; margin-left: -1px; background: var(--accent); }
+  .dial-needle::after { content: ''; position: absolute; left: 50%; top: 6.5%; width: 14px; height: 14px; margin-left: -7px; background: var(--accent); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .dial-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 8px; z-index: 1; }
+  .dial-center strong { font: 600 clamp(32px, 4.4vw, 64px)/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .dial-center span { font-size: 14px; color: rgba(255,255,255,.65); }
+
+  /* IDEE 3: Schichten */
+  .layers { padding: clamp(80px, 11vw, 150px) 0; overflow: clip; }
+  .layers-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .layers .eyebrow { color: var(--accent-ink); }
+  .layers h2 { font-size: clamp(30px, 4.2vw, 64px); margin: 14px 0 28px; }
+  .layers-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--stone-dark); }
+  .layers-list a { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--stone-dark); color: inherit; text-decoration: none; transition: padding-left .4s var(--ease); }
+  .layers-list .num { font: 600 13px/1.7 var(--font-body); letter-spacing: .08em; color: var(--accent-ink); }
+  .layers-list strong { display: block; font: 600 clamp(18px, 1.6vw, 22px)/1.2 var(--font-display); }
+  .layers-list .t span { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-soft); max-width: 46ch; }
+  .layers-list :global(svg) { width: 18px; height: 18px; margin-top: 4px; color: var(--accent-ink); transition: transform .4s var(--ease); }
+  .layers-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .layers-list a:hover { padding-left: 10px; }
+    .layers-list a:hover :global(svg) { transform: translateX(6px); }
+  }
+  .layers-view { display: grid; place-items: center; min-height: clamp(380px, 46vw, 640px); perspective: 1600px; }
+  .plates { --gap: 1; position: relative; width: clamp(200px, 26vw, 360px); aspect-ratio: 2.3 / 1; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg); }
+  .plate { position: absolute; inset: 0; border-radius: 18px; background: color-mix(in srgb, var(--stone) calc(100% - var(--i) * 14%), var(--accent)); border: 1px solid rgba(22,22,20,.14); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset;
+    transform: translateZ(calc((var(--i) - 2.5) * var(--gap) * clamp(34px, 4.4vw, 60px))); transition: background .3s var(--ease), opacity .3s var(--ease); display: flex; align-items: flex-end; justify-content: space-between; padding: 12px 16px; }
+  .plate span { font: 600 12px/1 var(--font-body); letter-spacing: .08em; color: rgba(22,22,20,.6); }
+  .plate em { font: 600 13px/1 var(--font-display); font-style: normal; color: rgba(22,22,20,.75); }
+  .layers.has-focus .plate { opacity: .35; }
+  .layers.has-focus .plate.is-on { opacity: 1; background: var(--ink); }
+  .layers.has-focus .plate.is-on span, .layers.has-focus .plate.is-on em { color: #fff; }
+
+  /* IDEE 4: Längenvergleich */
+  .len { padding-top: clamp(80px, 11vw, 150px); padding-bottom: clamp(80px, 11vw, 150px); }
+  .len .eyebrow { color: var(--accent-ink); }
+  .len h2 { font-size: clamp(30px, 4.4vw, 68px); margin: 14px 0 clamp(32px, 4vw, 56px); }
+  .len-chart { --col: clamp(120px, 12vw, 180px); display: grid; gap: 0; }
+  .len-ruler { margin-left: var(--col); position: relative; display: grid; grid-template-columns: repeat(7, 1fr); font: 600 12px/1 var(--font-body); letter-spacing: .06em; color: var(--ink-soft); padding-bottom: 10px; border-bottom: 1px solid var(--stone-dark); }
+  .len-ruler span { transform: translateX(-50%); white-space: nowrap; }
+  .len-ruler span:first-child { transform: none; }
+  .len-ruler span:last-child { position: absolute; right: 0; top: 0; transform: none; }
+  .len-row { display: grid; grid-template-columns: var(--col) 1fr; align-items: center; row-gap: 10px; padding: 22px 0; border-bottom: 1px solid var(--stone-dark); color: inherit; text-decoration: none; }
+  .len-name { font: 600 clamp(22px, 2.4vw, 34px)/1 var(--font-display); white-space: nowrap; }
+  .len-bar { position: relative; display: block; height: clamp(44px, 5vw, 64px); width: calc(var(--m) / 7 * 100%); }
+  .len-bar i { position: absolute; inset: 0; border-radius: 12px; background: var(--ink); transform-origin: left center; }
+  .len-bar b { position: absolute; right: 0; top: 0; bottom: 0; width: calc(100% / 7); border-radius: 0 12px 12px 0; background: var(--accent); color: var(--ink); display: grid; place-items: center; font: 600 13px/1 var(--font-body); letter-spacing: .04em; white-space: nowrap; }
+  .len-row--one .len-bar i { background: none; border: 2px dashed var(--ink); opacity: .45; }
+  .len-text { grid-column: 2; color: var(--ink-soft); max-width: 60ch; }
+  .len-text strong { color: var(--ink); }
+  .len-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .len-row:hover .len-name { color: var(--accent-ink); } }
+
+  @media (max-width: 860px) {
+    .day.is-js .day-inner { grid-template-columns: 1fr; gap: 28px; }
+    .compass-grid, .layers-grid { grid-template-columns: 1fr; }
+    .compass-dial { order: -1; }
+    .dial { width: min(78%, 340px); }
+    .compass-list .l { display: none; }
+    .compass-list button { grid-template-columns: 1fr auto; }
+    .layers-view { order: -1; min-height: 340px; }
+    .plates { width: 190px; }
+    .plate em { display: none; }
+    .len-chart { --col: 0px; }
+    .len-ruler span:nth-child(even):not(:last-child) { visibility: hidden; }
+    .len-row { grid-template-columns: 1fr; }
+    .len-text { grid-column: 1; }
+    .len-bar b { font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dial-needle, .plate, .compass-list button, .layers-list a { transition: none; }
+  }
+</style>
