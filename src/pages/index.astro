@@ -6,10 +6,31 @@ import { business } from '../site';
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
 const mail = (subject: string) => `mailto:${business.email}?subject=${encodeURIComponent(subject)}`;
 
+const bases = [
+  { id: 'n7', name: 'N°7', meta: 'Sprinter 4×4 · 7 m', tag: 'Mehr Raum', text: 'Mehr Länge schafft mehr Möglichkeiten. Der 7-Meter-Sprinter bietet Raum für einen großzügigen Wohnbereich und mehr Stauraum, ohne auf die Fähigkeiten des 4×4 zu verzichten.' },
+  { id: 'n6', name: 'N°6', meta: 'Sprinter 4×4 · 6 m', tag: 'Kompakt', text: 'Wendiger, kompakter, kompromisslos mobil. Der 6-Meter-Sprinter passt durch enge Straßen und Städte und nimmt auch den spontanen Abstecher abseits der Route mit.' },
+  { id: 'eigen', name: 'Eigenes Fahrzeug', meta: 'Du bringst die Basis mit', tag: 'Individuell', text: 'Du hast schon ein Fahrzeug oder ein anderes Modell im Kopf? Wir schauen es uns gemeinsam an und sagen dir offen, was sich daraus machen lässt.' },
+];
+
+const modules = [
+  { group: 'Interior', hint: 'Planung und Gestaltung', items: ['Innenraumgestaltung', 'Raumkonzept', 'Ausbauplanung', '3D-Planung & Visualisierung'] },
+  { group: 'Ausbau', hint: 'Möbel und Technik', items: ['Individueller Innenausbau', 'Fenster & Dachluken', 'Belüftung & Klimatisierung', 'Heizung & Sanitär', 'Elektrik & Licht'] },
+  { group: 'Exterior', hint: 'Alles für draußen', items: ['Dachträger', 'Heckträger', 'Seiten- & Heckleiter', 'Ersatzradhalter', 'Außenbeleuchtung'] },
+];
+
+const chapters = [
+  { id: 'nomads', label: 'Nomads' },
+  { id: 'details', label: 'Details' },
+  { id: 'leistungen', label: 'Leistungen' },
+  { id: 'ablauf', label: 'Ablauf' },
+  { id: 'ueber-uns', label: 'Über uns' },
+  { id: 'werkstatt', label: 'Werkstatt' },
+];
+
 const stack = [
-  { kicker: '01 · Raumgefühl', title: 'Ein Van ist kein Hotelzimmer.', text: 'Er ist ein Ort, an dem Alltag und Reise zusammenkommen. Deshalb fragen wir zuerst, wie du unterwegs lebst, und zeichnen erst danach.', label: 'Foto folgt: Innenraum N°7' },
-  { kicker: '02 · Handwerk', title: 'Handwerkliche Präzision.', text: 'Ein guter Raum entsteht aus zwei Dingen: präziser Fertigung und den richtigen Materialien. Beides spürst du jeden Tag, den du im Fahrzeug verbringst.', label: 'Foto folgt: Werkstatt Braunschweig' },
-  { kicker: '03 · Material', title: 'Individuelle Materialwahl.', text: 'Holz, Stoffe, Farben: Du entscheidest, was deinen Raum prägt. Wir zeigen dir Muster zum Anfassen und sagen ehrlich, was sich auf Reisen bewährt.', label: 'Foto folgt: Materialmuster' },
+  { kicker: 'Raumgefühl', title: 'Ein Van ist kein Hotelzimmer.', text: 'Er ist ein Ort, an dem Alltag und Reise zusammenkommen. Deshalb fragen wir zuerst, wie du unterwegs lebst, und zeichnen erst danach.', label: 'Foto folgt: Innenraum N°7' },
+  { kicker: 'Handwerk', title: 'Handwerkliche Präzision.', text: 'Ein guter Raum entsteht aus zwei Dingen: präziser Fertigung und den richtigen Materialien. Beides spürst du jeden Tag, den du im Fahrzeug verbringst.', label: 'Foto folgt: Werkstatt Braunschweig' },
+  { kicker: 'Material', title: 'Individuelle Materialwahl.', text: 'Holz, Stoffe, Farben: Du entscheidest, was deinen Raum prägt. Wir zeigen dir Muster zum Anfassen und sagen ehrlich, was sich auf Reisen bewährt.', label: 'Foto folgt: Materialmuster' },
 ];
 
 const features = [
@@ -86,6 +107,7 @@ const faqSchema = {
       <article class="stack-card" data-stack-card style={`--i:${i}`}>
         <div class={`stack-inner ${i % 2 ? 'is-dark' : ''}`}>
           <div class="stack-copy">
+            <span class="ghost" aria-hidden="true">0{i + 1}</span>
             <p class="eyebrow">{s.kicker}</p>
             <h2>{s.title}</h2>
             <p>{s.text}</p>
@@ -110,37 +132,86 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- MODELLE -->
+  <!-- NOMAD ZUSAMMENSTELLEN -->
   <section class="models wrap" id="nomads">
     <div class="section-head">
       <div>
         <p class="eyebrow" data-reveal>Unsere Nomads</p>
-        <h2 data-reveal>Aus einer Idee<br />wird ein Nomad.</h2>
+        <h2 data-reveal>Stell dir deinen<br />Nomad zusammen.</h2>
       </div>
-      <p class="section-note" data-reveal>Zwei Längen, ein Anspruch. Beide bauen wir nach deinen Wünschen aus.</p>
+      <p class="section-note" data-reveal>Wähle eine Basis und die Bausteine, die du brauchst. Deine Auswahl schickst du uns mit einem Klick.</p>
     </div>
-    <div class="model-grid" data-stagger>
-      <article class="model">
-        <div class="model-img ph" data-label="Foto folgt: N°7 außen">
+
+    <form class="config" data-config>
+      <div class="config-visual">
+        <div class="config-stage">
+          {bases.map((b, i) => (
+            <div class="stage-img ph" data-stage={b.id} data-label={`Foto folgt: ${b.name} außen`} hidden={i !== 0}></div>
+          ))}
+          {bases.map((b) => (
+            <div class="stage-img stage-plan ph" data-stage-plan={b.id} data-label={`Grundriss folgt: ${b.name}`} hidden></div>
+          ))}
           <span class="badge" aria-hidden="true">
-            <svg viewBox="0 0 100 100"><defs><path id="c7" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs><text><textPath href="#c7">4×4 · OFFROAD · 7 METER · </textPath></text></svg>
+            <svg viewBox="0 0 100 100"><defs><path id="c7" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs><text><textPath href="#c7">4×4 · OFFROAD · FERNREISE · </textPath></text></svg>
           </span>
+          <div class="view-toggle" role="group" aria-label="Ansicht">
+            <button type="button" data-view="aussen" aria-pressed="true">Außen</button>
+            <button type="button" data-view="plan" aria-pressed="false">Grundriss</button>
+          </div>
         </div>
-        <div class="model-meta"><h3>N°7</h3><span>Sprinter 4×4 · 7 m</span></div>
-        <p>Mehr Länge schafft mehr Möglichkeiten. Der 7-Meter-Sprinter bietet Raum für einen großzügigen Wohnbereich und mehr Stauraum, ohne auf die Fähigkeiten des 4×4 zu verzichten.</p>
-        <a class="btn btn--dark" href={mail('Anfrage N°7')}>N°7 anfragen <Arrow /></a>
-      </article>
-      <article class="model">
-        <div class="model-img ph" data-label="Foto folgt: N°6 außen"></div>
-        <div class="model-meta"><h3>N°6</h3><span>Sprinter 4×4 · 6 m</span></div>
-        <p>Wendiger, kompakter, kompromisslos mobil. Der 6-Meter-Sprinter passt durch enge Straßen und Städte und nimmt auch den spontanen Abstecher abseits der Route mit.</p>
-        <a class="btn btn--dark" href={mail('Anfrage N°6')}>N°6 anfragen <Arrow /></a>
-      </article>
-    </div>
+        <div class="stage-meta" aria-live="polite">
+          <strong data-out="name">{bases[0].name}</strong>
+          <span data-out="meta">{bases[0].meta}</span>
+        </div>
+      </div>
+
+      <div class="config-steps">
+        <fieldset>
+          <legend><span class="num">01</span> Basis wählen</legend>
+          <div class="base-list">
+            {bases.map((b, i) => (
+              <label class="base">
+                <input type="radio" name="basis" value={b.id} data-name={b.name} data-meta={b.meta} checked={i === 0} />
+                <span class="base-head">
+                  <span class="base-num">0{i + 1}</span>
+                  <span class="base-title"><strong>{b.name}</strong><em>{b.meta}</em></span>
+                  <span class="base-tag">{b.tag}</span>
+                  <span class="base-check" aria-hidden="true"></span>
+                </span>
+                <span class="base-text">{b.text}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num">02</span> Bausteine wählen <small>optional</small></legend>
+          {modules.map((m) => (
+            <div class="mod-group">
+              <p class="mod-title">{m.group} <span>{m.hint}</span></p>
+              <div class="chips">
+                {m.items.map((item) => (
+                  <label class="chip"><input type="checkbox" name="modul" value={item} data-group={m.group} /><span>{item}</span></label>
+                ))}
+              </div>
+            </div>
+          ))}
+        </fieldset>
+
+        <div class="config-summary">
+          <div>
+            <p class="eyebrow">Deine Auswahl</p>
+            <p class="summary-line" aria-live="polite"><strong data-out="sum-name">{bases[0].name}</strong> <span data-out="sum-mods">noch keine Bausteine gewählt</span></p>
+          </div>
+          <a class="btn btn--dark" data-config-send href={mail('Anfrage Nomad')}>Auswahl anfragen <Arrow /></a>
+          <p class="summary-note">Öffnet eine E-Mail mit deiner Auswahl. Unverbindlich. Den Preis besprechen wir persönlich.</p>
+        </div>
+      </div>
+    </form>
   </section>
 
   <!-- FEATURES (horizontal) -->
-  <section class="features">
+  <section class="features" id="details">
     <div class="wrap features-head">
       <div>
         <p class="eyebrow">Im Detail</p>
@@ -250,6 +321,11 @@ const faqSchema = {
     </div>
   </section>
 
+  <!-- Kapitel-Navigation (Desktop) -->
+  <nav class="chapters" aria-label="Abschnitte dieser Seite" data-chapters hidden>
+    {chapters.map((c) => <a href={`#${c.id}`} data-chapter={c.id}>{c.label}</a>)}
+  </nav>
+
   <!-- Feste Anfrage-Leiste auf dem Handy -->
   <div class="sticky-cta" data-sticky-cta hidden>
     <a class="btn btn--dark" href="#anfrage">Projekt anfragen <Arrow /></a>
@@ -260,15 +336,74 @@ const faqSchema = {
 </Base>
 
 <script>
-  // Anfrage-Leiste auf dem Handy: erscheint nach dem Hero, verschwindet am Anfrage-Bereich
+  // Anfrage-Leiste (Handy) und Kapitel-Navigation (Desktop): nach dem Hero zeigen, am Anfrage-Bereich ausblenden
   const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const chaptersNav = document.querySelector<HTMLElement>('[data-chapters]');
   const hero = document.querySelector('[data-hero]');
   const cta = document.querySelector('[data-cta]');
-  if (bar && hero && cta) {
+  if (hero && cta) {
     let pastHero = false, atCta = false;
-    const update = () => { bar.hidden = !(pastHero && !atCta); };
+    const update = () => {
+      const show = pastHero && !atCta;
+      if (bar) bar.hidden = !show;
+      if (chaptersNav) chaptersNav.hidden = !show;
+    };
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
     new IntersectionObserver(([e]) => { atCta = e.isIntersecting; update(); }, { rootMargin: '0px 0px 200px 0px' }).observe(cta);
+  }
+
+  // Aktives Kapitel markieren
+  if (chaptersNav) {
+    const links = [...chaptersNav.querySelectorAll<HTMLAnchorElement>('[data-chapter]')];
+    const sections = links.map((l) => document.getElementById(l.dataset.chapter!)).filter(Boolean) as HTMLElement[];
+    const setActive = () => {
+      const mid = window.innerHeight * 0.5;
+      let current = '';
+      for (const sec of sections) { if (sec.getBoundingClientRect().top <= mid) current = sec.id; }
+      links.forEach((l) => {
+        const on = l.dataset.chapter === current;
+        l.classList.toggle('is-active', on);
+        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  }
+
+  // Nomad zusammenstellen
+  const form = document.querySelector<HTMLFormElement>('[data-config]');
+  if (form) {
+    const send = form.querySelector<HTMLAnchorElement>('[data-config-send]')!;
+    const email = new URL(send.href).pathname;
+    const out = (k: string) => form.querySelectorAll<HTMLElement>(`[data-out="${k}"]`);
+    let view = 'aussen';
+    const render = () => {
+      const base = form.querySelector<HTMLInputElement>('input[name="basis"]:checked')!;
+      const mods = [...form.querySelectorAll<HTMLInputElement>('input[name="modul"]:checked')];
+      form.querySelectorAll<HTMLElement>('[data-stage]').forEach((el) => { el.hidden = !(view === 'aussen' && el.dataset.stage === base.value); });
+      form.querySelectorAll<HTMLElement>('[data-stage-plan]').forEach((el) => { el.hidden = !(view === 'plan' && el.dataset.stagePlan === base.value); });
+      out('name').forEach((el) => (el.textContent = base.dataset.name!));
+      out('meta').forEach((el) => (el.textContent = base.dataset.meta!));
+      out('sum-name').forEach((el) => (el.textContent = base.dataset.name!));
+      out('sum-mods').forEach((el) => (el.textContent = mods.length === 0 ? 'noch keine Bausteine gewählt' : mods.length === 1 ? 'mit 1 Baustein' : `mit ${mods.length} Bausteinen`));
+      const groups: Record<string, string[]> = {};
+      mods.forEach((m) => (groups[m.dataset.group!] ||= []).push(m.value));
+      const lines = [
+        'Hallo New Nomad,', '',
+        'ich interessiere mich für diesen Ausbau:', '',
+        `Basis: ${base.dataset.name} (${base.dataset.meta})`,
+        ...Object.entries(groups).map(([g, items]) => `${g}: ${items.join(', ')}`),
+        '', 'Wohin ich reisen will:', '', 'Wann es losgehen soll:', '',
+      ];
+      send.href = `mailto:${email}?subject=${encodeURIComponent(`Anfrage ${base.dataset.name}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    };
+    form.addEventListener('change', render);
+    form.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((btn) => btn.addEventListener('click', () => {
+      view = btn.dataset.view!;
+      form.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b2) => b2.setAttribute('aria-pressed', String(b2 === btn)));
+      render();
+    }));
+    render();
   }
 </script>
 
@@ -315,19 +450,73 @@ const faqSchema = {
   .marquee span { font: 800 clamp(64px, 11vw, 180px)/1 var(--font-display); letter-spacing: -0.045em; white-space: nowrap; padding: 0 .35em; }
   .marquee i { width: clamp(18px, 2vw, 30px); height: clamp(18px, 2vw, 30px); border-radius: 50%; border: 2px solid var(--accent); flex: none; }
 
-  /* Modelle */
+  /* Nomad zusammenstellen */
   .models { padding: clamp(60px, 10vw, 140px) var(--gutter); }
-  .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .model .btn { margin-top: 12px; }
-  .model-img { aspect-ratio: 4 / 3.2; border-radius: var(--radius-l); transition: transform .7s var(--ease); }
-  .model-meta { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 8px; }
-  .model-meta h3 { font-size: clamp(36px, 4vw, 56px); }
-  .model-meta span { font-size: 14px; color: var(--ink-soft); }
-  .model p { color: var(--ink-soft); max-width: 52ch; }
-  .badge { position: absolute; top: 20px; right: 20px; width: 110px; height: 110px; animation: spin 16s linear infinite; z-index: 1; }
+  .config { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .config fieldset { border: 0; margin: 0 0 40px; padding: 0; min-width: 0; }
+  .config legend { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.02em; padding: 0; margin-bottom: 18px; display: flex; align-items: baseline; gap: 12px; width: 100%; }
+  .config legend .num { font: 600 13px var(--font-body); letter-spacing: .08em; color: var(--accent-ink); }
+  .config legend small { font: 500 13px var(--font-body); letter-spacing: 0; color: var(--ink-soft); margin-left: auto; }
+  .config-visual { position: sticky; top: 96px; }
+  .config-stage { position: relative; aspect-ratio: 4 / 3.3; border-radius: var(--radius-xl); overflow: hidden; background: var(--stone); }
+  .stage-img { position: absolute; inset: 0; }
+  .stage-plan.ph { background-image: linear-gradient(160deg, #e9e5da 0%, #d4cfc0 100%); }
+  .stage-plan.ph::after { color: var(--ink-soft); }
+  .view-toggle { position: absolute; left: 16px; top: 16px; display: flex; padding: 4px; border-radius: 999px; background: rgba(250,250,247,.92); backdrop-filter: blur(8px); }
+  .view-toggle button { border: 0; background: none; font: 600 13px var(--font-body); padding: 10px 16px; border-radius: 999px; cursor: pointer; color: var(--ink); min-height: 40px; }
+  .view-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .stage-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; }
+  .stage-meta strong { font: 700 clamp(36px, 4vw, 56px)/1 var(--font-display); letter-spacing: -0.035em; }
+  .stage-meta span { font-size: 14px; color: var(--ink-soft); }
+  .badge { position: absolute; top: 20px; right: 20px; width: 110px; height: 110px; animation: spin 16s linear infinite; z-index: 1; pointer-events: none; }
   .badge svg { width: 100%; height: 100%; overflow: visible; }
   .badge text { font: 700 10.5px var(--font-body); letter-spacing: .18em; fill: #fff; }
   @keyframes spin { to { transform: rotate(360deg); } }
+
+  .base-list { display: grid; gap: 10px; }
+  .base { display: block; border: 1.5px solid var(--stone-dark); border-radius: var(--radius-l); padding: 18px 20px; cursor: pointer; transition: border-color .25s, background .25s; }
+  .base:hover { border-color: var(--ink-soft); }
+  .base input { position: absolute; opacity: 0; pointer-events: none; }
+  .base-head { display: flex; align-items: center; gap: 14px; }
+  .base-num { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--stone-dark); display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
+  .base-title { display: flex; flex-direction: column; line-height: 1.25; flex: 1; min-width: 0; }
+  .base-title strong { font: 700 22px/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .base-title em { font-style: normal; font-size: 14px; color: var(--ink-soft); }
+  .base-tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+  .base-check { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--stone-dark); flex: none; position: relative; }
+  .base-text { display: none; color: var(--ink-soft); margin: 14px 0 2px 48px; max-width: 52ch; }
+  .base:has(input:checked) { border-color: var(--ink); background: #fff; box-shadow: 0 10px 40px rgba(22,22,20,.07); }
+  .base:has(input:checked) .base-num { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .base:has(input:checked) .base-check { background: var(--ink); border-color: var(--ink); }
+  .base:has(input:checked) .base-check::after { content: ''; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .base:has(input:checked) .base-text { display: block; }
+  .base:has(input:focus-visible), .chip:has(input:focus-visible) span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .mod-group { margin-bottom: 22px; }
+  .mod-title { font-weight: 600; margin: 0 0 10px; }
+  .mod-title span { font-weight: 400; color: var(--ink-soft); margin-left: 8px; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip, .base { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--stone-dark); font-size: 15px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; user-select: none; }
+  .chip span::before { content: '+'; font-size: 17px; line-height: 1; color: var(--accent-ink); }
+  .chip:hover span { border-color: var(--ink-soft); }
+  .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip input:checked + span::before { content: '✓'; font-size: 13px; color: var(--accent); }
+
+  .config-summary { background: var(--stone); border-radius: var(--radius-l); padding: 24px; display: grid; grid-template-columns: 1fr auto; gap: 16px 20px; align-items: center; }
+  .config-summary .eyebrow { color: var(--accent-ink); margin: 0 0 6px; }
+  .summary-line { margin: 0; font-size: 17px; color: var(--ink-soft); }
+  .summary-line strong { font: 700 22px var(--font-display); letter-spacing: -0.02em; color: var(--ink); margin-right: 6px; }
+  .summary-note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+  /* Kapitel-Navigation */
+  .chapters:not([hidden]) { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40; display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(22,22,20,.82); backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+  .chapters a { color: rgba(255,255,255,.7); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .04em; padding: 10px 16px; border-radius: 999px; transition: background .3s, color .3s; white-space: nowrap; }
+  .chapters a:hover { color: #fff; }
+  .chapters a.is-active { background: #fff; color: var(--ink); }
+
+  .ghost { font: 800 clamp(90px, 13vw, 200px)/.8 var(--font-display); letter-spacing: -0.05em; opacity: .07; margin-bottom: auto; }
 
   /* Features */
   .features { background: var(--ink); color: #f3f1eb; padding: clamp(70px, 9vw, 120px) 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
@@ -423,7 +612,15 @@ const faqSchema = {
     .sticky-cta .call svg { width: 20px; height: 20px; }
     .stack-inner { grid-template-columns: 1fr; }
     .stack-img { aspect-ratio: 4 / 3; order: -1; }
-    .model-grid, .region, .faq { grid-template-columns: 1fr; }
+    .region, .faq { grid-template-columns: 1fr; }
+    .config { grid-template-columns: 1fr; }
+    .config-visual { position: static; }
+    .config-summary { grid-template-columns: 1fr; }
+    .config-summary .btn { justify-content: center; }
+    .base-text { margin-left: 0; }
+    .base-tag { display: none; }
+    .chapters:not([hidden]) { display: none; }
+    .ghost { display: none; }
     .features { min-height: 0; }
     .rail { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-bottom: 8px; }
     .feature { scroll-snap-align: start; width: 78vw; }
