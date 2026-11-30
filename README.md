@@ -91,3 +91,7 @@ Webspace bei All-Inkl, nicht in der lokalen Vorschau.
 - **404-Seite**: kleines Spiel mit Reifen und Schleuder. Die Links zurück bleiben immer bedienbar.
 
 Alle Effekte laufen ohne fremde Skripte und sind abgeschaltet, wenn im System „Bewegung reduzieren“ eingestellt ist.
+- **Überschriften**: erscheinen Wort für Wort aus einer Maske. Der volle Text bleibt für Screenreader als `aria-label` erhalten.
+- **Bilder**: werden beim ersten Sichtbarwerden von oben nach unten enthüllt.
+- **Zeiger-Marke**: über Modell- und Themenkarten erscheint am Mauszeiger „Ansehen“ (nur mit Maus).
+- **Seitenwechsel**: weicher Übergang zwischen den Seiten in Browsern, die das unterstützen.
