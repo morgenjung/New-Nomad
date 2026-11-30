@@ -5,5 +5,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://newnomad.de',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/404/') && !page.endsWith('/kontakt/danke/') && !page.endsWith('/start-b/') })],
+  integrations: [sitemap({ filter: (page) => !['/404/', '/kontakt/danke/', '/start-b/', '/labor/'].some((end) => page.endsWith(end)) })],
 });
