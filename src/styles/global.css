@@ -111,3 +111,25 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   .route-line--desktop { display: none; }
   .route-line--mobile { display: block; }
 }
+
+/* Überschriften: Wörter in Masken (siehe scripts/motion.ts) */
+.sw { display: inline-block; overflow: clip; overflow-clip-margin: 0; vertical-align: top; padding: .08em .04em .16em; margin: -.08em -.04em -.16em; }
+.sw-i { display: inline-block; will-change: transform; }
+
+/* Marke am Zeiger über Karten, nur mit Maus */
+.cursor-tag {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+  margin: 18px 0 0 18px; padding: 10px 16px; border-radius: 999px;
+  background: var(--accent); color: var(--ink); font: 600 13px/1 var(--font-body); letter-spacing: .02em;
+  opacity: 0; scale: .9; transition: opacity .2s var(--ease), scale .2s var(--ease);
+}
+.cursor-tag.is-on { opacity: 1; scale: 1; }
+
+/* Weicher Übergang zwischen den Seiten (Browser ohne Unterstützung wechseln wie gewohnt) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out .22s ease both; }
+  ::view-transition-new(root) { animation: vt-in .5s cubic-bezier(.23, 1, .32, 1) both; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
