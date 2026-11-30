@@ -1,0 +1,307 @@
+---
+// Labor: vier Scroll-Geschichten (GSAP ScrollTrigger) rund um Reisen, Freiheit und Abenteuer.
+// Jede Geschichte bleibt beim Scrollen stehen und spielt sich ab. Ohne JavaScript und bei
+// reduzierter Bewegung zeigt jede ihren Endzustand als normalen Abschnitt.
+// Nicht für Google (noindex, nicht in der Sitemap).
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+
+const jahr = [
+  { wort: 'Frühling', satz: 'Die Pässe öffnen wieder. Du bist einer der Ersten oben.', bg: '#dfe6d2', fg: '#161614' },
+  { wort: 'Sommer', satz: 'Vierzig Grad draußen. Genau dafür ist die Belüftung geplant.', bg: '#e8c383', fg: '#161614' },
+  { wort: 'Herbst', satz: 'Die Stellplätze werden leer. Die Farben nicht.', bg: '#9c4f33', fg: '#ffffff' },
+  { wort: 'Winter', satz: 'Draußen Frost. Drinnen läuft die Heizung, und der Tee zieht.', bg: '#dbe4ec', fg: '#161614' },
+];
+
+const meldungen = [
+  { app: 'Kalender', text: 'Jour fixe in 10 Minuten' },
+  { app: 'E-Mail', text: '47 ungelesene Nachrichten' },
+  { app: 'Chat', text: 'Hast du mal kurz fünf Minuten?' },
+  { app: 'Erinnerung', text: 'Steuerunterlagen abgeben' },
+  { app: 'Nachrichten', text: 'Eilmeldung: schon wieder' },
+  { app: 'Kalender', text: 'Termin verschoben auf Montag, 8 Uhr' },
+];
+---
+<Base title="Labor: Scroll-Geschichten | New Nomad" description="Entwürfe für Scroll-Geschichten auf der New Nomad Webseite." noindex>
+  <header class="lab-intro wrap">
+    <p class="eyebrow">Labor · nur zum Ansehen</p>
+    <h1>Vier Geschichten zum Durchscrollen.</h1>
+    <p>Jede bleibt kurz stehen und spielt sich beim Scrollen ab. Scroll langsam. <a class="link" href="/labor/">Zurück zu den anderen Ideen</a></p>
+  </header>
+
+  <!-- GESCHICHTE 1 -->
+  <p class="lab-label wrap"><strong>Geschichte 1</strong> Das Fenster. Ein kleines Fenster im dunklen Innenraum öffnet sich zur ganzen Aussicht. Später mit einem echten Foto oder Video hinter dem Fenster.</p>
+  <section class="win" data-win>
+    <div class="win-stage">
+      <p class="win-before" data-win-before>Andere buchen ein Zimmer mit Aussicht.</p>
+      <div class="win-view" data-win-view>
+        <div class="win-scene" data-win-scene>
+          <i class="win-sun"></i><i class="win-hill win-hill--1"></i><i class="win-hill win-hill--2"></i><i class="win-hill win-hill--3"></i>
+        </div>
+        <div class="wrap win-after" data-win-after>
+          <h2>Du parkst einfach davor.</h2>
+          <p>Jeden Morgen ein anderes Fenster. Wo es steht, entscheidest du am Abend vorher.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESCHICHTE 2 -->
+  <p class="lab-label wrap"><strong>Geschichte 2</strong> Kein Netz. Die Meldungen des Alltags fliegen eine nach der anderen weg, die Balken gehen aus, es wird Nacht.</p>
+  <section class="off" data-off>
+    <div class="off-stage" data-off-stage>
+      <p class="off-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><span data-off-label>Netz</span></p>
+      <ul class="off-cards" aria-hidden="true">
+        {meldungen.map((m, i) => (
+          <li data-off-card style={`--r:${[-4, 3, -2, 5, -3, 2][i]}deg;--i:${i}`}><strong>{m.app}</strong>{m.text}</li>
+        ))}
+      </ul>
+      <div class="off-end" data-off-end>
+        <h2>Kein Netz. <span>Endlich.</span></h2>
+        <p>Strom, Wasser und Wärme hast du trotzdem dabei.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESCHICHTE 3 -->
+  <p class="lab-label wrap"><strong>Geschichte 3</strong> Durch das Wort hindurch. Die Seite fährt in das Wort FREIHEIT hinein, dahinter liegt die nächste Szene.</p>
+  <section class="zoom" data-zoom>
+    <div class="zoom-stage">
+      <div class="zoom-scene">
+        <div class="wrap zoom-copy" data-zoom-copy>
+          <h2>Freiheit ist kein Ort.</h2>
+          <p>Sie ist die Entscheidung, morgen noch weiterzufahren. Oder zu bleiben.</p>
+          <div class="hero-actions"><a class="btn btn--light" href="/kontakt/">Projekt anfragen <Arrow /></a></div>
+        </div>
+      </div>
+      <svg class="zoom-mask" data-zoom-svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="zoom-cut">
+            <rect x="-4000" y="-4000" width="9600" height="8900" fill="#fff" />
+            <g data-zoom-word><text x="800" y="520" text-anchor="middle">FREIHEIT</text></g>
+          </mask>
+        </defs>
+        <rect x="-4000" y="-4000" width="9600" height="8900" class="zoom-paper" mask="url(#zoom-cut)" />
+        <!-- unsichtbare Kopie nur zum Ausmessen: Text in einer Maske lässt sich nicht messen -->
+        <text x="800" y="520" text-anchor="middle" visibility="hidden" data-zoom-probe>FREIHEIT</text>
+      </svg>
+      <p class="zoom-hint" data-zoom-hint aria-hidden="true">Weiter scrollen</p>
+    </div>
+  </section>
+
+  <!-- GESCHICHTE 4 -->
+  <p class="lab-label wrap"><strong>Geschichte 4</strong> Ein Nomad hat keine Saison. Vier Jahreszeiten ziehen quer durchs Bild, die großen Wörter laufen schneller als der Rest.</p>
+  <section class="year" data-year>
+    <div class="year-stage">
+      <p class="year-title">Ein Nomad hat keine Saison.</p>
+      <div class="year-track" data-year-track>
+        {jahr.map((j, i) => (
+          <article class="year-panel" style={`--bg:${j.bg};--fg:${j.fg}`}>
+            <span class="year-word" data-year-word aria-hidden="true">{j.wort}</span>
+            <div class="year-copy">
+              <p class="year-nr">0{i + 1} / 04 · {j.wort}</p>
+              <h2>{j.satz}</h2>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="year-progress" aria-hidden="true"><span data-year-bar></span></div>
+    </div>
+  </section>
+
+  <section class="lab-end wrap">
+    <p>Das war die letzte Geschichte. <a class="link" href="/labor/">Zurück zum Labor</a></p>
+  </section>
+</Base>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = gsap.utils.clamp(0, 1);
+  const story = (el: HTMLElement, onUpdate: (p: number) => void) => {
+    el.classList.add('is-js');
+    ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (s) => onUpdate(s.progress), onRefresh: (s) => onUpdate(s.progress) });
+  };
+
+  if (!reduce) {
+    // 1. Fenster
+    const win = document.querySelector<HTMLElement>('[data-win]');
+    if (win) {
+      const view = win.querySelector<HTMLElement>('[data-win-view]')!;
+      const scene = win.querySelector<HTMLElement>('[data-win-scene]')!;
+      const before = win.querySelector<HTMLElement>('[data-win-before]')!;
+      const after = win.querySelector<HTMLElement>('[data-win-after]')!;
+      story(win, (p) => {
+        const k = gsap.parseEase('power2.inOut')(clamp((p - 0.12) / 0.6));
+        const wide = window.innerWidth > 860;
+        const v = (wide ? 30 : 34) * (1 - k), h = (wide ? 36 : 14) * (1 - k);
+        view.style.clipPath = `inset(${v}% ${h}% ${v}% ${h}% round ${28 * (1 - k)}px)`;
+        scene.style.transform = `scale(${1.3 - 0.3 * k})`;
+        before.style.opacity = String(1 - clamp(p / 0.22));
+        before.style.transform = `translateY(${-40 * clamp(p / 0.22)}px)`;
+        const a = clamp((p - 0.74) / 0.16);
+        after.style.opacity = String(a); after.style.transform = `translateY(${(1 - a) * 30}px)`;
+      });
+    }
+
+    // 2. Kein Netz
+    const off = document.querySelector<HTMLElement>('[data-off]');
+    if (off) {
+      const stage = off.querySelector<HTMLElement>('[data-off-stage]')!;
+      const cards = [...off.querySelectorAll<HTMLElement>('[data-off-card]')];
+      const bars = [...off.querySelectorAll<HTMLElement>('.off-bars i')];
+      const label = off.querySelector<HTMLElement>('[data-off-label]')!;
+      const end = off.querySelector<HTMLElement>('[data-off-end]')!;
+      const n = cards.length;
+      story(off, (p) => {
+        const f = clamp((p - 0.06) / 0.62) * n;
+        cards.forEach((c, i) => {
+          // oberste Karte zuerst
+          const k = gsap.parseEase('power2.in')(clamp(f - (n - 1 - i)));
+          const dir = i % 2 ? 1 : -1;
+          c.style.transform = `translate(${dir * k * 120}vw, ${-k * 30}vh) rotate(calc(var(--r) + ${dir * k * 40}deg))`;
+          c.style.opacity = String(1 - k * 0.6);
+        });
+        const left = 4 - Math.min(4, Math.floor((f / n) * 4.01));
+        bars.forEach((b, i) => b.classList.toggle('is-off', i >= left));
+        label.textContent = left ? 'Netz' : 'Kein Netz';
+        const d = clamp((p - 0.6) / 0.2);
+        stage.style.setProperty('--bg', gsap.utils.interpolate('#efede7', '#121311', d));
+        stage.style.setProperty('--fg', gsap.utils.interpolate('#161614', '#ffffff', d));
+        const e = clamp((p - 0.76) / 0.14);
+        end.style.opacity = String(e); end.style.transform = `translateY(${(1 - e) * 30}px) scale(${0.94 + 0.06 * e})`;
+      });
+    }
+
+    // 3. Durch das Wort hindurch: Mittelpunkt ist der Stamm des ersten „I“
+    const zoom = document.querySelector<HTMLElement>('[data-zoom]');
+    if (zoom) {
+      const word = zoom.querySelector<SVGGElement>('[data-zoom-word]')!;
+      const text = zoom.querySelector<SVGTextElement>('[data-zoom-probe]')!;
+      const copy = zoom.querySelector<HTMLElement>('[data-zoom-copy]')!;
+      const hint = zoom.querySelector<HTMLElement>('[data-zoom-hint]')!;
+      const paper = zoom.querySelector<SVGRectElement>('.zoom-paper')!;
+      let ox = 800, oy = 430;
+      const measure = () => { try { const b = text.getExtentOfChar(3); ox = b.x + b.width / 2; oy = b.y + b.height / 2; } catch { /* Standardwerte bleiben */ } };
+      measure(); document.fonts?.ready.then(() => { measure(); ScrollTrigger.refresh(); });
+      window.addEventListener('resize', measure);
+      story(zoom, (p) => {
+        const k = gsap.parseEase('power3.in')(clamp((p - 0.08) / 0.62));
+        // Sehr große Schrift zeichnen Browser nicht mehr zuverlässig, deshalb blendet das Papier am Ende aus
+        const s = 1 + k * 39;
+        paper.style.opacity = String(1 - clamp((k - 0.78) / 0.22));
+        word.setAttribute('transform', `translate(${ox} ${oy}) scale(${s}) translate(${-ox} ${-oy})`);
+        hint.style.opacity = String(1 - clamp(p / 0.1));
+        const a = clamp((p - 0.72) / 0.16);
+        copy.style.opacity = String(a); copy.style.transform = `translateY(${(1 - a) * 30}px)`;
+      });
+    }
+
+    // 4. Jahreszeiten quer
+    const year = document.querySelector<HTMLElement>('[data-year]');
+    if (year) {
+      const track = year.querySelector<HTMLElement>('[data-year-track]')!;
+      const words = [...year.querySelectorAll<HTMLElement>('[data-year-word]')];
+      const bar = year.querySelector<HTMLElement>('[data-year-bar]')!;
+      const n = words.length;
+      story(year, (p) => {
+        const x = p * (n - 1);
+        track.style.transform = `translate3d(${-x * 100}vw, 0, 0)`;
+        words.forEach((w, i) => { w.style.transform = `translate3d(${(i - x) * 34}vw, 0, 0)`; });
+        bar.style.transform = `scaleX(${p})`;
+      });
+    }
+  }
+</script>
+
+<style>
+  .lab-intro { padding-top: clamp(130px, 16vw, 200px); padding-bottom: 24px; }
+  .lab-intro h1 { font-size: clamp(32px, 4.8vw, 76px); font-weight: 600; margin: 14px 0 18px; }
+  .lab-intro p:last-child { max-width: 56ch; color: var(--ink-soft); font-size: 18px; }
+  .lab-label { margin-top: clamp(56px, 8vw, 110px); margin-bottom: 20px; padding-top: 18px; padding-bottom: 0; max-width: 78ch; margin-left: 0; color: var(--ink-soft); font-size: 15px; }
+  .lab-label strong { display: inline-block; margin-right: 10px; padding: 5px 11px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+  .lab-end { padding-top: 60px; padding-bottom: 100px; color: var(--ink-soft); }
+
+  /* 1. Fenster */
+  .win { background: #0f0f0d; color: #fff; }
+  .win-stage { position: relative; min-height: 100svh; overflow: hidden; display: grid; }
+  .win.is-js { height: 320svh; }
+  .win.is-js .win-stage { position: sticky; top: 0; height: 100svh; }
+  .win-before { display: none; }
+  .win.is-js .win-before { display: block; position: absolute; left: 0; right: 0; top: 13%; margin: 0; padding: 0 var(--gutter); text-align: center; font: 600 clamp(22px, 2.8vw, 42px)/1.15 var(--font-display); z-index: 2; }
+  .win-view { position: relative; grid-area: 1 / 1; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+  .win.is-js .win-view { position: absolute; inset: 0; min-height: 0; will-change: clip-path; clip-path: inset(30% 36% round 28px); }
+  .win-scene { position: absolute; inset: 0; background: linear-gradient(180deg, #23405c 0%, #6f8fa6 34%, #f0c48c 62%, #e8a06a 74%); transform-origin: 50% 62%; will-change: transform; }
+  .win-sun { position: absolute; left: 50%; top: 56%; width: clamp(90px, 12vw, 190px); aspect-ratio: 1; margin-left: calc(clamp(90px, 12vw, 190px) / -2); border-radius: 50%; background: #fff3d6; box-shadow: 0 0 120px 40px rgba(255, 233, 190, .55); }
+  .win-hill { position: absolute; left: -5%; right: -5%; bottom: 0; }
+  .win-hill--1 { height: 42%; background: #7d8a86; clip-path: polygon(0 60%, 12% 38%, 24% 52%, 38% 18%, 50% 46%, 63% 26%, 78% 50%, 90% 30%, 100% 48%, 100% 100%, 0 100%); }
+  .win-hill--2 { height: 34%; background: #44524c; clip-path: polygon(0 40%, 16% 58%, 30% 30%, 46% 60%, 60% 36%, 74% 62%, 88% 40%, 100% 56%, 100% 100%, 0 100%); }
+  .win-hill--3 { height: 20%; background: #1c2420; clip-path: polygon(0 50%, 20% 26%, 44% 52%, 66% 22%, 84% 46%, 100% 30%, 100% 100%, 0 100%); }
+  .win-after { position: relative; width: 100%; padding-bottom: clamp(48px, 9vh, 110px); padding-top: 120px; }
+  .win.is-js .win-after { opacity: 0; }
+  .win-after h2 { font-size: clamp(32px, 5.4vw, 88px); margin: 0 0 16px; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+  .win-after p { margin: 0; max-width: 40ch; font-size: clamp(17px, 1.5vw, 21px); text-shadow: 0 1px 20px rgba(0,0,0,.5); }
+
+  /* 2. Kein Netz */
+  .off-stage { --bg: #121311; --fg: #fff; position: relative; min-height: 80svh; background: var(--bg); color: var(--fg); display: grid; place-items: center; overflow: hidden; padding: 0 var(--gutter); }
+  .off.is-js { height: 380svh; }
+  .off.is-js .off-stage { --bg: #efede7; --fg: #161614; position: sticky; top: 0; height: 100svh; min-height: 0; }
+  .off-bars, .off-cards { display: none; }
+  .off.is-js .off-bars { position: absolute; top: clamp(90px, 13vh, 130px); left: 50%; transform: translateX(-50%); margin: 0; display: flex; align-items: flex-end; gap: 4px; font: 600 13px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+  .off-bars i { width: 6px; border-radius: 2px; background: currentColor; transition: opacity .3s; }
+  .off-bars i:nth-child(1) { height: 7px; } .off-bars i:nth-child(2) { height: 11px; } .off-bars i:nth-child(3) { height: 15px; } .off-bars i:nth-child(4) { height: 19px; }
+  .off-bars i.is-off { opacity: .2; }
+  .off-bars span { margin-left: 10px; min-width: 9ch; }
+  .off.is-js .off-cards { display: grid; list-style: none; margin: 0; padding: 0; grid-area: 1 / 1; width: min(100%, 520px); }
+  .off-cards li { grid-area: 1 / 1; transform: rotate(var(--r)); margin-top: calc(var(--i) * 14px - 35px); padding: 18px 20px; border-radius: 20px; background: #fff; color: #161614; box-shadow: 0 14px 40px rgba(0,0,0,.14); font-size: clamp(17px, 1.5vw, 21px); will-change: transform; }
+  .off-cards strong { display: block; margin-bottom: 4px; font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+  .off-end { grid-area: 1 / 1; text-align: center; }
+  .off.is-js .off-end { opacity: 0; }
+  .off-end h2 { font-size: clamp(40px, 8vw, 132px); line-height: 1; margin: 0 0 20px; }
+  .off-end h2 span { color: var(--accent); }
+  .off-end p { margin: 0; font-size: clamp(17px, 1.5vw, 21px); opacity: .8; }
+
+  /* 3. Durch das Wort */
+  .zoom-stage { position: relative; min-height: 90svh; overflow: hidden; display: grid; }
+  .zoom.is-js { height: 320svh; }
+  .zoom.is-js .zoom-stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
+  .zoom-scene { grid-area: 1 / 1; display: flex; align-items: center; color: #fff; background:
+    radial-gradient(70% 60% at 72% 90%, rgba(240, 180, 110, .8), transparent 70%),
+    linear-gradient(180deg, #0e1320 0%, #26324a 45%, #7a5a48 82%, #c98f52 100%); }
+  .zoom-copy { width: 100%; }
+  .zoom.is-js .zoom-copy { opacity: 0; }
+  .zoom-copy h2 { font-size: clamp(34px, 6vw, 100px); margin: 0 0 18px; }
+  .zoom-copy p { margin: 0; max-width: 40ch; font-size: clamp(17px, 1.6vw, 22px); opacity: .9; }
+  .zoom-mask, .zoom-hint { display: none; }
+  .zoom.is-js .zoom-mask { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .zoom-paper { fill: var(--paper); }
+  .zoom-mask text { font: 600 255px/1 var(--font-display); letter-spacing: -0.02em; fill: #000; }
+  .zoom.is-js .zoom-hint { display: block; position: absolute; left: 0; right: 0; bottom: 12%; margin: 0; text-align: center; font: 600 13px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* 4. Jahreszeiten */
+  .year-stage { position: relative; }
+  .year-title { margin: 0; padding: 40px var(--gutter) 20px; font: 600 clamp(18px, 1.8vw, 24px)/1.2 var(--font-display); }
+  .year-panel { position: relative; background: var(--bg); color: var(--fg); padding: clamp(60px, 9vw, 120px) var(--gutter); overflow: hidden; }
+  .year-word { display: block; font: 600 clamp(64px, 19vw, 330px)/.9 var(--font-display); letter-spacing: -0.04em; opacity: .16; white-space: nowrap; }
+  .year-nr { margin: 24px 0 14px; font: 600 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .year-panel h2 { margin: 0; max-width: 16ch; font-size: clamp(28px, 4.2vw, 68px); }
+  .year-progress { display: none; }
+  .year.is-js { height: 420svh; }
+  .year.is-js .year-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .year.is-js .year-title { position: absolute; z-index: 2; left: 0; top: clamp(84px, 12vh, 120px); padding: 0 var(--gutter); mix-blend-mode: difference; color: #fff; }
+  .year.is-js .year-track { display: flex; width: 400vw; height: 100%; will-change: transform; }
+  .year.is-js .year-panel { flex: 0 0 100vw; height: 100%; padding: 0 var(--gutter); display: flex; align-items: flex-end; }
+  .year.is-js .year-word { position: absolute; left: var(--gutter); top: 50%; margin-top: -0.55em; opacity: .2; will-change: transform; }
+  .year.is-js .year-copy { position: relative; padding-bottom: clamp(70px, 12vh, 130px); }
+  .year.is-js .year-progress { display: block; position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(30px, 5vh, 54px); height: 2px; background: rgba(120,120,120,.35); z-index: 2; }
+  .year-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+  @media (max-width: 860px) {
+    .win.is-js .win-view { clip-path: inset(34% 14% round 28px); }
+    .off-cards li { font-size: 16px; }
+    .zoom-mask text { font-size: 84px; }
+    .off.is-js .off-cards { width: min(100%, 340px); }
+  }
+</style>
