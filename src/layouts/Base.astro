@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/sections.css';
 import '../styles/pages.css';
+import '../styles/fonts-test.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { business } from '../site';
@@ -84,6 +85,13 @@ const breadcrumb = crumbs.length
     <script type="application/ld+json" set:html={JSON.stringify([localBusiness, website, ...breadcrumb, ...schema])} />
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+      // Schrift-Experiment: ?schrift=a|b|c|d merkt sich die Wahl für diesen Tab
+      try {
+        var sw = new URLSearchParams(location.search).get('schrift');
+        if (sw) sessionStorage.setItem('schrift', sw);
+        var sv = sessionStorage.getItem('schrift');
+        if (sv && /^[bcd]$/.test(sv)) document.documentElement.dataset.schrift = sv;
+      } catch (e) {}
     </script>
   </head>
   <body>
@@ -95,6 +103,28 @@ const breadcrumb = crumbs.length
     <Footer />
     <script>
       import '../scripts/motion.ts';
+    </script>
+    <div class="schrift-test" data-schrift-test hidden role="group" aria-label="Schrift zum Vergleich wählen">
+      <span>Schrift</span>
+      <button type="button" data-v="a" title="Bisher: Bricolage Grotesque und Inter Tight">A</button>
+      <button type="button" data-v="b" title="Archivo breit und Inter">B</button>
+      <button type="button" data-v="c" title="Archivo extrabreit und Inter">C</button>
+      <button type="button" data-v="d" title="Archivo für alles">D</button>
+    </div>
+    <script is:inline>
+      (function () {
+        var box = document.querySelector('[data-schrift-test]');
+        if (!box || !/^(new|neu|vorschau|preview|staging)\.|^localhost$/.test(location.hostname)) return;
+        box.hidden = false;
+        var mark = function () { var cur = document.documentElement.dataset.schrift || 'a'; box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === cur)); }); };
+        box.addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          if (b.dataset.v === 'a') delete document.documentElement.dataset.schrift; else document.documentElement.dataset.schrift = b.dataset.v;
+          try { sessionStorage.setItem('schrift', b.dataset.v); } catch (err) {}
+          mark(); window.dispatchEvent(new Event('resize'));
+        });
+        mark();
+      })();
     </script>
   </body>
 </html>
