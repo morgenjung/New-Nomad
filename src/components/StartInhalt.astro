@@ -1,0 +1,307 @@
+---
+// Alles unter dem Hero der Startseite. Wird von der Startseite und der Variante /start-b/ genutzt.
+import Zahlen from '../components/Zahlen.astro';
+import Arrow from '../components/Arrow.astro';
+import Media from '../components/Media.astro';
+import ModelCards from '../components/ModelCards.astro';
+import Cta from '../components/Cta.astro';
+import type { MediaName } from '../media';
+import { business } from '../site';
+import { leistungen, leistungPath } from '../data/leistungen';
+import { artikel, artikelPath } from '../data/ratgeber';
+
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+
+const chapters = [
+  { id: 'nomads', label: 'Nomads' },
+  { id: 'details', label: 'Details' },
+  { id: 'prototyp', label: 'Prototyp' },
+  { id: 'leistungen', label: 'Leistungen' },
+  { id: 'ablauf', label: 'Ablauf' },
+  { id: 'ueber-uns', label: 'Über uns' },
+  { id: 'werkstatt', label: 'Werkstatt' },
+];
+
+const stack = [
+  { kicker: 'Raumgefühl', title: 'Ein Van ist kein Hotelzimmer.', text: 'Er ist ein Ort, an dem Alltag und Reise zusammenkommen. Deshalb fragen wir zuerst, wie du unterwegs lebst, und zeichnen erst danach.', img: 'stack-raum' as MediaName },
+  { kicker: 'Handwerk', title: 'Handwerkliche Präzision.', text: 'Ein guter Raum entsteht aus zwei Dingen: präziser Fertigung und den richtigen Materialien. Beides spürst du jeden Tag, den du im Fahrzeug verbringst.', img: 'stack-handwerk' as MediaName },
+  { kicker: 'Material', title: 'Individuelle Materialwahl.', text: 'Holz, Stoffe, Farben: Du entscheidest, was deinen Raum prägt. Wir zeigen dir Muster zum Anfassen und sagen ehrlich, was sich auf Reisen bewährt.', img: 'stack-material' as MediaName },
+];
+
+const features = [
+  { title: 'Eiche × Fenix', text: 'Eiche neben mattem Fenix. Warm in der Hand und robust genug für den Alltag unterwegs.', img: 'detail-eiche-fenix' as MediaName },
+  { title: 'Maximale Autarkie', text: 'Strom, Wasser und Heizung sind so geplant, dass du länger dort stehen bleiben kannst, wo es dir gefällt.', img: 'detail-autarkie' as MediaName },
+  { title: 'Integrierte Außendusche', text: 'Sand, Schlamm und Hundepfoten bleiben draußen. Die Dusche sitzt fest am Fahrzeug und ist sofort griffbereit.', img: 'detail-aussendusche' as MediaName },
+  { title: 'Leichtbau-Konstruktion', text: 'Wir sparen Gewicht, wo es geht. So bleibt Zuladung für das, was du wirklich mitnehmen willst.', img: 'detail-leichtbau' as MediaName },
+  { title: 'Plissee elegant integriert', text: 'Verdunkelung und Insektenschutz verschwinden im Rahmen, wenn du sie nicht brauchst.', img: 'detail-plissee' as MediaName },
+];
+
+const steps = [
+  { n: '01', title: 'Kennenlernen', text: 'Du erzählst, wohin es gehen soll und was dir unterwegs wichtig ist. Wir hören zu und geben dir eine erste Einschätzung.' },
+  { n: '02', title: 'Konzept & 3D', text: 'Du siehst deinen Grundriss in 3D und wählst Materialien aus, bevor wir das erste Brett zuschneiden.' },
+  { n: '03', title: 'Bau in Braunschweig', text: 'Wir bauen in unserer Werkstatt und zeigen dir Zwischenstände, damit es am Ende keine Überraschungen gibt.' },
+  { n: '04', title: 'Übergabe', text: 'Wir gehen jedes System gemeinsam mit dir durch. Danach gehört die Straße dir.' },
+];
+import { faq } from '../data/start';
+---
+  <!-- STATEMENT -->
+  <section class="statement wrap" id="idee">
+    <p class="eyebrow" data-reveal>Für Menschen, die unterwegs sein wollen</p>
+    <p class="statement-text" data-words>In einem Van zählt jeder Zentimeter. Doch nicht jeder Zentimeter muss gefüllt werden. Manchmal entsteht Qualität durch Ruhe, klare Linien und Materialien, die sich gut anfühlen. So wird aus einem Fahrzeug ein Raum.</p>
+  </section>
+
+  <!-- ZAHLEN: nur Werte, die feststehen. Weitere Kennzahlen folgen, sobald Levent sie nennt. -->
+  <Zahlen items={[
+    { value: '2', label: 'Serienmodelle, fertig geplant: N°6 und N°7' },
+    { value: '7 m', label: 'misst der N°7, der N°6 einen Meter weniger' },
+    { value: '4×4', label: 'Allradantrieb bei beiden Serienmodellen' },
+    { value: '100 %', label: 'geplant und gebaut in Braunschweig' },
+  ]} />
+
+  <!-- KARTEN-STAPEL -->
+  <section class="stack" aria-label="Was einen Nomad ausmacht">
+    {stack.map((s, i) => (
+      <article class="stack-card" data-stack-card style={`--i:${i}`}>
+        <div class={`stack-inner ${i % 2 ? 'is-dark' : ''}`}>
+          <div class="stack-copy">
+            <span class="ghost" aria-hidden="true">0{i + 1}</span>
+            <p class="eyebrow">{s.kicker}</p>
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
+          </div>
+          <Media name={s.img} class="stack-img" parallax sizes="(max-width: 860px) 100vw, 55vw" />
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <!-- LAUFBAND -->
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee-track" data-marquee>
+      {Array.from({ length: 2 }).map(() => (
+        <div class="marquee-group">
+          <span>Unterwegs zu Hause.</span><i></i>
+          <span>Gebaut in Braunschweig.</span><i></i>
+          <span>Unterwegs zu Hause.</span><i></i>
+          <span>Gebaut in Braunschweig.</span><i></i>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- NOMAD ZUSAMMENSTELLEN -->
+  <section class="models wrap" id="nomads">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Unsere Nomads</p>
+        <h2 data-reveal>Zwei in Serie.<br />Einer nur für dich.</h2>
+      </div>
+      <p class="section-note" data-reveal>N°6 und N°7 haben einen festen Grundriss. Der N° ONE entsteht nach deinen Vorstellungen. Jeder hat seine eigene Seite mit allen Einzelheiten.</p>
+    </div>
+
+    <ModelCards />
+    <p class="after-cards" data-reveal>Du weißt schon, was du willst? <a class="link" href="/nomads/#konfigurator">Stell dir deinen Nomad zusammen</a> und schick uns die Auswahl mit einem Klick.</p>
+  </section>
+
+  <!-- FEATURES (horizontal) -->
+  <section class="features" id="details">
+    <div class="wrap features-head">
+      <div>
+        <p class="eyebrow">Im Detail</p>
+        <h2>Fünf Dinge, die du <br />unterwegs merkst.</h2>
+      </div>
+      <p class="rail-hint" aria-hidden="true">Wischen <Arrow /></p>
+    </div>
+    <div class="rail" data-rail tabindex="0" role="group" aria-label="Ausstattungsdetails">
+      {features.map((f, i) => (
+        <article class="feature">
+          <Media name={f.img} class="feature-img" sizes="(max-width: 860px) 78vw, 30vw" />
+          <span class="feature-num">{i + 1} / {features.length}</span>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="wrap"><div class="rail-progress" aria-hidden="true"><span data-rail-progress></span></div></div>
+  </section>
+
+  <!-- PROTOTYP IN ARBEIT -->
+  <section class="proto wrap" id="prototyp">
+    <div class="proto-copy">
+      <p class="eyebrow" data-reveal><span class="pulse" aria-hidden="true"></span>Prototyp in Arbeit</p>
+      <h2 data-reveal>Der Prototyp entsteht gerade.</h2>
+      <p data-reveal>In unserer Werkstatt in Braunschweig bauen wir im Moment den Prototyp. Bis er fertig ist, zeigen wir dir den Innenraum als Visualisierung. Du erkennst diese Bilder an der kleinen Marke am Bildrand.</p>
+      <p data-reveal>Sobald das Fahrzeug steht, tauschen wir sie gegen echte Fotos. Bis dahin siehst du hier, wie es in der Werkstatt vorangeht.</p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn--dark" href={business.instagram} rel="noopener">Baufortschritt auf Instagram <Arrow /></a>
+        <a class="btn btn--ghost" href="/projekte/">Zum Bautagebuch</a>
+      </div>
+    </div>
+    <div class="proto-grid" data-stagger>
+      <Media name="prototyp-1" class="proto-img proto-img--big" />
+      <Media name="prototyp-2" class="proto-img" sizes="(max-width: 860px) 50vw, 25vw" />
+      <Media name="prototyp-3" class="proto-img" sizes="(max-width: 860px) 50vw, 25vw" />
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="services wrap" id="leistungen">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Leistungen</p>
+        <h2 data-reveal>Vom Fahrzeug<br />zum Fernreisemobil.</h2>
+      </div>
+      <p class="section-note" data-reveal>Das alles steckt in jedem Nomad. Beim N° ONE entscheidest du über jeden Punkt mit. <a class="link" href="/leistungen/">Alle Leistungen</a></p>
+    </div>
+    <ul class="tiles" data-stagger>
+      {leistungen.map((l, i) => (
+        <li>
+          <a class="tile" href={leistungPath(l)}>
+            <span class="num">0{i + 1}</span>
+            <h3>{l.name}</h3>
+            <p>{l.text}</p>
+            <span class="more">Mehr dazu <Arrow /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="process" id="ablauf">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>So entsteht dein Nomad</p>
+      <h2 data-reveal>Vom ersten Gespräch<br />zur ersten Reise.</h2>
+      <ol class="steps" data-stagger>
+        {steps.map((s) => (
+          <li><span class="num">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+      <p class="after-steps" data-reveal><a class="btn btn--dark" href="/ablauf/">Den Ablauf im Detail <Arrow /></a></p>
+    </div>
+  </section>
+
+  <!-- GRÜNDER -->
+  <section class="founder wrap" id="ueber-uns">
+    <Media name="levent" class="founder-img" />
+    <div class="founder-copy">
+      <p class="eyebrow" data-reveal>Über uns</p>
+      <h2 data-reveal>Hallo, ich bin Levent.</h2>
+      <p class="lead" data-reveal>Ich habe New Nomad gegründet. Ursprünglich komme ich aus dem UI/UX-Design, wo moderne Ästhetik und Funktionalität an erster Stelle stehen. Diesen Anspruch findest du in jedem Van wieder, den wir ausbauen.</p>
+      <p data-reveal>Für mich gibt es Parallelen zwischen dem Bau eines Vans und dem Design einer Webseite: Beides muss einfach, kompakt und benutzerfreundlich sein.</p>
+      <p data-reveal>Manche suchen eine Standardlösung für den Campingplatz. Andere träumen von Freiheit, Autarkie und Abenteuer. Für die bauen wir.</p>
+      <div class="hero-actions" data-reveal><a class="btn btn--ghost" href="/ueber-uns/">Mehr über New Nomad <Arrow /></a></div>
+    </div>
+  </section>
+
+  <!-- WERKSTATT / REGION -->
+  <section class="region wrap" id="werkstatt">
+    <div class="region-copy">
+      <p class="eyebrow" data-reveal>Werkstatt in Braunschweig</p>
+      <h2 data-reveal>Gebaut in Braunschweig. Gemacht für weit weg.</h2>
+      <p data-reveal>Unsere Werkstatt steht in Braunschweig. Hier planen und bauen wir Fernreise- und Expeditionsmobile für Menschen aus der Region, von Wolfsburg, Salzgitter und Wolfenbüttel über Gifhorn und Peine bis Hannover und Magdeburg. Wer von weiter weg kommt, ist genauso willkommen.</p>
+      <p data-reveal><strong>Du baust lieber selbst?</strong> Dann miete dir bei uns einen Platz zum Schrauben, bei jedem Wetter, mit Strom und Lagerfläche. Los geht es ab 59 € pro Tag.</p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn--dark" href="/van-ausbau-braunschweig/">Van-Ausbau in Braunschweig <Arrow /></a>
+        <a class="btn btn--ghost" href="/werkstatt/">Werkstatt mieten</a>
+      </div>
+    </div>
+    <Media name="werkstatt" class="region-img" />
+  </section>
+
+  <!-- RATGEBER -->
+  <section class="wrap" id="ratgeber">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Ratgeber</p>
+        <h2 data-reveal>Gut zu wissen,<br />bevor du planst.</h2>
+      </div>
+      <p class="section-note" data-reveal>Antworten auf die Fragen, die vor jedem Ausbau auftauchen. <a class="link" href="/ratgeber/">Alle Artikel</a></p>
+    </div>
+    <ul class="tiles" data-stagger>
+      {artikel.slice(0, 3).map((a) => (
+        <li>
+          <a class="tile" href={artikelPath(a)}>
+            <span class="kicker">{a.thema} · {a.lesezeit}</span>
+            <h3>{a.title}</h3>
+            <p>{a.teaser}</p>
+            <span class="more">Lesen <Arrow /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq wrap pad-top" id="fragen">
+    <div>
+      <p class="eyebrow" data-reveal>Fragen</p>
+      <h2 data-reveal>Was die meisten zuerst wissen wollen.</h2>
+    </div>
+    <div class="faq-list">
+      {faq.map((f) => (
+        <details data-reveal>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <Cta />
+
+  <!-- Kapitel-Navigation (Desktop) -->
+  <nav class="chapters" aria-label="Abschnitte dieser Seite" data-chapters hidden>
+    {chapters.map((c) => <a href={`#${c.id}`} data-chapter={c.id}>{c.label}</a>)}
+  </nav>
+
+  <!-- Feste Anfrage-Leiste auf dem Handy -->
+  <div class="sticky-cta" data-sticky-cta hidden>
+    <a class="btn btn--dark" href="/kontakt/">Projekt anfragen <Arrow /></a>
+    <a class="btn btn--ghost call" href={tel} aria-label={`Anrufen: ${business.phoneDisplay}`}>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+
+<script>
+  // Anfrage-Leiste (Handy) und Kapitel-Navigation (Desktop): nach dem Hero zeigen, am Anfrage-Bereich ausblenden
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const chaptersNav = document.querySelector<HTMLElement>('[data-chapters]');
+  const hero = document.querySelector('[data-hero]');
+  const cta = document.querySelector('[data-cta]');
+  if (hero && cta) {
+    let pastHero = false, atCta = false;
+    const update = () => {
+      const show = pastHero && !atCta;
+      if (bar) bar.hidden = !show;
+      if (chaptersNav) chaptersNav.hidden = !show;
+    };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atCta = e.isIntersecting; update(); }, { rootMargin: '0px 0px 200px 0px' }).observe(cta);
+  }
+
+  // Aktives Kapitel markieren
+  if (chaptersNav) {
+    const links = [...chaptersNav.querySelectorAll<HTMLAnchorElement>('[data-chapter]')];
+    const sections = links.map((l) => document.getElementById(l.dataset.chapter!)).filter(Boolean) as HTMLElement[];
+    const setActive = () => {
+      const mid = window.innerHeight * 0.5;
+      let current = '';
+      for (const sec of sections) { if (sec.getBoundingClientRect().top <= mid) current = sec.id; }
+      links.forEach((l) => {
+        const on = l.dataset.chapter === current;
+        l.classList.toggle('is-active', on);
+        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  }
+</script>
+
+<style>
+  .after-cards { margin: 32px 0 0; color: var(--ink-soft); max-width: 60ch; }
+  .after-steps { margin: 48px 0 0; }
+  #ratgeber { padding-bottom: 0; }
+</style>

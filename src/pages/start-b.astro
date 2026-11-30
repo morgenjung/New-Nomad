@@ -1,0 +1,17 @@
+---
+// Variante B der Startseite zum Vergleichen. Nicht für Google (noindex, nicht in der Sitemap).
+// Gefällt sie, wird ihr Hero in src/pages/index.astro übernommen und diese Datei gelöscht.
+import Base from '../layouts/Base.astro';
+import HeroB from '../components/HeroB.astro';
+import Finder from '../components/Finder.astro';
+import StartInhalt from '../components/StartInhalt.astro';
+---
+<Base
+  title="Startseite Variante B | New Nomad"
+  description="Entwurf: zweite Variante der Startseite von New Nomad, Expeditionsmobile aus Braunschweig."
+  noindex
+>
+  <HeroB />
+  <Finder />
+  <StartInhalt />
+</Base>
