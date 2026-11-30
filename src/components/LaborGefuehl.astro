@@ -1,0 +1,314 @@
+---
+// Labor, zweite Runde: fünf Abschnitts-Ideen rund um Reisen, Freiheit und Abenteuer.
+// Die Orte und Sätze sind Stimmungsbilder, keine Kundenreisen und keine Zusagen.
+import Arrow from './Arrow.astro';
+import { business } from '../site';
+
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+
+const dauer = [
+  { label: 'Ein Wochenende', zurueck: 'Sonntagabend', satz: 'Freitag los, Sonntag zurück. Lang genug, um zu merken, was dir im Alltag fehlt.' },
+  { label: 'Zwei Wochen', zurueck: 'in vierzehn Tagen', satz: 'Irgendwann in der zweiten Woche weißt du nicht mehr, welcher Wochentag ist. Genau darum geht es.' },
+  { label: 'Drei Monate', zurueck: 'wenn der Herbst kommt', satz: 'Jetzt wird aus dem Urlaub ein Alltag. Nur ein besserer, mit wechselnder Aussicht.' },
+  { label: 'Ein Jahr', zurueck: 'nach vier Jahreszeiten', satz: 'Ein Zuhause, das mitfährt. Du hast alles dabei und trotzdem nie zu viel.' },
+  { label: 'Ohne Rückfahrt', zurueck: 'steht nicht fest', satz: 'Du entscheidest unterwegs, wie es weitergeht. Für solche Pläne bauen wir.' },
+];
+
+const orte = [
+  { koord: ['68°14′ N', '13°36′ O'], ort: 'Lofoten', land: 'Norwegen', satz: 'Mitternacht, und die Sonne denkt nicht ans Untergehen.', a: '#27425a', b: '#e9b987' },
+  { koord: ['31°09′ N', '4°00′ W'], ort: 'Erg Chebbi', land: 'Marokko', satz: 'Hinter dir endet der Asphalt. Vor dir fängt der Sand an.', a: '#b5683a', b: '#f0cf9a' },
+  { koord: ['64°45′ N', '18°30′ W'], ort: 'Hochland', land: 'Island', satz: 'Dein nächster Nachbar ist ein Gletscher.', a: '#2f3b3a', b: '#b9c9c4' },
+  { koord: ['42°39′ N', '44°38′ O'], ort: 'Stepanzminda', land: 'Georgien', satz: 'Frühstück mit Blick auf den Kaukasus, und niemand drängelt.', a: '#3d4a2e', b: '#d9c89a' },
+  { koord: ['37°50′ N', '8°47′ W'], ort: 'Alentejo-Küste', land: 'Portugal', satz: 'Heute weckt dich kein Handy. Heute weckt dich der Atlantik.', a: '#1f4a5c', b: '#f2d7b0' },
+];
+
+const tausch = [
+  ['Wecker', 'Sonnenaufgang'],
+  ['Stau', 'Piste'],
+  ['Zimmernummer', 'Koordinaten'],
+  ['Check-out um elf', 'Bleiben, solange es schön ist'],
+  ['Montag', 'Irgendein Tag'],
+];
+---
+<!-- IDEE 5 -->
+<p class="lab-label wrap"><strong>Neu · Idee 5</strong> Alle Sterne. Beim Scrollen verschwindet das Licht der Stadt und der Himmel füllt sich. Für die Startseite, als ruhiger Moment zwischen zwei Abschnitten.</p>
+<section class="sky" data-sky>
+  <div class="sky-stage">
+    <canvas data-sky-canvas aria-hidden="true"></canvas>
+    <div class="sky-glow" data-sky-glow aria-hidden="true"></div>
+    <div class="wrap sky-copy">
+      <p class="sky-line sky-line--a" data-sky-a>In der Stadt zählst du die Sterne an einer Hand.</p>
+      <h2 class="sky-line sky-line--b" data-sky-b>Das beste Zimmer hat keine Sterne. <span>Es hat alle.</span></h2>
+    </div>
+  </div>
+</section>
+
+<!-- IDEE 6 -->
+<p class="lab-label wrap"><strong>Neu · Idee 6</strong> Wie lange willst du weg? Ein Regler vom Wochenende bis „ohne Rückfahrt“. Mit jedem Schritt steigt die Sonne und der Satz ändert sich. Für die Startseite oder vor den Modellen.</p>
+<section class="away" data-away style="--t:0">
+  <div class="away-sun" aria-hidden="true"></div>
+  <div class="wrap away-inner">
+    <p class="eyebrow">Freiheit ist eine Frage der Dauer</p>
+    <h2>Wie lange willst du weg?</h2>
+    <p class="away-label" data-away-label aria-hidden="true">{dauer[0].label}</p>
+    <p class="away-satz" data-away-satz aria-live="polite">{dauer[0].satz}</p>
+    <div class="away-control">
+      <input type="range" min="0" max={dauer.length - 1} step="1" value="0" data-away-range aria-label="Wie lange willst du weg?" aria-valuetext={dauer[0].label} />
+      <div class="away-ticks" aria-hidden="true">{dauer.map((d) => <span>{d.label}</span>)}</div>
+    </div>
+    <p class="away-back">Rückfahrt: <strong data-away-back>{dauer[0].zurueck}</strong></p>
+    <script type="application/json" data-away-data set:html={JSON.stringify(dauer)} />
+  </div>
+</section>
+
+<!-- IDEE 7 -->
+<p class="lab-label wrap"><strong>Neu · Idee 7</strong> Orte ohne Adresse. Postkarten zum Durchwischen, statt einer Adresse stehen Koordinaten darauf. Die Orte sind Stimmungsbilder. Später können hier echte Reisefotos von Kunden stehen.</p>
+<section class="cards">
+  <div class="wrap cards-head">
+    <div>
+      <p class="eyebrow" data-reveal>Wohin ein Nomad gehört</p>
+      <h2 data-reveal>Orte ohne Adresse.</h2>
+    </div>
+    <p class="cards-hint" aria-hidden="true">Wischen <Arrow /></p>
+  </div>
+  <ul class="cards-rail" tabindex="0" aria-label="Orte ohne Adresse">
+    {orte.map((o, i) => (
+      <li class="pcard" style={`--a:${o.a};--b:${o.b};--r:${[-1.5, 1, -0.6, 1.4, -1][i]}deg`}>
+        <span class="pcard-stamp" aria-hidden="true">Adresse<br />keine</span>
+        <p class="pcard-koord">{o.koord[0]}<br />{o.koord[1]}</p>
+        <p class="pcard-ort"><strong>{o.ort}</strong> {o.land}</p>
+        <p class="pcard-satz">{o.satz}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- IDEE 8 -->
+<p class="lab-label wrap"><strong>Neu · Idee 8</strong> Tausch den Alltag. Links wird durchgestrichen, was du zu Hause lässt, rechts steht, was du dafür bekommst. Für die Startseite oder „Über uns“.</p>
+<section class="swap wrap" data-swap>
+  <p class="eyebrow" data-reveal>Was du zurücklässt</p>
+  <h2 data-reveal>Tausch den Alltag.</h2>
+  <ul class="swap-list">
+    {tausch.map(([alt, neu]) => (
+      <li data-swap-row>
+        <span class="swap-old"><span>{alt}</span></span>
+        <span class="swap-arrow" aria-hidden="true"><Arrow /></span>
+        <span class="swap-new">{neu}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- IDEE 9 -->
+<p class="lab-label wrap"><strong>Neu · Idee 9</strong> Irgendwann ist kein Datum. Ein Abschluss vor der Anfrage: Das Wort „Irgendwann“ wird beim Scrollen durchgestrichen. Als Alternative zum bisherigen Anfrage-Bereich.</p>
+<section class="someday" data-someday>
+  <div class="wrap">
+    <h2 aria-label="Irgendwann ist kein Datum.">
+      <span class="someday-word" aria-hidden="true">Irgendwann<i data-someday-strike></i></span>
+      <span class="someday-rest" aria-hidden="true" data-someday-rest>ist kein Datum.</span>
+    </h2>
+    <p data-someday-fade>Jede lange Reise fängt klein an. Zum Beispiel mit ein paar Zeilen an uns: wohin du willst, und was dich bisher davon abhält.</p>
+    <div class="hero-actions" data-someday-fade>
+      <a class="btn btn--light" href="/kontakt/">Projekt anfragen <Arrow /></a>
+      <a class="btn btn--ghost" href={tel}>Anrufen: {business.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Idee 5: Sternenhimmel. Die Zahl der Sterne folgt dem Scrollen, gezeichnet wird nur, solange der Abschnitt sichtbar ist.
+  const sky = document.querySelector<HTMLElement>('[data-sky]');
+  const canvas = sky?.querySelector<HTMLCanvasElement>('[data-sky-canvas]');
+  if (sky && canvas) {
+    const ctx = canvas.getContext('2d');
+    const glow = sky.querySelector<HTMLElement>('[data-sky-glow]')!;
+    const a = sky.querySelector<HTMLElement>('[data-sky-a]')!;
+    const b = sky.querySelector<HTMLElement>('[data-sky-b]')!;
+    // Feste Zufallsfolge, damit der Himmel bei jedem Laden gleich aussieht
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    const stars = Array.from({ length: 900 }, () => ({ x: rnd(), y: rnd() ** 1.35, r: 0.4 + rnd() ** 3 * 1.5, o: 0.35 + rnd() * 0.65, f: rnd() * 6.28 }));
+    let w = 0, h = 0, progress = reduce ? 1 : 0, visible = false, raf = 0, last = 0;
+    const size = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const draw = (t = 0) => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, w, h);
+      const n = Math.round(8 + (stars.length - 8) * progress ** 1.6);
+      ctx.fillStyle = '#fff';
+      for (let i = 0; i < n; i++) {
+        const s = stars[i];
+        ctx.globalAlpha = s.o * (reduce ? 1 : 0.72 + 0.28 * Math.sin(t / 900 + s.f));
+        ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+    const loop = (t: number) => { if (!visible) return; if (t - last > 60) { last = t; draw(t); } raf = requestAnimationFrame(loop); };
+    size(); draw();
+    window.addEventListener('resize', () => { size(); draw(); });
+    if (!reduce) {
+      sky.classList.add('is-js');
+      size(); draw();
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(loop); }).observe(sky);
+      ScrollTrigger.create({
+        trigger: sky, start: 'top top', end: 'bottom bottom', scrub: true,
+        onUpdate: (self) => {
+          progress = self.progress;
+          glow.style.opacity = String(1 - gsap.utils.clamp(0, 1, progress / 0.7));
+          const k = gsap.utils.clamp(0, 1, (progress - 0.42) / 0.16);
+          a.style.opacity = String(1 - k); a.style.transform = `translateY(${-k * 24}px)`;
+          b.style.opacity = String(k); b.style.transform = `translateY(${(1 - k) * 24}px)`;
+        },
+      });
+    }
+  }
+
+  // Idee 6: Regler
+  const away = document.querySelector<HTMLElement>('[data-away]');
+  if (away) {
+    const data = JSON.parse(away.querySelector('[data-away-data]')!.textContent!) as { label: string; zurueck: string; satz: string }[];
+    const range = away.querySelector<HTMLInputElement>('[data-away-range]')!;
+    const label = away.querySelector<HTMLElement>('[data-away-label]')!;
+    const satz = away.querySelector<HTMLElement>('[data-away-satz]')!;
+    const back = away.querySelector<HTMLElement>('[data-away-back]')!;
+    const set = () => {
+      const i = Number(range.value), d = data[i];
+      away.style.setProperty('--t', String(i / (data.length - 1)));
+      range.setAttribute('aria-valuetext', d.label);
+      label.textContent = d.label; satz.textContent = d.satz; back.textContent = d.zurueck;
+      if (!reduce) gsap.fromTo([label, satz], { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.05, overwrite: true });
+    };
+    range.addEventListener('input', set);
+  }
+
+  // Idee 8: durchstreichen, wenn die Zeile ins Bild kommt
+  const swap = document.querySelector<HTMLElement>('[data-swap]');
+  if (swap && !reduce) {
+    swap.classList.add('is-js');
+    swap.querySelectorAll<HTMLElement>('[data-swap-row]').forEach((row) => {
+      ScrollTrigger.create({ trigger: row, start: 'top 78%', once: true, onEnter: () => row.classList.add('is-done') });
+    });
+  }
+
+  // Idee 9: Strich folgt dem Scrollen
+  const someday = document.querySelector<HTMLElement>('[data-someday]');
+  if (someday && !reduce) {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: someday, start: 'top 65%', end: 'center 55%', scrub: true } });
+    tl.fromTo('[data-someday-strike]', { scaleX: 0 }, { scaleX: 1, ease: 'none' })
+      .fromTo('[data-someday-rest]', { opacity: 0.15 }, { opacity: 1, ease: 'none' }, 0.5);
+    gsap.from(someday.querySelectorAll('[data-someday-fade]'), { y: 20, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: someday, start: 'center 70%', once: true } });
+  }
+</script>
+
+<style>
+  .lab-label { margin-top: clamp(56px, 8vw, 110px); margin-bottom: 20px; padding-top: 18px; padding-bottom: 0; max-width: 78ch; margin-left: 0; color: var(--ink-soft); font-size: 15px; }
+  .lab-label strong { display: inline-block; margin-right: 10px; padding: 5px 11px; border-radius: 999px; background: var(--accent-ink); color: #fff; font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* IDEE 5: Sterne */
+  .sky { background: #0a0b0d; color: #fff; }
+  .sky-stage { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+  .sky.is-js { height: 260svh; }
+  .sky.is-js .sky-stage { position: sticky; top: 0; height: 100svh; }
+  .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sky-glow { position: absolute; inset: auto 0 0 0; height: 70%; opacity: 0; background: radial-gradient(120% 100% at 50% 100%, rgba(226, 150, 80, .55), rgba(190, 110, 70, .2) 45%, transparent 75%); pointer-events: none; }
+  .sky.is-js .sky-glow { opacity: 1; }
+  .sky-copy { position: relative; width: 100%; display: grid; text-align: center; justify-items: center; }
+  .sky-line { grid-area: 1 / 1; margin: 0; will-change: opacity, transform; }
+  .sky-line--a { display: none; align-self: center; font: 600 clamp(22px, 2.6vw, 38px)/1.2 var(--font-display); color: rgba(255,255,255,.85); max-width: 20ch; }
+  .sky.is-js .sky-line--a { display: block; }
+  .sky.is-js .sky-line--b { opacity: 0; }
+  .sky-line--b { font-size: clamp(32px, 5.4vw, 88px); line-height: 1.04; max-width: 15ch; }
+  .sky-line--b span { display: block; color: var(--accent); }
+
+  /* IDEE 6: Wie lange willst du weg? */
+  .away { --t: 0; position: relative; overflow: hidden; color: #fff; padding: clamp(80px, 11vw, 150px) 0 clamp(150px, 21vw, 320px);
+    background: linear-gradient(180deg, color-mix(in srgb, #1b2530 calc(100% - var(--t) * 100%), #2b4f6e) 0%, color-mix(in srgb, #6e4a34 calc(100% - var(--t) * 100%), #e2a763) 100%); transition: background .6s var(--ease); }
+  .away-sun { position: absolute; left: 50%; bottom: 0; width: clamp(240px, 34vw, 520px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ffe2ad 0 58%, rgba(255, 226, 173, .35) 59% 70%, transparent 71%);
+    transform: translate(-50%, calc(90% - var(--t) * 40%)); transition: transform 1s var(--ease); opacity: .9; }
+  .away-inner { position: relative; text-align: center; display: grid; justify-items: center; }
+  .away .eyebrow { color: rgba(255,255,255,.75); }
+  .away h2 { font: 600 clamp(18px, 1.8vw, 24px)/1.2 var(--font-display); margin: 12px 0 clamp(24px, 3vw, 40px); letter-spacing: 0; }
+  .away-label { margin: 0; font: 600 clamp(40px, 8vw, 132px)/.98 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+  .away-satz { margin: 22px 0 0; max-width: 40ch; min-height: 3.2em; font-size: clamp(17px, 1.5vw, 21px); color: rgba(255,255,255,.9); text-wrap: balance; }
+  .away-control { width: min(100%, 760px); margin-top: clamp(28px, 4vw, 48px); }
+  .away input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; margin: 0; cursor: grab; }
+  .away input[type='range']:active { cursor: grabbing; }
+  .away input[type='range']::-webkit-slider-runnable-track { height: 2px; background: rgba(255,255,255,.55); }
+  .away input[type='range']::-moz-range-track { height: 2px; background: rgba(255,255,255,.55); }
+  .away input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -16px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 8px rgba(255,255,255,.18); transition: transform .2s var(--ease); }
+  .away input[type='range']::-moz-range-thumb { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 0 0 8px rgba(255,255,255,.18); }
+  .away input[type='range']:active::-webkit-slider-thumb { transform: scale(.92); }
+  .away input[type='range']:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 999px; }
+  .away-ticks { display: grid; grid-template-columns: repeat(5, 1fr); margin: 6px -10% 0; font: 600 12px/1.25 var(--font-body); letter-spacing: .04em; color: rgba(255,255,255,.75); }
+  .away-back { margin: clamp(26px, 3vw, 40px) 0 0; font: 600 13px/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+  .away-back strong { color: #fff; }
+
+  /* IDEE 7: Postkarten */
+  .cards { padding: clamp(80px, 11vw, 150px) 0; overflow: clip; }
+  .cards-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 0; padding-bottom: 0; }
+  .cards .eyebrow { color: var(--accent-ink); }
+  .cards h2 { font-size: clamp(30px, 4.4vw, 68px); margin: 14px 0 0; }
+  .cards-hint { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 13px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+  .cards-hint :global(svg) { width: 18px; height: 18px; }
+  .cards-rail { list-style: none; margin: clamp(28px, 4vw, 52px) 0 0; padding: 20px var(--gutter) 32px; display: flex; gap: clamp(16px, 2vw, 28px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cards-rail::-webkit-scrollbar { display: none; }
+  .cards-rail:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .pcard { position: relative; flex: 0 0 clamp(270px, 30vw, 420px); aspect-ratio: 4 / 5; scroll-snap-align: start; border-radius: var(--radius-l); padding: clamp(20px, 2.2vw, 30px); color: #fff; display: flex; flex-direction: column; overflow: hidden;
+    background: linear-gradient(180deg, var(--a) 0%, color-mix(in srgb, var(--a) 55%, var(--b)) 52%, var(--b) 100%); transform: rotate(var(--r)); transition: transform .5s var(--ease), box-shadow .5s var(--ease); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .pcard::before { content: ''; position: absolute; left: -10%; right: -10%; bottom: -34%; height: 62%; border-radius: 50% 50% 0 0 / 60% 40% 0 0; background: rgba(12, 13, 11, .78); }
+  .pcard::after { content: ''; position: absolute; right: 16%; bottom: 30%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 240, 210, .85); mix-blend-mode: soft-light; }
+  .pcard > * { position: relative; z-index: 1; margin: 0; }
+  .pcard-stamp { position: absolute !important; top: 18px; right: 18px; width: 78px; height: 78px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.75); display: grid; place-items: center; text-align: center; font: 600 10px/1.25 var(--font-body); letter-spacing: .12em; text-transform: uppercase; transform: rotate(12deg); }
+  .pcard-koord { font: 600 clamp(28px, 3vw, 44px)/1.02 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .pcard-ort { margin-top: auto !important; font: 600 13px/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+  .pcard-ort strong { color: #fff; margin-right: 6px; }
+  .pcard-satz { margin-top: 8px !important; font: 600 clamp(18px, 1.6vw, 22px)/1.25 var(--font-display); text-wrap: balance; }
+  @media (hover: hover) and (pointer: fine) { .pcard:hover { transform: rotate(0deg) translateY(-8px); box-shadow: 0 24px 50px rgba(0,0,0,.2); } }
+
+  /* IDEE 8: Tausch */
+  .swap { padding-top: clamp(80px, 11vw, 150px); padding-bottom: clamp(80px, 11vw, 150px); }
+  .swap .eyebrow { color: var(--accent-ink); }
+  .swap h2 { font-size: clamp(30px, 4.4vw, 68px); margin: 14px 0 clamp(28px, 4vw, 52px); }
+  .swap-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--stone-dark); }
+  .swap-list li { display: grid; grid-template-columns: minmax(0, .8fr) auto minmax(0, 1.2fr); gap: clamp(14px, 3vw, 44px); align-items: center; padding: clamp(18px, 2.4vw, 30px) 0; border-bottom: 1px solid var(--stone-dark); font: 600 clamp(22px, 3.3vw, 52px)/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .swap-old { color: var(--ink-soft); }
+  .swap-old span { position: relative; display: inline; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 56% / 100% .07em; }
+  .swap-arrow :global(svg) { display: block; width: clamp(20px, 2.4vw, 34px); height: auto; color: var(--accent-ink); }
+  .swap.is-js .swap-old span { background-size: 0% .07em; transition: background-size .7s var(--ease); }
+  .swap.is-js .swap-arrow, .swap.is-js .swap-new { opacity: 0; transform: translateX(-18px); transition: opacity .6s var(--ease) .35s, transform .8s var(--ease) .35s; }
+  .swap.is-js .swap-new { transition-delay: .5s; }
+  .swap.is-js .is-done .swap-old span { background-size: 100% .07em; }
+  .swap.is-js .is-done .swap-arrow, .swap.is-js .is-done .swap-new { opacity: 1; transform: none; }
+
+  /* IDEE 9: Irgendwann */
+  .someday { background: var(--night); color: #fff; padding: clamp(100px, 15vw, 220px) 0; }
+  .someday h2 { margin: 0 0 clamp(24px, 3vw, 40px); font-size: clamp(40px, 9.4vw, 168px); line-height: .98; letter-spacing: -0.035em; }
+  .someday-word { position: relative; display: inline-block; color: rgba(255,255,255,.5); }
+  .someday-word i { position: absolute; left: -2%; right: -2%; top: 54%; height: .075em; background: var(--accent); transform-origin: left center; }
+  .someday-rest { display: block; }
+  .someday p { max-width: 46ch; font-size: clamp(17px, 1.5vw, 21px); color: rgba(255,255,255,.78); margin: 0; }
+
+  @media (max-width: 860px) {
+    .away-ticks { margin: 6px 0 0; grid-template-columns: 1fr 1fr; }
+    .away-ticks span { display: none; }
+    .away-ticks span:first-child { display: block; text-align: left; }
+    .away-ticks span:last-child { display: block; text-align: right; }
+    .cards-hint { display: none; }
+    .pcard { flex-basis: min(78vw, 320px); }
+    .swap-list li { grid-template-columns: 1fr; gap: 6px; }
+    .swap-arrow { display: none; }
+    .swap-new { padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .away, .away-sun, .pcard { transition: none; }
+  }
+</style>
