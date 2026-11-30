@@ -130,6 +130,7 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
     transition: transform .5s var(--ease), background .35s, color .35s;
   }
   .site-header.is-hidden { transform: translateY(-110%); }
+  .site-header.is-floating { background: rgba(22,22,20,.78); backdrop-filter: blur(14px); }
   .site-header.is-solid { background: rgba(250,250,247,.9); color: var(--ink); backdrop-filter: blur(14px); }
   .site-header.is-open { background: var(--paper); color: var(--ink); backdrop-filter: none; }
   .site-header.is-solid .cta, .site-header.is-open .cta { background: var(--ink); color: #fff; }
@@ -138,14 +139,14 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
     max-width: var(--max); margin: 0 auto; padding: 14px var(--gutter);
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
   }
-  .logo { font: 800 20px/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; justify-self: center; padding: 8px 4px; }
+  .logo { font: 800 20px/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; justify-self: center; padding: 12px 4px; }
   .actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
   .cta { padding: 11px 20px; min-height: 44px; }
 
   .main ul { list-style: none; display: flex; gap: 2px; margin: 0 0 0 -14px; padding: 0; }
   .nav-item {
     display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px;
-    font: 500 15px/1 var(--font-body); color: inherit; text-decoration: none; background: none; border: 0; cursor: pointer;
+    font: 500 15px/1 var(--font-body); color: inherit; text-decoration: none; background: none; border: 0; cursor: pointer; white-space: nowrap;
     transition: background .25s, color .25s;
   }
   .nav-item svg { width: 11px; height: 11px; transition: transform .3s var(--ease); opacity: .7; }
@@ -174,7 +175,7 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
     color: var(--ink-soft); transition: color .2s, transform .3s var(--ease);
   }
   .panel-side li:first-child a, .panel-side li a:hover, .panel-side li a:focus-visible { color: var(--ink); }
-  .panel-side li a:hover { transform: translateX(4px); }
+  @media (hover: hover) and (pointer: fine) { .panel-side li a:hover { transform: translateX(4px); } }
   .panel-note { margin: auto 0 0; padding-top: 28px; font-size: 14px; color: var(--ink-soft); max-width: 30ch; }
   .panel-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .panel-cards--models { grid-template-columns: repeat(3, 1fr); }
@@ -219,17 +220,17 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
   .m-foot { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 24px; }
   .m-foot .btn { flex: 1 1 auto; justify-content: center; }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1180px) {
     .bar { grid-template-columns: 1fr auto; }
     .main, .cta, .panel { display: none; }
     .logo { justify-self: start; margin-left: -4px; }
     .menu-toggle { display: block; }
     .site-header:has(.mobile-nav:not([hidden])) { background: var(--ink); color: #fff; backdrop-filter: none; }
   }
-  @media (min-width: 1001px) {
+  @media (min-width: 1181px) {
     .mobile-nav { display: none; }
   }
-  @media (max-width: 1240px) and (min-width: 1001px) {
+  @media (max-width: 1340px) and (min-width: 1181px) {
     .panel-cards--services { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
@@ -276,7 +277,7 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
   };
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
   mobile.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
-  window.matchMedia('(min-width: 1001px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); else openPanel(null); });
+  window.matchMedia('(min-width: 1181px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); else openPanel(null); });
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -291,6 +292,7 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
     const y = window.scrollY;
     const limit = over ? over.offsetHeight - 90 : -1;
     header.classList.toggle('is-solid', y > limit);
+    header.classList.toggle('is-floating', !!over && y > 24 && y <= limit);
     header.classList.toggle('is-hidden', y > last && y > 300 && mobile.hidden && !openKey);
     last = y;
   };

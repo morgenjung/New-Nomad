@@ -19,7 +19,7 @@ const { n } = Astro.props as { n: Nomad };
 const crumbs = [{ label: 'Nomads', href: '/nomads/' }, { label: n.name }];
 ---
 <Base title={n.seoTitle} description={n.seoDescription} crumbs={crumbs} schema={[productSchema(n.name, n.seoDescription, nomadPath(n)), faqSchema(n.faq)]}>
-  <PageHero eyebrow={`${n.tag} · ${n.meta}`} title={n.h1} lead={n.lead} crumbs={crumbs}>
+  <PageHero eyebrow={n.meta.includes(n.tag) ? n.meta : `${n.tag} · ${n.meta}`} title={n.h1} lead={n.lead} crumbs={crumbs}>
     <a class="btn btn--light" href={`/kontakt/?thema=${encodeURIComponent(n.name)}`}>{n.name} anfragen <Arrow /></a>
     <a class="btn btn--ghost" href={`/nomads/?modell=${n.id}#konfigurator`}>Zusammenstellen</a>
   </PageHero>
