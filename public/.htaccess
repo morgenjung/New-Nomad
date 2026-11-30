@@ -1,0 +1,57 @@
+# New Nomad – Server-Einstellungen für Apache (All-Inkl)
+
+RewriteEngine On
+
+# Immer HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# www.newnomad.de -> newnomad.de (kanonische Adresse)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# Alte WordPress-Adressen (Test- und Leerseiten) dauerhaft weiterleiten
+RewriteRule ^(home|onepager_new|test-vorlage|landingpage|sample-page|store)/?$ / [R=301,L]
+RewriteRule ^wir/?$ /#ueber-uns [NE,R=301,L]
+RewriteRule ^conzeptstudio/?$ /#leistungen [NE,R=301,L]
+# /no⁵/, /no⁶/, /no⁷/ (hochgestellte Ziffern in der alten Adresse)
+RewriteRule ^no\xE2\x81[\xB5-\xB7]/?$ /#nomads [NE,R=301,L]
+
+# Alte WordPress-Technik gibt es nicht mehr
+RedirectMatch 410 ^/(wp-login\.php|xmlrpc\.php|wp-admin|wp-json|wp-content|wp-includes)(/.*)?$
+
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+
+  # Vorschau-Adressen (z. B. neu.newnomad.de) nicht bei Google listen
+  SetEnvIfNoCase Host ^(neu|vorschau|preview|staging)\. IS_PREVIEW
+  Header always set X-Robots-Tag "noindex, nofollow" env=IS_PREVIEW
+
+  # Dateien mit Prüfsumme im Namen dürfen ein Jahr im Browser bleiben
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/_astro/" IS_HASHED
+    Header set Cache-Control "public, max-age=31536000, immutable" env=IS_HASHED
+  </IfModule>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 month"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>

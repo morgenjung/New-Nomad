@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+---
+<Base title="Seite nicht gefunden | New Nomad" description="Diese Seite gibt es nicht mehr.">
+  <section class="nf">
+    <div class="wrap">
+      <p class="eyebrow">Fehler 404</p>
+      <h1>Hier geht es<br />nicht weiter.</h1>
+      <p>Diese Seite gibt es nicht oder nicht mehr. Auf der Startseite findest du alles zu unseren Nomads.</p>
+      <a class="btn btn--light" href="/">Zur Startseite <Arrow /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { background: var(--ink); color: #fff; min-height: 100svh; display: flex; align-items: center; padding: 140px 0 80px; }
+  .nf .eyebrow { color: var(--accent); margin-bottom: 20px; }
+  .nf h1 { font-size: clamp(46px, 9vw, 140px); margin-bottom: 28px; }
+  .nf p { max-width: 44ch; color: rgba(255,255,255,.8); margin-bottom: 28px; }
+</style>

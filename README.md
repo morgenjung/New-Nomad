@@ -33,8 +33,19 @@ selbst verkleinerte WebP-Varianten.
 
 Solange eine Datei fehlt, zeigt die Seite einen neutralen Platzhalter.
 
+## Hosting bei All-Inkl
+
+Die Seite besteht nach dem Build nur aus Dateien in `dist/` und läuft auf jedem All-Inkl-Tarif.
+
+- `public/.htaccess` regelt HTTPS, die Weiterleitung von `www`, alte WordPress-Adressen, Sicherheits-Header und Caching.
+- `.github/workflows/deploy.yml` baut die Seite bei jeder Änderung. Auf `main` lädt sie das Ergebnis per FTPS hoch,
+  sobald diese Repository-Secrets gesetzt sind: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`.
+- Der FTP-Benutzer sollte in All-Inkl nur auf den Ordner der Vorschau-Subdomain zeigen. Dann landet nichts
+  im Ordner der bestehenden WordPress-Seite.
+- Subdomains, die mit `neu.`, `vorschau.`, `preview.` oder `staging.` beginnen, bekommen automatisch `noindex`.
+
 ## Offen
 
 - Renderings, Werkstattfotos und das Hero-Video liefern (Plätze siehe `src/media.ts`)
 - Unterseiten: Nomads, Leistungen, Werkstatt, Über uns, Kontakt (mit Formular), Impressum, Datenschutz, AGB
-- Hosting (Cloudflare Pages oder Netlify) und Domain-Umstellung
+- Vorschau-Subdomain und FTP-Zugang bei All-Inkl, später Domain-Umstellung
