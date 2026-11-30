@@ -1,0 +1,52 @@
+---
+import { business } from '../site';
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <p class="logo">NEW NOMAD</p>
+      <p class="muted">Fernreise- und Expeditionsmobile aus Braunschweig. N°6 und N°7 in Serie, der N° ONE als Einzelstück.</p>
+    </div>
+    <address>
+      <strong>{business.name}</strong><br />
+      {business.street}<br />
+      {business.zip} {business.city}<br />
+      <a href={`tel:${business.phone.replace(/\s/g, '')}`}>{business.phoneDisplay}</a><br />
+      <a href={`mailto:${business.email}`}>{business.email}</a>
+    </address>
+    <nav aria-label="Fußnavigation">
+      <ul>
+        <li><a href="/#nomads">Nomads</a></li>
+        <li><a href="/#leistungen">Leistungen</a></li>
+        <li><a href="/#werkstatt">Werkstatt</a></li>
+        <li><a href="/#ueber-uns">Über uns</a></li>
+        <li><a href="/#anfrage">Anfragen</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <ul>
+        <li><a href={business.instagram} rel="noopener">Instagram</a></li>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="/agb/">AGB</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap bottom">© {new Date().getFullYear()} {business.name} · {business.city}</div>
+</footer>
+
+<style>
+  .site-footer { background: var(--night); color: #e9e7e1; padding: 80px 0 32px; }
+  .grid { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr; gap: 40px; }
+  .logo { font: 800 28px/1 var(--font-display); letter-spacing: -0.02em; color: #fff; }
+  .muted { color: rgba(233,231,225,.6); max-width: 32ch; }
+  address { font-style: normal; line-height: 1.8; }
+  ul { list-style: none; margin: 0; padding: 0; line-height: 2; }
+  a { text-decoration: none; }
+  a { display: inline-block; padding: 2px 0; }
+  a:hover { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  .bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; color: rgba(233,231,225,.5); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>
