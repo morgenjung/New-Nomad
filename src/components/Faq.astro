@@ -1,0 +1,20 @@
+---
+// Fragen und Antworten. Die strukturierten Daten dazu übergibt die Seite über faqSchema() an das Layout.
+import type { Qa } from '../data/nomads';
+interface Props { items: Qa[]; title?: string; eyebrow?: string }
+const { items, title = 'Häufige Fragen', eyebrow = 'Fragen' } = Astro.props;
+---
+<section class="faq wrap pad-top" id="fragen">
+  <div>
+    <p class="eyebrow" data-reveal>{eyebrow}</p>
+    <h2 data-reveal>{title}</h2>
+  </div>
+  <div class="faq-list">
+    {items.map((f) => (
+      <details data-reveal>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

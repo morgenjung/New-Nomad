@@ -2,23 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import Media from '../components/Media.astro';
+import ModelCards from '../components/ModelCards.astro';
+import Cta from '../components/Cta.astro';
 import type { MediaName } from '../media';
 import { business } from '../site';
+import { faqSchema } from '../seo';
+import { leistungen, leistungPath } from '../data/leistungen';
+import { artikel, artikelPath } from '../data/ratgeber';
 
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
-const mail = (subject: string) => `mailto:${business.email}?subject=${encodeURIComponent(subject)}`;
-
-const bases = [
-  { id: 'n7', kind: 'serie', name: 'N°7', meta: 'Sprinter 4×4 · 7 m', tag: 'Serie', text: 'Mehr Länge schafft mehr Möglichkeiten. Der 7-Meter-Sprinter bietet Raum für einen großzügigen Wohnbereich und mehr Stauraum, ohne auf die Fähigkeiten des 4×4 zu verzichten.' },
-  { id: 'n6', kind: 'serie', name: 'N°6', meta: 'Sprinter 4×4 · 6 m', tag: 'Serie', text: 'Wendiger, kompakter, kompromisslos mobil. Der 6-Meter-Sprinter passt durch enge Straßen und Städte und nimmt auch den spontanen Abstecher abseits der Route mit.' },
-  { id: 'one', kind: 'one', name: 'N° ONE', meta: 'Individualausbau · Einzelstück', tag: 'Einzelstück', text: 'ONE steht für eins: ein Fahrzeug, das es so nur einmal gibt. Grundriss, Materialien und Technik planen wir gemeinsam mit dir von Grund auf, auf deiner Wunschbasis.' },
-];
-
-const modules = [
-  { group: 'Interior', only: 'one', hint: 'Planung und Gestaltung', items: ['Innenraumgestaltung', 'Raumkonzept', 'Ausbauplanung', '3D-Planung & Visualisierung'] },
-  { group: 'Ausbau', only: 'one', hint: 'Möbel und Technik', items: ['Individueller Innenausbau', 'Fenster & Dachluken', 'Belüftung & Klimatisierung', 'Heizung & Sanitär', 'Elektrik & Licht'] },
-  { group: 'Exterior', only: '', hint: 'Alles für draußen', items: ['Dachträger', 'Heckträger', 'Seiten- & Heckleiter', 'Ersatzradhalter', 'Außenbeleuchtung'] },
-];
 
 const chapters = [
   { id: 'nomads', label: 'Nomads' },
@@ -44,13 +36,6 @@ const features = [
   { title: 'Plissee elegant integriert', text: 'Verdunkelung und Insektenschutz verschwinden im Rahmen, wenn du sie nicht brauchst.', img: 'detail-plissee' as MediaName },
 ];
 
-const services = [
-  { title: 'Die Basis', text: 'Sprinter mit 6 oder 7 Metern, 4×4 oder individuell konfiguriert. Beim N° ONE suchen wir das Fahrzeug, das zu deiner Art zu reisen passt.' },
-  { title: 'Interior', text: 'Raumkonzept, Ausbauplanung und 3D-Visualisierung. Du siehst deinen Van, bevor wir anfangen zu bauen.' },
-  { title: 'Ausbau', text: 'Innenausbau, Fenster und Dachluken, Heizung, Sanitär, Elektrik und Licht. Alles aus einer Hand.' },
-  { title: 'Exterior', text: 'Dach- und Heckträger, Leitern, Ersatzradhalter und Beleuchtung für draußen.' },
-];
-
 const steps = [
   { n: '01', title: 'Kennenlernen', text: 'Du erzählst, wohin es gehen soll und was dir unterwegs wichtig ist. Wir hören zu und geben dir eine erste Einschätzung.' },
   { n: '02', title: 'Konzept & 3D', text: 'Du siehst deinen Grundriss in 3D und wählst Materialien aus, bevor wir das erste Brett zuschneiden.' },
@@ -67,19 +52,14 @@ const faq = [
   { q: 'Kann ich bei euch auch selbst an meinem Van schrauben?', a: 'Ja, du kannst unsere Werkstatt tageweise mieten. Es gibt vier Pakete, vom Platz mit Strom und Lagerfläche bis zur Halle mit einer Stunde Support.' },
 ];
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
 ---
 <Base
   title="Expeditionsmobil & Fernreisemobil Ausbau in Braunschweig | New Nomad"
   description="New Nomad baut Fernreise- und Expeditionsmobile in Braunschweig: die Serienmodelle N°6 und N°7 auf Sprinter 4×4 und den N° ONE als individuelles Einzelstück."
-  schema={[faqSchema]}
+  schema={[faqSchema(faq)]}
 >
   <!-- HERO -->
-  <section class="hero" data-hero>
+  <section class="hero" data-hero data-header-over>
     <div class="hero-media ph" data-hero-media data-label="Video folgt: Fahrzeug im Gelände">
       <!-- Später: <video autoplay muted loop playsinline poster="/media/hero.avif"><source src="/media/hero.webm" type="video/webm"><source src="/media/hero.mp4" type="video/mp4"></video> -->
     </div>
@@ -92,8 +72,8 @@ const faqSchema = {
       </h1>
       <p class="hero-sub">Zwei Serienmodelle auf Sprinter 4×4 und der N° ONE als Einzelstück. Alle gebaut in unserer Werkstatt in Braunschweig.</p>
       <div class="hero-actions">
-        <a class="btn btn--light" href="#anfrage">Projekt anfragen <Arrow /></a>
-        <a class="btn btn--ghost" href="#nomads">Nomads ansehen</a>
+        <a class="btn btn--light" href="/kontakt/">Projekt anfragen <Arrow /></a>
+        <a class="btn btn--ghost" href="/nomads/">Nomads ansehen</a>
       </div>
     </div>
     <a class="scroll-hint" href="#idee" aria-label="Weiter nach unten"><span></span></a>
@@ -143,88 +123,11 @@ const faqSchema = {
         <p class="eyebrow" data-reveal>Unsere Nomads</p>
         <h2 data-reveal>Zwei in Serie.<br />Einer nur für dich.</h2>
       </div>
-      <p class="section-note" data-reveal>N°6 und N°7 haben einen festen Grundriss. Der N° ONE entsteht nach deinen Vorstellungen. Wähle aus und schick uns deine Anfrage mit einem Klick.</p>
+      <p class="section-note" data-reveal>N°6 und N°7 haben einen festen Grundriss. Der N° ONE entsteht nach deinen Vorstellungen. Jeder hat seine eigene Seite mit allen Einzelheiten.</p>
     </div>
 
-    <form class="config" data-config>
-      <div class="config-visual">
-        <div class="config-stage">
-          {bases.map((b, i) => (
-            <Media name={`${b.id}-aussen` as MediaName} class="stage-img" data-stage={b.id} hidden={i !== 0} />
-          ))}
-          {bases.map((b) => (
-            <Media name={`${b.id}-grundriss` as MediaName} class="stage-img stage-plan" data-stage-plan={b.id} hidden />
-          ))}
-          <span class="badge" aria-hidden="true">
-            <svg viewBox="0 0 100 100"><defs><path id="c7" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs><text><textPath href="#c7">4×4 · OFFROAD · FERNREISE · </textPath></text></svg>
-          </span>
-          <div class="view-toggle" role="group" aria-label="Ansicht">
-            <button type="button" data-view="aussen" aria-pressed="true">Außen</button>
-            <button type="button" data-view="plan" aria-pressed="false">Grundriss</button>
-          </div>
-        </div>
-        <div class="stage-meta" aria-live="polite">
-          <strong data-out="name">{bases[0].name}</strong>
-          <span data-out="meta">{bases[0].meta}</span>
-        </div>
-      </div>
-
-      <div class="config-steps">
-        <fieldset>
-          <legend><span class="num">01</span> Modell wählen</legend>
-          <div class="base-list">
-            <p class="base-group">Serienmodelle <span>fester Grundriss, feste Ausstattung</span></p>
-            {bases.filter((b) => b.kind === 'serie').map((b, i) => (
-              <label class="base">
-                <input type="radio" name="basis" value={b.id} data-kind={b.kind} data-name={b.name} data-meta={b.meta} checked={i === 0} />
-                <span class="base-head">
-                  <span class="base-title"><strong>{b.name}</strong><em>{b.meta}</em></span>
-                  <span class="base-tag">{b.tag}</span>
-                  <span class="base-check" aria-hidden="true"></span>
-                </span>
-                <span class="base-text">{b.text}</span>
-              </label>
-            ))}
-            <p class="base-group">Individualausbau <span>gibt es nur einmal</span></p>
-            {bases.filter((b) => b.kind === 'one').map((b) => (
-              <label class="base base--one">
-                <input type="radio" name="basis" value={b.id} data-kind={b.kind} data-name={b.name} data-meta={b.meta} />
-                <span class="base-head">
-                  <span class="base-title"><strong>{b.name}</strong><em>{b.meta}</em></span>
-                  <span class="base-tag">{b.tag}</span>
-                  <span class="base-check" aria-hidden="true"></span>
-                </span>
-                <span class="base-text">{b.text}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span class="num">02</span> <span data-out="step2">Zubehör wählen</span> <small>optional</small></legend>
-          <p class="step-note" data-out="step2-note">Grundriss und Ausbau stehen beim Serienmodell fest. Zubehör für außen kannst du dazu wählen.</p>
-          {modules.map((m) => (
-            <div class="mod-group" data-only={m.only} hidden={m.only === 'one'}>
-              <p class="mod-title">{m.group} <span>{m.hint}</span></p>
-              <div class="chips">
-                {m.items.map((item) => (
-                  <label class="chip"><input type="checkbox" name="modul" value={item} data-group={m.group} /><span>{item}</span></label>
-                ))}
-              </div>
-            </div>
-          ))}
-        </fieldset>
-
-        <div class="config-summary">
-          <div>
-            <p class="eyebrow">Deine Auswahl</p>
-            <p class="summary-line" aria-live="polite"><strong data-out="sum-name">{bases[0].name}</strong> <span data-out="sum-mods">Serienmodell</span></p>
-          </div>
-          <a class="btn btn--dark" data-config-send href={mail('Anfrage N°7')}>Auswahl anfragen <Arrow /></a>
-          <p class="summary-note">Öffnet eine E-Mail mit deiner Auswahl. Unverbindlich. Den Preis besprechen wir persönlich.</p>
-        </div>
-      </div>
-    </form>
+    <ModelCards />
+    <p class="after-cards" data-reveal>Du weißt schon, was du willst? <a class="link" href="/nomads/#konfigurator">Stell dir deinen Nomad zusammen</a> und schick uns die Auswahl mit einem Klick.</p>
   </section>
 
   <!-- FEATURES (horizontal) -->
@@ -258,7 +161,7 @@ const faqSchema = {
       <p data-reveal>Sobald das Fahrzeug steht, tauschen wir sie gegen echte Fotos. Bis dahin siehst du hier, wie es in der Werkstatt vorangeht.</p>
       <div class="hero-actions" data-reveal>
         <a class="btn btn--dark" href={business.instagram} rel="noopener">Baufortschritt auf Instagram <Arrow /></a>
-        <a class="btn btn--ghost" href={mail('Werkstattbesuch')}>Werkstatt besuchen</a>
+        <a class="btn btn--ghost" href="/projekte/">Zum Bautagebuch</a>
       </div>
     </div>
     <div class="proto-grid" data-stagger>
@@ -275,29 +178,33 @@ const faqSchema = {
         <p class="eyebrow" data-reveal>Leistungen</p>
         <h2 data-reveal>Vom Fahrzeug<br />zum Fernreisemobil.</h2>
       </div>
-      <p class="section-note" data-reveal>Das alles steckt in jedem Nomad. Beim N° ONE entscheidest du über jeden Punkt mit.</p>
+      <p class="section-note" data-reveal>Das alles steckt in jedem Nomad. Beim N° ONE entscheidest du über jeden Punkt mit. <a class="link" href="/leistungen/">Alle Leistungen</a></p>
     </div>
-    <div class="service-grid" data-stagger>
-      {services.map((s, i) => (
-        <article class="service">
-          <span class="num">0{i + 1}</span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
-        </article>
+    <ul class="tiles" data-stagger>
+      {leistungen.map((l, i) => (
+        <li>
+          <a class="tile" href={leistungPath(l)}>
+            <span class="num">0{i + 1}</span>
+            <h3>{l.name}</h3>
+            <p>{l.text}</p>
+            <span class="more">Mehr dazu <Arrow /></span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
   <!-- ABLAUF -->
   <section class="process" id="ablauf">
     <div class="wrap">
       <p class="eyebrow" data-reveal>So entsteht dein Nomad</p>
-      <h2 data-reveal>Vier Schritte bis<br />zur ersten Reise.</h2>
+      <h2 data-reveal>Vom ersten Gespräch<br />zur ersten Reise.</h2>
       <ol class="steps" data-stagger>
         {steps.map((s) => (
           <li><span class="num">{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></li>
         ))}
       </ol>
+      <p class="after-steps" data-reveal><a class="btn btn--dark" href="/ablauf/">Den Ablauf im Detail <Arrow /></a></p>
     </div>
   </section>
 
@@ -310,6 +217,7 @@ const faqSchema = {
       <p class="lead" data-reveal>Ich habe New Nomad gegründet. Ursprünglich komme ich aus dem UI/UX-Design, wo moderne Ästhetik und Funktionalität an erster Stelle stehen. Diesen Anspruch findest du in jedem Van wieder, den wir ausbauen.</p>
       <p data-reveal>Für mich gibt es Parallelen zwischen dem Bau eines Vans und dem Design einer Webseite: Beides muss einfach, kompakt und benutzerfreundlich sein.</p>
       <p data-reveal>Manche suchen eine Standardlösung für den Campingplatz. Andere träumen von Freiheit, Autarkie und Abenteuer. Für die bauen wir.</p>
+      <div class="hero-actions" data-reveal><a class="btn btn--ghost" href="/ueber-uns/">Mehr über New Nomad <Arrow /></a></div>
     </div>
   </section>
 
@@ -321,14 +229,38 @@ const faqSchema = {
       <p data-reveal>Unsere Werkstatt steht in Braunschweig. Hier planen und bauen wir Fernreise- und Expeditionsmobile für Menschen aus der Region, von Wolfsburg, Salzgitter und Wolfenbüttel über Gifhorn und Peine bis Hannover und Magdeburg. Wer von weiter weg kommt, ist genauso willkommen.</p>
       <p data-reveal><strong>Du baust lieber selbst?</strong> Dann miete dir bei uns einen Platz zum Schrauben, bei jedem Wetter, mit Strom und Lagerfläche. Los geht es ab 59 € pro Tag.</p>
       <div class="hero-actions" data-reveal>
-        <a class="btn btn--dark" href={mail('Anfrage Werkstatt mieten')}>Werkstatt anfragen <Arrow /></a>
+        <a class="btn btn--dark" href="/van-ausbau-braunschweig/">Van-Ausbau in Braunschweig <Arrow /></a>
+        <a class="btn btn--ghost" href="/werkstatt/">Werkstatt mieten</a>
       </div>
     </div>
     <Media name="werkstatt" class="region-img" />
   </section>
 
+  <!-- RATGEBER -->
+  <section class="wrap" id="ratgeber">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Ratgeber</p>
+        <h2 data-reveal>Gut zu wissen,<br />bevor du planst.</h2>
+      </div>
+      <p class="section-note" data-reveal>Antworten auf die Fragen, die vor jedem Ausbau auftauchen. <a class="link" href="/ratgeber/">Alle Artikel</a></p>
+    </div>
+    <ul class="tiles" data-stagger>
+      {artikel.slice(0, 3).map((a) => (
+        <li>
+          <a class="tile" href={artikelPath(a)}>
+            <span class="kicker">{a.thema} · {a.lesezeit}</span>
+            <h3>{a.title}</h3>
+            <p>{a.teaser}</p>
+            <span class="more">Lesen <Arrow /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <!-- FAQ -->
-  <section class="faq wrap" id="fragen">
+  <section class="faq wrap pad-top" id="fragen">
     <div>
       <p class="eyebrow" data-reveal>Fragen</p>
       <h2 data-reveal>Was die meisten zuerst wissen wollen.</h2>
@@ -343,19 +275,7 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- ANFRAGE -->
-  <section class="cta-section" id="anfrage" data-cta>
-    <div class="wrap cta-inner">
-      <p class="eyebrow">Projekt starten</p>
-      <h2 data-reveal>Erzähl uns von<br />deinem Van.</h2>
-      <p class="cta-sub" data-reveal>Schreib uns ein paar Zeilen oder ruf einfach an. Hilfreich sind dein Fahrzeug oder Wunschfahrzeug, wohin du reisen willst und wann es losgehen soll.</p>
-      <div class="hero-actions" data-reveal>
-        <a class="btn btn--light" href={mail('Anfrage Van-Ausbau')}>E-Mail schreiben <Arrow /></a>
-        <a class="btn btn--ghost" href={tel}>Anrufen: {business.phoneDisplay}</a>
-      </div>
-      <p class="cta-meta" data-reveal>{business.email} · {business.street}, {business.zip} {business.city}</p>
-    </div>
-  </section>
+  <Cta />
 
   <!-- Kapitel-Navigation (Desktop) -->
   <nav class="chapters" aria-label="Abschnitte dieser Seite" data-chapters hidden>
@@ -364,7 +284,7 @@ const faqSchema = {
 
   <!-- Feste Anfrage-Leiste auf dem Handy -->
   <div class="sticky-cta" data-sticky-cta hidden>
-    <a class="btn btn--dark" href="#anfrage">Projekt anfragen <Arrow /></a>
+    <a class="btn btn--dark" href="/kontakt/">Projekt anfragen <Arrow /></a>
     <a class="btn btn--ghost call" href={tel} aria-label={`Anrufen: ${business.phoneDisplay}`}>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     </a>
@@ -405,294 +325,10 @@ const faqSchema = {
     window.addEventListener('scroll', setActive, { passive: true });
     setActive();
   }
-
-  // Nomad zusammenstellen
-  const form = document.querySelector<HTMLFormElement>('[data-config]');
-  if (form) {
-    const send = form.querySelector<HTMLAnchorElement>('[data-config-send]')!;
-    const email = new URL(send.href).pathname;
-    const out = (k: string) => form.querySelectorAll<HTMLElement>(`[data-out="${k}"]`);
-    let view = 'aussen';
-    const render = () => {
-      const base = form.querySelector<HTMLInputElement>('input[name="basis"]:checked')!;
-      const isOne = base.dataset.kind === 'one';
-      form.querySelectorAll<HTMLElement>('[data-only]').forEach((g) => {
-        const show = g.dataset.only !== 'one' || isOne;
-        g.hidden = !show;
-        if (!show) g.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false));
-      });
-      out('step2').forEach((el) => (el.textContent = isOne ? 'Bausteine wählen' : 'Zubehör wählen'));
-      out('step2-note').forEach((el) => (el.textContent = isOne ? 'Beim N° ONE ist alles offen. Wähle, was dir wichtig ist. Den Rest klären wir im Gespräch.' : 'Grundriss und Ausbau stehen beim Serienmodell fest. Zubehör für außen kannst du dazu wählen.'));
-      const mods = [...form.querySelectorAll<HTMLInputElement>('input[name="modul"]:checked')];
-      form.querySelectorAll<HTMLElement>('[data-stage]').forEach((el) => { el.hidden = !(view === 'aussen' && el.dataset.stage === base.value); });
-      form.querySelectorAll<HTMLElement>('[data-stage-plan]').forEach((el) => { el.hidden = !(view === 'plan' && el.dataset.stagePlan === base.value); });
-      out('name').forEach((el) => (el.textContent = base.dataset.name!));
-      out('meta').forEach((el) => (el.textContent = base.dataset.meta!));
-      out('sum-name').forEach((el) => (el.textContent = base.dataset.name!));
-      const kind = isOne ? 'Einzelstück' : 'Serienmodell';
-      const word = isOne ? ['Baustein', 'Bausteinen'] : ['Zubehör', 'Zubehörteilen'];
-      out('sum-mods').forEach((el) => (el.textContent = mods.length === 0 ? kind : `${kind} mit ${mods.length} ${mods.length === 1 ? word[0] : word[1]}`));
-      const groups: Record<string, string[]> = {};
-      mods.forEach((m) => (groups[m.dataset.group!] ||= []).push(m.value));
-      const lines = [
-        'Hallo New Nomad,', '',
-        isOne ? 'ich interessiere mich für einen N° ONE, also einen individuellen Ausbau:' : `ich interessiere mich für das Serienmodell ${base.dataset.name}:`, '',
-        `Modell: ${base.dataset.name} (${base.dataset.meta})`,
-        ...(isOne ? ['Mein Fahrzeug oder Wunschfahrzeug:'] : []),
-        ...Object.entries(groups).map(([g, items]) => `${g}: ${items.join(', ')}`),
-        '', 'Wohin ich reisen will:', '', 'Wann es losgehen soll:', '',
-      ];
-      send.href = `mailto:${email}?subject=${encodeURIComponent(`Anfrage ${base.dataset.name}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    };
-    form.addEventListener('change', render);
-    form.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((btn) => btn.addEventListener('click', () => {
-      view = btn.dataset.view!;
-      form.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b2) => b2.setAttribute('aria-pressed', String(b2 === btn)));
-      render();
-    }));
-    render();
-  }
 </script>
 
 <style>
-  section h2 { font-size: clamp(40px, 6.4vw, 96px); }
-  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; flex-wrap: wrap; }
-  .section-head .eyebrow, .process .eyebrow, .region .eyebrow, .faq .eyebrow { margin-bottom: 20px; color: var(--accent-ink); }
-
-  /* Hero */
-  .hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; color: #fff; display: flex; align-items: flex-end; }
-  .hero-media { position: absolute; inset: 0; transform-origin: center; }
-  .hero-media.ph { background-image: radial-gradient(90% 70% at 70% 20%, rgba(255,240,215,.35), transparent 60%), linear-gradient(180deg, #8d8a7a 0%, #5a5a4a 45%, #2a2b24 100%); }
-  .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 30%, rgba(0,0,0,.55) 100%); }
-  .hero-copy { position: relative; padding-bottom: clamp(48px, 9vh, 110px); }
-  .hero h1 { font-size: clamp(34px, 9vw, 148px); hyphens: manual; margin: 18px 0 24px; }
-  .hero .line { display: block; overflow: hidden; padding-bottom: .06em; }
-  .hero .line > span { display: inline-block; }
-  .hero-sub { font-size: clamp(17px, 1.6vw, 21px); max-width: 44ch; opacity: .9; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-
-  /* Statement */
-  .statement { padding: clamp(100px, 16vw, 200px) var(--gutter); }
-  .statement .eyebrow { color: var(--accent-ink); margin-bottom: 28px; }
-  .statement-text { font: 600 clamp(28px, 3.9vw, 60px)/1.12 var(--font-display); letter-spacing: -0.03em; max-width: 22ch; }
-
-  /* Karten-Stapel */
-  .stack { padding: 0 var(--gutter) 40px; }
-  .stack-card { position: sticky; top: calc(80px + var(--i) * 24px); height: calc(100svh - 120px); min-height: 560px; margin-bottom: 40px; }
-  .stack-inner {
-    height: 100%; border-radius: var(--radius-xl); background: var(--stone); overflow: hidden;
-    display: grid; grid-template-columns: 1fr 1.15fr; transform-origin: center top; max-width: var(--max); margin: 0 auto;
-  }
-  .stack-inner.is-dark { background: var(--ink); color: #f3f1eb; }
-  .stack-copy { padding: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: flex-end; }
-  .stack-copy h2 { font-size: clamp(36px, 4.6vw, 72px); margin: 18px 0 22px; }
-  .stack-copy p { max-width: 40ch; font-size: 18px; opacity: .85; margin: 0; }
-  .stack-img { margin: 14px; border-radius: calc(var(--radius-xl) - 14px); }
-
-  /* Laufband */
-  .marquee { overflow: hidden; padding: clamp(40px, 8vw, 110px) 0; background: var(--paper); }
-  .marquee-track { display: flex; width: max-content; }
-  .marquee-group { display: flex; align-items: center; }
-  .marquee span { font: 800 clamp(64px, 11vw, 180px)/1 var(--font-display); letter-spacing: -0.045em; white-space: nowrap; padding: 0 .35em; }
-  .marquee i { width: clamp(18px, 2vw, 30px); height: clamp(18px, 2vw, 30px); border-radius: 50%; border: 2px solid var(--accent); flex: none; }
-
-  /* Nomad zusammenstellen */
-  .models { padding: clamp(60px, 10vw, 140px) var(--gutter); }
-  .config { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: start; }
-  .config fieldset { border: 0; margin: 0 0 40px; padding: 0; min-width: 0; }
-  .config legend { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.02em; padding: 0; margin-bottom: 18px; display: flex; align-items: baseline; gap: 12px; width: 100%; }
-  .config legend .num { font: 600 13px var(--font-body); letter-spacing: .08em; color: var(--accent-ink); }
-  .config legend small { font: 500 13px var(--font-body); letter-spacing: 0; color: var(--ink-soft); margin-left: auto; }
-  .config-visual { position: sticky; top: 96px; }
-  .config-stage { position: relative; aspect-ratio: 4 / 3.3; border-radius: var(--radius-xl); overflow: hidden; background: var(--stone); }
-  .stage-img { position: absolute; inset: 0; }
-  .stage-plan.ph { background-image: linear-gradient(160deg, #e9e5da 0%, #d4cfc0 100%); }
-  .stage-plan.ph::after { color: var(--ink-soft); }
-  .view-toggle { position: absolute; left: 16px; top: 16px; display: flex; padding: 4px; border-radius: 999px; background: rgba(250,250,247,.92); backdrop-filter: blur(8px); }
-  .view-toggle button { border: 0; background: none; font: 600 13px var(--font-body); padding: 10px 16px; border-radius: 999px; cursor: pointer; color: var(--ink); min-height: 40px; }
-  .view-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .stage-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; }
-  .stage-meta strong { font: 700 clamp(36px, 4vw, 56px)/1 var(--font-display); letter-spacing: -0.035em; }
-  .stage-meta span { font-size: 14px; color: var(--ink-soft); }
-  .badge { position: absolute; top: 20px; right: 20px; width: 110px; height: 110px; animation: spin 16s linear infinite; z-index: 1; pointer-events: none; }
-  .badge svg { width: 100%; height: 100%; overflow: visible; }
-  .badge text { font: 700 10.5px var(--font-body); letter-spacing: .18em; fill: #fff; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .base-list { display: grid; gap: 10px; }
-  .base-group { margin: 14px 0 2px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-  .base-group:first-child { margin-top: 0; }
-  .base-group span { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-soft); margin-left: 8px; font-size: 14px; }
-  .base--one { border-style: dashed; border-color: var(--accent); }
-  .base--one .base-tag { background: var(--accent); color: #fff; padding: 5px 10px; border-radius: 999px; }
-  .base--one:has(input:checked) { border-style: solid; }
-  .step-note { margin: -8px 0 18px; font-size: 15px; color: var(--ink-soft); max-width: 52ch; }
-  .base { display: block; border: 1.5px solid var(--stone-dark); border-radius: var(--radius-l); padding: 18px 20px; cursor: pointer; transition: border-color .25s, background .25s; }
-  .base:hover { border-color: var(--ink-soft); }
-  .base input { position: absolute; opacity: 0; pointer-events: none; }
-  .base-head { display: flex; align-items: center; gap: 14px; }
-  .base-num { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--stone-dark); display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
-  .base-title { display: flex; flex-direction: column; line-height: 1.25; flex: 1; min-width: 0; }
-  .base-title strong { font: 700 22px/1.1 var(--font-display); letter-spacing: -0.02em; }
-  .base-title em { font-style: normal; font-size: 14px; color: var(--ink-soft); }
-  .base-tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
-  .base-check { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--stone-dark); flex: none; position: relative; }
-  .base-text { display: none; color: var(--ink-soft); margin: 14px 0 2px; max-width: 56ch; }
-  .base:has(input:checked) { border-color: var(--ink); background: #fff; box-shadow: 0 10px 40px rgba(22,22,20,.07); }
-  .base:has(input:checked) .base-num { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .base:has(input:checked) .base-check { background: var(--ink); border-color: var(--ink); }
-  .base:has(input:checked) .base-check::after { content: ''; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-  .base:has(input:checked) .base-text { display: block; }
-  .base:has(input:focus-visible), .chip:has(input:focus-visible) span { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  .mod-group { margin-bottom: 22px; }
-  .mod-title { font-weight: 600; margin: 0 0 10px; }
-  .mod-title span { font-weight: 400; color: var(--ink-soft); margin-left: 8px; font-size: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip, .base { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .chip input { position: absolute; opacity: 0; pointer-events: none; }
-  .chip span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--stone-dark); font-size: 15px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; user-select: none; }
-  .chip span::before { content: '+'; font-size: 17px; line-height: 1; color: var(--accent-ink); }
-  .chip:hover span { border-color: var(--ink-soft); }
-  .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .chip input:checked + span::before { content: '✓'; font-size: 13px; color: var(--accent); }
-
-  .config-summary { background: var(--stone); border-radius: var(--radius-l); padding: 24px; display: grid; grid-template-columns: 1fr auto; gap: 16px 20px; align-items: center; }
-  .config-summary .eyebrow { color: var(--accent-ink); margin: 0 0 6px; }
-  .summary-line { margin: 0; font-size: 17px; color: var(--ink-soft); }
-  .summary-line strong { font: 700 22px var(--font-display); letter-spacing: -0.02em; color: var(--ink); margin-right: 6px; }
-  .summary-note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--ink-soft); }
-
-  /* Kapitel-Navigation */
-  .chapters:not([hidden]) { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40; display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(22,22,20,.82); backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(0,0,0,.2); }
-  .chapters a { color: rgba(255,255,255,.7); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .04em; padding: 10px 16px; border-radius: 999px; transition: background .3s, color .3s; white-space: nowrap; }
-  .chapters a:hover { color: #fff; }
-  .chapters a.is-active { background: #fff; color: var(--ink); }
-
-  .ghost { font: 800 clamp(90px, 13vw, 200px)/.8 var(--font-display); letter-spacing: -0.05em; opacity: .07; margin-bottom: auto; }
-
-  /* Features */
-  .features { background: var(--ink); color: #f3f1eb; padding: clamp(70px, 9vw, 120px) 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-  .features-head { margin-bottom: 48px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-  .rail-hint { display: none; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin: 0; color: rgba(243,241,235,.7); }
-  .rail-hint :global(svg) { width: 16px; height: 16px; }
-  .feature-num { display: block; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
-  .rail:focus-visible { outline-offset: -4px; }
-  .rail-progress { height: 2px; background: rgba(255,255,255,.14); margin-top: 40px; border-radius: 2px; overflow: hidden; }
-  .rail-progress span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
-  .features-head .eyebrow { color: var(--accent); margin-bottom: 20px; }
-  .rail { display: flex; gap: 20px; padding: 0 var(--gutter); width: max-content; }
-  .feature { width: clamp(280px, 30vw, 440px); flex: none; }
-  .feature-img { aspect-ratio: 4 / 5; border-radius: var(--radius-l); margin-bottom: 20px; }
-  .feature h3 { font-size: 28px; margin-bottom: 10px; }
-  .feature p { color: rgba(243,241,235,.65); }
-
-  /* Prototyp in Arbeit */
-  .proto { padding: clamp(80px, 11vw, 160px) var(--gutter) 0; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .proto h2 { font-size: clamp(38px, 4.6vw, 72px); margin-bottom: 28px; }
-  .proto p { color: var(--ink-soft); max-width: 50ch; }
-  .proto .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: var(--accent-ink); }
-  .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(176,141,87,.6); animation: pulse 2s ease-out infinite; }
-  @keyframes pulse { to { box-shadow: 0 0 0 12px rgba(176,141,87,0); } }
-  .proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .proto-img { aspect-ratio: 1; border-radius: var(--radius-l); }
-  .proto-img--big { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-
-  /* Leistungen */
-  .services { padding: clamp(80px, 11vw, 160px) var(--gutter); }
-  .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .service { background: var(--stone); border-radius: var(--radius-l); padding: 32px 28px 36px; min-height: 300px; display: flex; flex-direction: column; transition: background .4s, color .4s; }
-  .service:hover { background: var(--ink); color: #fff; }
-  .service .num { font-size: 14px; font-weight: 600; color: var(--accent-ink); margin-bottom: auto; }
-  .service:hover .num { color: var(--accent); }
-  .service h3 { font-size: 30px; margin: 40px 0 12px; }
-  .service p { opacity: .75; margin: 0; }
-
-  /* Ablauf */
-  .process { background: var(--stone); padding: clamp(80px, 11vw, 160px) 0; border-radius: var(--radius-xl); margin: 0 var(--gutter); }
-  .steps { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-  .steps li { border-top: 1.5px solid var(--ink); padding-top: 20px; }
-  .steps .num { font: 700 15px var(--font-body); color: var(--accent-ink); }
-  .steps h3 { font-size: 26px; margin: 14px 0 10px; }
-  .steps p { color: var(--ink-soft); }
-
-  /* Region */
-  .region { padding: clamp(80px, 11vw, 160px) var(--gutter); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .region-img, .founder-img { aspect-ratio: 4 / 5; border-radius: var(--radius-xl); }
-  .founder { padding: clamp(80px, 11vw, 160px) var(--gutter) 0; display: grid; grid-template-columns: .8fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .founder h2 { font-size: clamp(38px, 4.6vw, 72px); margin-bottom: 28px; }
-  .founder p { color: var(--ink-soft); max-width: 54ch; }
-  .founder .lead { color: var(--ink); font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; }
-  .founder .eyebrow { margin-bottom: 20px; color: var(--accent-ink); }
-  .region strong { color: var(--ink); }
-  .section-note { max-width: 34ch; color: var(--ink-soft); margin: 0; }
-  .region h2 { font-size: clamp(38px, 4.6vw, 72px); margin-bottom: 28px; }
-  .region p { color: var(--ink-soft); max-width: 52ch; }
-  .region a:not(.btn) { color: var(--ink); text-underline-offset: 4px; }
-
-  /* FAQ */
-  .faq { padding: 0 var(--gutter) clamp(80px, 11vw, 160px); display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; }
-  .faq h2 { font-size: clamp(38px, 4.6vw, 72px); }
-  details { border-bottom: 1px solid var(--stone-dark); }
-  summary { list-style: none; cursor: pointer; padding: 24px 40px 24px 0; font: 600 20px/1.3 var(--font-display); letter-spacing: -0.01em; position: relative; }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { color: var(--accent-ink); }
-  summary:focus-visible { outline-offset: -2px; border-radius: 6px; }
-  summary::after { content: '+'; position: absolute; right: 4px; top: 20px; font: 400 28px var(--font-body); transition: transform .3s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { color: var(--ink-soft); padding-bottom: 24px; max-width: 60ch; }
-
-  /* CTA */
-  .cta-section { background: var(--ink); color: #fff; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding: clamp(100px, 14vw, 200px) 0; }
-  .cta-inner .eyebrow { color: var(--accent); margin-bottom: 24px; }
-  .cta-section h2 { font-size: clamp(48px, 9vw, 150px); }
-  .cta-sub { max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); color: rgba(255,255,255,.8); margin: 28px 0 0; }
-  .cta-meta { margin: 28px 0 0; font-size: 14px; color: rgba(255,255,255,.55); }
-
-  /* Scroll-Hinweis im Hero */
-  .scroll-hint { position: absolute; right: var(--gutter); bottom: clamp(48px, 9vh, 110px); width: 48px; height: 48px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 50%; display: grid; place-items: center; }
-  .scroll-hint span { width: 8px; height: 8px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg) translate(-2px, -2px); animation: nudge 1.8s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform: rotate(45deg) translate(1px, 1px); } }
-
-  /* Feste Anfrage-Leiste (nur Handy) */
-  .sticky-cta { display: none; }
-
-  @media (max-width: 1080px) {
-    .service-grid, .steps { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 860px) {
-    .stack-card { position: relative; top: 0; height: auto; min-height: 0; margin-bottom: 16px; }
-    .scroll-hint { display: none; }
-    .rail-hint { display: inline-flex; }
-    .features-head { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
-    .features-head h2 br { display: none; }
-    .rail-progress { display: none; }
-    .founder, .proto { grid-template-columns: 1fr; }
-    .region-img { order: -1; }
-    .section-head { margin-bottom: 36px; }
-    .sticky-cta:not([hidden]) { display: flex; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; padding: 8px; border-radius: 999px; background: rgba(250,250,247,.92); backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgba(0,0,0,.18); }
-    .sticky-cta .btn { flex: 1; justify-content: center; }
-    .sticky-cta .call { flex: none; width: 48px; padding: 0; color: var(--ink); }
-    .sticky-cta .call svg { width: 20px; height: 20px; }
-    .stack-inner { grid-template-columns: 1fr; }
-    .stack-img { aspect-ratio: 4 / 3; order: -1; }
-    .region, .faq { grid-template-columns: 1fr; }
-    .config { grid-template-columns: 1fr; }
-    .config-visual { position: static; }
-    .config-summary { grid-template-columns: 1fr; }
-    .config-summary .btn { justify-content: center; }
-    .base-text { margin-left: 0; }
-    .chapters:not([hidden]) { display: none; }
-    .ghost { display: none; }
-    .features { min-height: 0; }
-    .rail { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-bottom: 8px; }
-    .feature { scroll-snap-align: start; width: 78vw; }
-    .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
-    .badge { width: 84px; height: 84px; }
-  }
-  @media (max-width: 560px) {
-    .service-grid, .steps { grid-template-columns: 1fr; }
-    .service { min-height: 0; }
-    .marquee span { font-size: 56px; }
-  }
+  .after-cards { margin: 32px 0 0; color: var(--ink-soft); max-width: 60ch; }
+  .after-steps { margin: 48px 0 0; }
+  #ratgeber { padding-bottom: 0; }
 </style>

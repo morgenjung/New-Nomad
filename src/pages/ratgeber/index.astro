@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { abs } from '../../seo';
+import { artikel, artikelPath, datumLang } from '../../data/ratgeber';
+
+const crumbs = [{ label: 'Ratgeber' }];
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: artikel.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(artikelPath(a)), name: a.title })),
+};
+---
+<Base
+  title="Ratgeber: Van-Ausbau, Expeditionsmobil & Fernreise | New Nomad"
+  description="Ehrliche Antworten aus der Werkstatt: Welche Fahrzeuglänge, wie viel Strom und Wasser, was wiegt ein Ausbau und was kostet er? Der Ratgeber von New Nomad."
+  crumbs={crumbs}
+  schema={[list]}
+>
+  <PageHero eyebrow="Ratgeber" title="Gut zu wissen, bevor du planst." lead="Die Fragen, die uns in der Werkstatt am häufigsten gestellt werden, und unsere Antworten darauf. Ohne Verkaufsabsicht und so konkret, wie es ohne dein Fahrzeug geht." crumbs={crumbs} />
+
+  <section class="wrap pad">
+    <ul class="tiles tiles--two" data-stagger>
+      {artikel.map((a) => (
+        <li>
+          <a class="tile" href={artikelPath(a)}>
+            <span class="kicker">{a.thema} · {a.lesezeit}</span>
+            <h3>{a.title}</h3>
+            <p>{a.teaser}</p>
+            <span class="more">Lesen <Arrow /></span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <div class="tile tile--ask">
+          <span class="kicker">Deine Frage fehlt?</span>
+          <h3>Frag uns direkt.</h3>
+          <p>Wenn du etwas wissen willst, das hier noch nicht steht, schreib uns. Gut möglich, dass daraus der nächste Artikel wird.</p>
+          <a class="more" href="/kontakt/?thema=Frage">Frage stellen <Arrow /></a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .tile--ask { background: transparent; outline: 1.5px dashed var(--accent); outline-offset: -1.5px; }
+  .tile--ask .more { text-decoration: none; }
+  .tile--ask .more:hover { color: var(--accent-ink); }
+</style>

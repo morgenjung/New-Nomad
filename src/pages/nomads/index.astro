@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import ModelCards from '../../components/ModelCards.astro';
+import Configurator from '../../components/Configurator.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { faqSchema } from '../../seo';
+import { nomads, nomadPath } from '../../data/nomads';
+
+const crumbs = [{ label: 'Nomads' }];
+const rows = [
+  { label: 'Basis', values: ['Mercedes Sprinter 4×4', 'Mercedes Sprinter 4×4', 'Dein Fahrzeug oder Wunschfahrzeug'] },
+  { label: 'Länge', values: ['7 Meter', '6 Meter', 'Nach Fahrzeug'] },
+  { label: 'Grundriss', values: ['Fest', 'Fest', 'Frei geplant'] },
+  { label: 'Du wählst', values: ['Zubehör für außen', 'Zubehör für außen', 'Alles: Raum, Material, Technik'] },
+  { label: 'Passt, wenn', values: ['du lange reist und Platz brauchst', 'du wendig bleiben willst', 'kein Serienmodell zu dir passt'] },
+];
+const faq = [
+  { q: 'Was ist der Unterschied zwischen N°6, N°7 und N° ONE?', a: 'N°6 und N°7 sind unsere beiden Serienmodelle auf Sprinter 4×4, mit 6 und mit 7 Metern. Grundriss und Ausbau stehen fest. Der N° ONE ist ein Individualausbau: Wir planen ihn gemeinsam mit dir von Grund auf, und es gibt ihn nur einmal.' },
+  { q: 'Kann ich mir einen Nomad ansehen?', a: 'Der Prototyp entsteht gerade in unserer Werkstatt in Braunschweig. Du kannst dir den Stand gern ansehen. Schreib uns kurz, dann machen wir einen Termin aus.' },
+  { q: 'Was kostet ein Nomad?', a: 'Bei N°6 und N°7 nennen wir dir den Preis auf Anfrage. Beim N° ONE hängt er vom Fahrzeug, der Technik und den Materialien ab. Eine ehrliche Zahl gibt es deshalb erst nach einem Gespräch, dann aber mit einem klaren Kostenrahmen.' },
+  { q: 'Wie lange muss ich auf einen Nomad warten?', a: 'Das hängt davon ab, wie voll die Werkstatt ist und wie schnell Fahrzeug und Material verfügbar sind. Einen realistischen Termin nennen wir dir mit dem Angebot.' },
+];
+---
+<Base
+  title="Nomads: N°6, N°7 und N° ONE im Vergleich | New Nomad"
+  description="Drei Wege zum Fernreisemobil: die Serienmodelle N°6 und N°7 auf Sprinter 4×4 und der N° ONE als individuelles Einzelstück. Alle Unterschiede auf einen Blick."
+  crumbs={crumbs}
+  schema={[faqSchema(faq)]}
+>
+  <PageHero eyebrow="Unsere Nomads" title="Zwei in Serie.<br />Einer nur für dich." lead="N°6 und N°7 haben einen festen Grundriss und eine feste Ausstattung. Der N° ONE entsteht nach deinen Vorstellungen. Alle drei bauen wir in Braunschweig." crumbs={crumbs} />
+
+  <section class="wrap pad">
+    <ModelCards />
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--accent" data-reveal>Vergleich</p>
+      <h2 class="h2-m" data-reveal>Welcher passt zu dir?</h2>
+      <p class="swipe-hint" aria-hidden="true">Zum Vergleichen seitlich wischen <Arrow /></p>
+      <div class="compare-scroll" data-reveal tabindex="0" role="region" aria-label="Vergleich der Nomads">
+        <table class="compare">
+          <thead>
+            <tr>
+              <td></td>
+              {nomads.map((n) => <th scope="col"><a href={nomadPath(n)}>{n.name}</a></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {r.values.map((v) => <td>{v}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-note" data-reveal>Unsicher zwischen 6 und 7 Metern? Im Ratgeber gehen wir die Entscheidung Schritt für Schritt durch: <a class="link" href="/ratgeber/sprinter-4x4-6-oder-7-meter/">Sprinter 4×4: 6 oder 7 Meter?</a></p>
+    </div>
+  </section>
+
+  <section class="models wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Konfigurator</p>
+        <h2 data-reveal>Stell dir deinen<br />Nomad zusammen.</h2>
+      </div>
+      <p class="section-note" data-reveal>Wähle Modell und Bausteine aus. Daraus entsteht eine fertige E-Mail an uns, die du nur noch abschicken musst.</p>
+    </div>
+    <Configurator />
+  </section>
+
+  <Faq items={faq} title="Was die meisten zuerst wissen wollen." />
+  <Cta />
+</Base>
+
+<style>
+  .compare-scroll { overflow-x: auto; margin-top: 48px; }
+  .swipe-hint { display: none; align-items: center; gap: 8px; margin: 28px 0 -28px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+  .swipe-hint :global(svg) { width: 16px; height: 16px; }
+  @media (max-width: 720px) {
+    .swipe-hint { display: flex; }
+    .compare { min-width: 600px; }
+    .compare tbody th { width: 96px; }
+    .compare td { width: auto; font-size: 16px; }
+  }
+  .compare { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; }
+  .compare th, .compare td { padding: 18px 16px 18px 0; border-top: 1px solid rgba(22,22,20,.14); vertical-align: top; }
+  .compare thead th, .compare thead td { border-top: 0; padding-bottom: 22px; }
+  .compare thead th { font: 700 clamp(26px, 3vw, 44px)/1 var(--font-display); letter-spacing: -0.035em; }
+  .compare thead a { text-decoration: none; }
+  .compare thead a:hover { color: var(--accent-ink); }
+  .compare tbody th { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); width: 18%; padding-top: 22px; }
+  .compare td { font-size: 17px; width: 27%; }
+  .compare-note { margin: 40px 0 0; color: var(--ink-soft); max-width: 64ch; }
+</style>

@@ -12,10 +12,13 @@ RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
 # Alte WordPress-Adressen (Test- und Leerseiten) dauerhaft weiterleiten
 RewriteRule ^(home|onepager_new|test-vorlage|landingpage|sample-page|store)/?$ / [R=301,L]
-RewriteRule ^wir/?$ /#ueber-uns [NE,R=301,L]
-RewriteRule ^conzeptstudio/?$ /#leistungen [NE,R=301,L]
+RewriteRule ^wir/?$ /ueber-uns/ [R=301,L]
+RewriteRule ^conzeptstudio/?$ /leistungen/ [R=301,L]
 # /no⁵/, /no⁶/, /no⁷/ (hochgestellte Ziffern in der alten Adresse)
-RewriteRule ^no\xE2\x81[\xB5-\xB7]/?$ /#nomads [NE,R=301,L]
+RewriteRule ^no\xE2\x81\xB6/?$ /nomads/n6/ [R=301,L]
+RewriteRule ^no\xE2\x81\xB7/?$ /nomads/n7/ [R=301,L]
+RewriteRule ^no\xE2\x81\xB5/?$ /nomads/ [R=301,L]
+
 
 # Alte WordPress-Technik gibt es nicht mehr
 RedirectMatch 410 ^/(wp-login\.php|xmlrpc\.php|wp-admin|wp-json|wp-content|wp-includes)(/.*)?$

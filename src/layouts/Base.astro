@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/sections.css';
+import '../styles/pages.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { business } from '../site';
@@ -8,8 +10,12 @@ interface Props {
   title: string;
   description: string;
   schema?: object[];
+  /** Brotkrumen-Pfad ohne Startseite, z. B. [{ label: 'Nomads', href: '/nomads/' }, { label: 'N°7' }] */
+  crumbs?: { label: string; href?: string }[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
 }
-const { title, description, schema = [] } = Astro.props;
+const { title, description, schema = [], crumbs = [], noindex = false, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 const localBusiness = {
@@ -33,6 +39,29 @@ const localBusiness = {
   sameAs: [business.instagram],
   knowsAbout: ['Expeditionsmobil Ausbau', 'Fernreisemobil Ausbau', 'Sprinter 4x4 Ausbau', 'Van Ausbau', 'Camper Ausbau'],
 };
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${business.url}/#website`,
+  url: business.url,
+  name: business.name,
+  inLanguage: 'de',
+  publisher: { '@id': `${business.url}/#business` },
+};
+
+const breadcrumb = crumbs.length
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ label: 'Startseite', href: '/' }, ...crumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.label,
+        item: new URL(c.href ?? Astro.url.pathname, Astro.site).href,
+      })),
+    }]
+  : [];
 ---
 <!doctype html>
 <html lang="de">
@@ -42,16 +71,17 @@ const localBusiness = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#161614" />
     <meta property="og:locale" content="de_DE" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="New Nomad" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script type="application/ld+json" set:html={JSON.stringify([localBusiness, ...schema])} />
+    <script type="application/ld+json" set:html={JSON.stringify([localBusiness, website, ...breadcrumb, ...schema])} />
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
     </script>

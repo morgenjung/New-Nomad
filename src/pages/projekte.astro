@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Media from '../components/Media.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import Cta from '../components/Cta.astro';
+import { business } from '../site';
+
+const crumbs = [{ label: 'Projekte' }];
+const blocks = [
+  {
+    h: 'Warum wir einen Prototyp bauen',
+    p: [
+      'Ein Grundriss kann am Bildschirm perfekt aussehen und sich im Fahrzeug trotzdem falsch anfühlen. Deshalb bauen wir unser Serienmodell zuerst einmal komplett, bevor wir es anbieten.',
+      'Am Prototyp probieren wir aus, was sich nur am echten Fahrzeug klären lässt: Laufwege, Sitzhöhen, Griffe, Geräusche bei der Fahrt und wie viel das Ganze am Ende wirklich wiegt.',
+    ],
+  },
+  {
+    h: 'Was du jetzt schon siehst',
+    p: [
+      'Solange der Prototyp nicht fertig ist, zeigen wir den Innenraum als Visualisierung. Diese Bilder erkennst du überall auf der Seite an der kleinen Marke „Visualisierung“ am Bildrand. Fotos aus der Werkstatt sind echte Aufnahmen vom Bau.',
+      'Sobald das Fahrzeug steht, tauschen wir die Visualisierungen gegen Fotos aus.',
+    ],
+  },
+  {
+    h: 'Was danach kommt',
+    p: [
+      'Mit dem fertigen Prototyp stehen technische Daten, Gewichte und Preise fest. Dann kannst du dich hineinsetzen, alles anfassen und eine Runde fahren.',
+      'Hier entsteht außerdem nach und nach eine Übersicht der Fahrzeuge, die unsere Werkstatt verlassen: Serienmodelle und jeder N° ONE mit seiner eigenen Geschichte.',
+    ],
+  },
+];
+---
+<Base
+  title="Projekte: Der New Nomad Prototyp im Bau | New Nomad Braunschweig"
+  description="In unserer Werkstatt in Braunschweig entsteht gerade der Prototyp unseres Serienmodells. Hier siehst du den Baufortschritt und erfährst, was als Nächstes kommt."
+  crumbs={crumbs}
+>
+  <PageHero eyebrow="Projekte · Prototyp in Arbeit" title="Der Prototyp entsteht gerade." lead="In unserer Werkstatt in Braunschweig bauen wir im Moment das erste Fahrzeug unserer Serie. Hier kannst du zusehen, wie es vorangeht." crumbs={crumbs}>
+    <a class="btn btn--light" href={business.instagram} rel="noopener">Baufortschritt auf Instagram <Arrow /></a>
+    <a class="btn btn--ghost" href="/kontakt/?thema=Werkstattbesuch">Werkstatt besuchen</a>
+  </PageHero>
+
+  <section class="wrap shots" data-stagger>
+    <Media name="prototyp-1" class="shot shot--big" eager sizes="(max-width: 860px) 100vw, 60vw" />
+    <Media name="prototyp-2" class="shot" sizes="(max-width: 860px) 50vw, 40vw" />
+    <Media name="prototyp-3" class="shot" sizes="(max-width: 860px) 50vw, 40vw" />
+  </section>
+
+  <Blocks blocks={blocks} />
+
+  <section class="wrap pad">
+    <ul class="next-list" data-reveal>
+      <li><a href="/nomads/n7/">N°7: der Lange mit 7 Metern <Arrow /></a></li>
+      <li><a href="/nomads/n6/">N°6: der Wendige mit 6 Metern <Arrow /></a></li>
+      <li><a href="/van-ausbau-braunschweig/">Unsere Werkstatt in Braunschweig <Arrow /></a></li>
+    </ul>
+  </section>
+
+  <Cta title="Schau dir den Prototyp an." text="Du willst sehen, wie weit wir sind? Schreib uns kurz, dann machen wir einen Termin in der Werkstatt aus." subject="Werkstattbesuch" />
+</Base>
+
+<style>
+  .shots { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; padding-top: 16px; }
+  .shot { border-radius: var(--radius-xl); min-height: clamp(160px, 22vw, 320px); }
+  .shot--big { grid-row: 1 / 3; }
+  @media (max-width: 860px) {
+    .shots { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .shot--big { grid-row: auto; grid-column: 1 / -1; min-height: 260px; }
+  }
+</style>

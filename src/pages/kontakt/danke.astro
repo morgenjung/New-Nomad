@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHero from '../../components/PageHero.astro';
+const crumbs = [{ label: 'Kontakt', href: '/kontakt/' }, { label: 'Danke' }];
+---
+<Base title="Danke für deine Nachricht | New Nomad" description="Deine Anfrage ist bei New Nomad angekommen." crumbs={crumbs} noindex>
+  <PageHero eyebrow="Nachricht verschickt" title="Danke. Wir melden uns." lead="Deine Anfrage ist bei uns angekommen. Wir lesen jede Nachricht selbst und antworten dir in der Regel innerhalb weniger Werktage." crumbs={crumbs}>
+    <a class="btn btn--light" href="/ratgeber/">In der Zwischenzeit: zum Ratgeber <Arrow /></a>
+    <a class="btn btn--ghost" href="/">Zur Startseite</a>
+  </PageHero>
+  <div class="spacer"></div>
+</Base>
+
+<style>
+  .spacer { height: clamp(80px, 12vw, 160px); }
+</style>

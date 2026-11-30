@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { business } from '../site';
+const crumbs = [{ label: 'Datenschutz' }];
+---
+<Base title="Datenschutzerklärung | New Nomad" description="Welche Daten beim Besuch von newnomad.de verarbeitet werden: keine Cookies, kein Tracking, nur Server-Protokolle und deine Anfrage." crumbs={crumbs}>
+  <PageHero eyebrow="Rechtliches" title="Datenschutz" lead="Kurz gesagt: Diese Seite setzt keine Cookies, nutzt kein Tracking und lädt nichts von fremden Servern. Daten fallen nur dort an, wo es technisch nötig ist oder wo du uns schreibst." crumbs={crumbs} />
+  <div class="prose">
+    <h2>1. Verantwortlicher</h2>
+    <p>
+      {business.name}, Inhaber {business.owner}<br />
+      {business.street}, {business.zip} {business.city}<br />
+      Telefon: {business.phoneDisplay}<br />
+      E-Mail: <a href={`mailto:${business.email}`}>{business.email}</a>
+    </p>
+
+    <h2>2. Hosting und Server-Protokolle</h2>
+    <p>Diese Webseite liegt bei ALL-INKL.COM – Neue Medien Münnich, Inhaber René Münnich, Hauptstraße 68, 02742 Friedersdorf. Die Server stehen in Deutschland. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung.</p>
+    <p>Wenn du eine Seite aufrufst, überträgt dein Browser technisch notwendige Daten an den Server. Der Anbieter speichert sie für begrenzte Zeit in Protokolldateien:</p>
+    <ul>
+      <li>IP-Adresse</li>
+      <li>Datum und Uhrzeit des Abrufs</li>
+      <li>aufgerufene Seite und übertragene Datenmenge</li>
+      <li>die Seite, von der du gekommen bist (Referrer), sofern dein Browser sie übermittelt</li>
+      <li>Browser und Betriebssystem</li>
+    </ul>
+    <p>Diese Daten brauchen wir, um die Seite auszuliefern, Störungen zu erkennen und Angriffe abzuwehren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Wir führen die Daten nicht mit anderen Daten zusammen und werten sie nicht personenbezogen aus.</p>
+
+    <h2>3. Kontaktformular, E-Mail und Telefon</h2>
+    <p>Wenn du uns über das Kontaktformular, per E-Mail oder am Telefon schreibst oder anrufst, verarbeiten wir die Angaben, die du uns machst: Name, E-Mail-Adresse, auf Wunsch Telefonnummer und den Inhalt deiner Nachricht. Das Formular schickt deine Angaben als E-Mail an uns. Auf dem Webserver werden sie nicht gespeichert.</p>
+    <p>Wir nutzen diese Angaben ausschließlich, um deine Anfrage zu beantworten und, wenn es dazu kommt, ein Angebot oder einen Vertrag vorzubereiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, bei allgemeinen Anfragen Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p>Wir löschen deine Anfrage, sobald sie erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Kommt ein Auftrag zustande, gelten die handels- und steuerrechtlichen Aufbewahrungsfristen.</p>
+
+    <h2>4. Cookies, Tracking und Analyse</h2>
+    <p>Diese Webseite setzt keine Cookies und verwendet keine Analyse- oder Werbedienste. Deshalb gibt es hier auch kein Cookie-Banner.</p>
+
+    <h2>5. Schriften und Medien</h2>
+    <p>Schriften, Bilder und Videos liegen auf unserem eigenen Webspace. Beim Laden der Seite wird keine Verbindung zu Servern Dritter aufgebaut.</p>
+
+    <h2>6. Links zu anderen Seiten</h2>
+    <p>Wir verlinken auf unser Profil bei Instagram. Das ist ein einfacher Link. Daten werden erst übertragen, wenn du ihn anklickst. Dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+
+    <h2>7. Deine Rechte</h2>
+    <p>Du hast das Recht,</p>
+    <ul>
+      <li>Auskunft über die Daten zu erhalten, die wir von dir verarbeiten (Art. 15 DSGVO),</li>
+      <li>unrichtige Daten berichtigen zu lassen (Art. 16 DSGVO),</li>
+      <li>deine Daten löschen zu lassen (Art. 17 DSGVO),</li>
+      <li>die Verarbeitung einschränken zu lassen (Art. 18 DSGVO),</li>
+      <li>deine Daten in einem gängigen Format zu erhalten (Art. 20 DSGVO),</li>
+      <li>der Verarbeitung zu widersprechen, soweit sie auf Art. 6 Abs. 1 lit. f DSGVO beruht (Art. 21 DSGVO),</li>
+      <li>eine erteilte Einwilligung jederzeit für die Zukunft zu widerrufen.</li>
+    </ul>
+    <p>Dafür genügt eine formlose Nachricht an <a href={`mailto:${business.email}`}>{business.email}</a>.</p>
+    <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist die Landesbeauftragte für den Datenschutz Niedersachsen.</p>
+
+    <h2>8. Stand</h2>
+    <p>Diese Datenschutzerklärung hat den Stand November 2026. Wenn sich an der Webseite etwas ändert, passen wir sie an.</p>
+  </div>
+</Base>

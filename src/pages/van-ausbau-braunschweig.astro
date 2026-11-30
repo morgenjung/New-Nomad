@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Media from '../components/Media.astro';
+import PageHero from '../components/PageHero.astro';
+import Blocks from '../components/Blocks.astro';
+import ModelCards from '../components/ModelCards.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { faqSchema, serviceSchema } from '../seo';
+import { business } from '../site';
+import { leistungen, leistungPath } from '../data/leistungen';
+
+const crumbs = [{ label: 'Van-Ausbau Braunschweig' }];
+const description = 'New Nomad baut Vans zu Fernreise- und Expeditionsmobilen aus, in der eigenen Werkstatt in Braunschweig. Für Braunschweig, Wolfsburg, Hannover und die Region.';
+const orte = business.areaServed.filter((o) => o !== 'Braunschweig');
+const blocks = [
+  {
+    h: 'Eine Werkstatt, in die du hineinschauen kannst',
+    p: [
+      `Unsere Werkstatt liegt in Braunschweig, ${business.street}. Hier wird geplant, gesägt, verkabelt und eingepasst. Wir geben nichts außer Haus, was wir selbst besser können.`,
+      'Für dich heißt das: Du kannst vorbeikommen. Vor dem Auftrag, um uns kennenzulernen. Während des Baus, um den Stand zu sehen. Und danach, wenn du eine Frage hast oder etwas ergänzen willst.',
+    ],
+  },
+  {
+    h: 'Fahrzeuge für weite Wege',
+    p: [
+      'Wir bauen keine Camper für das Wochenende am See. Unsere Fahrzeuge sind für Menschen gedacht, die lange und weit unterwegs sind: über Pässe, auf Pisten, in Gegenden ohne Stellplatz und Steckdose.',
+      'Dafür braucht es Allradantrieb, eine Anlage, die tagelang ohne Anschluss auskommt, und Möbel, die Wellblechpisten aushalten. In der Region Braunschweig kennen wir niemanden sonst, der sich auf genau diese Art von Fahrzeugen konzentriert.',
+    ],
+  },
+  {
+    h: 'Warum ein Ausbauer in der Nähe viel wert ist',
+    p: ['Einen Van kann man überall bauen lassen. Trotzdem hat es handfeste Vorteile, wenn die Werkstatt nicht am anderen Ende des Landes steht.'],
+    list: [
+      'Du siehst Materialien und Muster in echt, statt sie am Bildschirm zu erraten',
+      'Du kannst während des Baus vorbeikommen und Entscheidungen am Fahrzeug treffen',
+      'Übergabe und Einweisung finden ohne Zeitdruck statt',
+      'Bei Fragen, Nacharbeiten oder Erweiterungen bist du schnell da',
+    ],
+  },
+  {
+    h: 'Für die ganze Region',
+    p: [
+      `Die meisten unserer Kunden kommen aus Braunschweig und der Umgebung: aus ${orte.slice(0, -1).join(', ')} und ${orte.slice(-1)}. Wer von weiter weg anreist, ist genauso willkommen. Die Planung lässt sich gut aus der Ferne machen.`,
+    ],
+  },
+];
+const faq = [
+  { q: 'Wo genau ist eure Werkstatt?', a: `In ${business.zip} ${business.city}, ${business.street}. Bitte melde dich vorher kurz, damit wir Zeit für dich haben.` },
+  { q: 'Kann ich einfach vorbeikommen?', a: 'Gern mit Termin. Wir sind eine kleine Werkstatt und oft mitten in der Arbeit. Mit einer kurzen Nachricht vorab stellen wir sicher, dass jemand für dich da ist.' },
+  { q: 'Baut ihr auch Vans für Kunden aus Hannover, Wolfsburg oder Magdeburg aus?', a: 'Ja. Viele kommen aus diesen Städten zu uns. Für Besuche während des Baus und für die Übergabe ist der Weg nach Braunschweig kurz.' },
+  { q: 'Kann ich bei euch selbst an meinem Van arbeiten?', a: 'Ja, du kannst unsere Werkstatt tageweise mieten. Es gibt vier Pakete ab 59 € pro Tag, vom Platz mit Strom und Lagerfläche bis zur Halle mit einer Stunde Support.' },
+];
+---
+<Base
+  title="Van-Ausbau Braunschweig: Expeditionsmobile | New Nomad"
+  description={description}
+  crumbs={crumbs}
+  schema={[serviceSchema('Van-Ausbau und Expeditionsmobil-Ausbau in Braunschweig', description, '/van-ausbau-braunschweig/'), faqSchema(faq)]}
+>
+  <PageHero eyebrow="Van-Ausbau · Braunschweig" title="Gebaut in Braunschweig. Gemacht für weit weg." lead="Wir bauen Vans zu Fernreise- und Expeditionsmobilen aus. Von der ersten Skizze bis zur Übergabe entsteht alles in unserer Werkstatt in Braunschweig." crumbs={crumbs}>
+    <a class="btn btn--light" href="/kontakt/">Werkstattbesuch anfragen <Arrow /></a>
+    <a class="btn btn--ghost" href="/nomads/">Nomads ansehen</a>
+  </PageHero>
+
+  <section class="wrap facts-top">
+    <ul class="facts" data-stagger>
+      <li><span>Werkstatt</span><strong>{business.street}, {business.zip} {business.city}</strong></li>
+      <li><span>Schwerpunkt</span><strong>Fernreise- und Expeditionsmobile</strong></li>
+      <li><span>Modelle</span><strong>N°6, N°7 und N° ONE</strong></li>
+      <li><span>Auch möglich</span><strong>Werkstatt tageweise mieten</strong></li>
+    </ul>
+  </section>
+
+  <Blocks blocks={blocks} />
+
+  <section class="wrap pad">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Was wir bauen</p>
+        <h2 class="h2-m" data-reveal>Drei Nomads aus Braunschweig.</h2>
+      </div>
+      <p class="section-note" data-reveal>Zwei Serienmodelle auf Sprinter 4×4 und der N° ONE als Einzelstück.</p>
+    </div>
+    <ModelCards />
+  </section>
+
+  <section class="band">
+    <div class="wrap duo duo--top">
+      <div>
+        <p class="eyebrow eyebrow--accent" data-reveal>Alles aus einer Hand</p>
+        <h2 data-reveal>Was wir in Braunschweig für dich übernehmen.</h2>
+        <p data-reveal>Planung, Möbelbau und Technik greifen bei einem Reisefahrzeug ineinander. Deshalb machen wir alles unter einem Dach.</p>
+      </div>
+      <ul class="next-list" data-reveal>
+        {leistungen.map((l) => <li><a href={leistungPath(l)}>{l.name} <Arrow /></a></li>)}
+        <li><a href="/werkstatt/">Werkstatt mieten <Arrow /></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap pad duo">
+    <Media name="werkstatt" class="duo-img duo-img--wide" />
+    <div>
+      <p class="eyebrow eyebrow--accent" data-reveal>Besuch in der Werkstatt</p>
+      <h2 data-reveal>Komm vorbei und schau es dir an.</h2>
+      <p data-reveal>Im Moment bauen wir hier unseren Prototyp. Du kannst dir ansehen, wie wir arbeiten, Materialien in die Hand nehmen und deine Fragen direkt am Fahrzeug stellen.</p>
+      <p data-reveal><strong>{business.name}</strong><br />{business.street}<br />{business.zip} {business.city}</p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn--dark" href="/kontakt/">Termin ausmachen <Arrow /></a>
+        <a class="btn btn--ghost" href="/projekte/">Prototyp im Bau</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} title="Fragen zum Van-Ausbau in Braunschweig" />
+  <Cta />
+</Base>
+
+<style>
+  .facts-top { padding-top: 16px; }
+</style>

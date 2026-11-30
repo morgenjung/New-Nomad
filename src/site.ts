@@ -11,6 +11,7 @@ export const business = {
   phoneDisplay: '0172 8928289',
   email: 'hey@newnomad.de',
   url: 'https://newnomad.de',
+  vatId: 'DE298525848',
   instagram: 'https://www.instagram.com/newnomad.de/',
   areaServed: ['Braunschweig', 'Wolfsburg', 'Salzgitter', 'Wolfenbüttel', 'Gifhorn', 'Peine', 'Hannover', 'Magdeburg'],
 };
