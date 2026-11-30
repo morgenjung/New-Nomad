@@ -1,5 +1,19 @@
-@import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource-variable/inter-tight';
+/* Schriften liegen lokal auf dem eigenen Server (keine Anfrage an Google).
+   Inter nur mit lateinischem Zeichensatz, Archivo als eine Datei mit Breiten-Achse.
+   Die Breite wird über den Bereich bei font-stretch je Familie festgelegt,
+   damit sie auch bei der Kurzschreibweise „font: …“ erhalten bleibt. */
+@font-face {
+  font-family: 'Inter Variable'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Archivo Breit'; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 112% 125%;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Archivo Halbbreit'; font-style: normal; font-display: swap; font-weight: 100 900; font-stretch: 106%;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+}
 
 :root {
   --ink: #161614;
@@ -15,8 +29,8 @@
   --radius-m: 16px;
   --gutter: clamp(16px, 4vw, 48px);
   --max: 1440px;
-  --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Inter Tight Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Archivo Breit', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -39,8 +53,8 @@ a { color: inherit; }
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  letter-spacing: -0.03em;
+  line-height: 1;
   margin: 0;
 }
 p { margin: 0 0 1em; }
@@ -133,3 +147,8 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* Am Handy laufen die Überschriften eine Stufe schmaler, damit sie nicht in zu viele Zeilen brechen */
+@media (max-width: 600px) {
+  :root { --font-display: 'Archivo Halbbreit', 'Helvetica Neue', Arial, sans-serif; }
+}
