@@ -162,9 +162,32 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
     background: var(--paper); color: var(--ink);
     border-radius: 0 0 32px 32px; box-shadow: 0 30px 60px rgba(22,22,20,.16);
     max-height: calc(100dvh - 72px); overflow-y: auto;
-    animation: panel-in .35s var(--ease);
+    animation: panel-in .55s var(--ease);
+    transition: opacity .18s ease, transform .18s ease;
   }
-  @keyframes panel-in { from { opacity: 0; transform: translateY(-8px); } }
+  /* Öffnen: Die Fläche fährt von oben auf, der Inhalt folgt gestaffelt. Beim Wechsel zwischen zwei Flächen bleibt sie stehen. */
+  @keyframes panel-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes item-in { from { opacity: 0; transform: translateY(18px); } }
+  .is-switch .panel { animation: none; }
+  .panel.is-closing, .mobile-nav.is-closing { opacity: 0; transform: translateY(-8px); }
+  .panel-kicker, .panel-side li, .panel-note, .panel-cards li, .m-group, .m-foot {
+    animation: item-in .65s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms + 90ms);
+  }
+  .is-switch .panel-kicker, .is-switch .panel-side li, .is-switch .panel-note, .is-switch .panel-cards li { animation-duration: .45s; animation-delay: calc(var(--i, 0) * 30ms); }
+  .panel-side li:nth-child(1), .m-group:nth-child(1) { --i: 1; }
+  .panel-side li:nth-child(2), .m-group:nth-child(2) { --i: 2; }
+  .panel-side li:nth-child(3), .m-group:nth-child(3) { --i: 3; }
+  .panel-side li:nth-child(4), .m-group:nth-child(4) { --i: 4; }
+  .panel-side li:nth-child(5), .m-group:nth-child(5) { --i: 5; }
+  .m-group:nth-child(6) { --i: 6; }
+  .m-foot { --i: 7; }
+  .panel-note { --i: 6; }
+  .panel-cards li:nth-child(1) { --i: 2; }
+  .panel-cards li:nth-child(2) { --i: 3; }
+  .panel-cards li:nth-child(3) { --i: 4; }
+  .panel-cards li:nth-child(4) { --i: 5; }
+  .panel-cards li:nth-child(5) { --i: 6; }
+  .panel-cards li:nth-child(6) { --i: 7; }
   .panel-inner { max-width: var(--max); margin: 0 auto; padding: 20px var(--gutter) 36px; display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: clamp(24px, 4vw, 64px); }
   .panel-kicker { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); margin: 6px 0 18px; }
   .panel-side { display: flex; flex-direction: column; }
@@ -197,12 +220,13 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
   .service-card strong { font: 700 20px/1.1 var(--font-display); letter-spacing: -0.02em; margin-bottom: 6px; }
   .service-card-text { font-size: 14px; line-height: 1.45; opacity: .7; }
 
-  .scrim:not([hidden]) { position: fixed; inset: 0; z-index: 45; background: rgba(22,22,20,.4); animation: fade .3s; }
+  .scrim:not([hidden]) { position: fixed; inset: 0; z-index: 45; background: rgba(22,22,20,.4); animation: fade .4s; transition: opacity .18s ease; }
+  .scrim.is-closing { opacity: 0; }
   @keyframes fade { from { opacity: 0; } }
 
   /* Menü-Knopf (Handy) */
   .menu-toggle { display: none; background: none; border: 0; color: inherit; width: 48px; height: 48px; margin-right: -9px; position: relative; cursor: pointer; }
-  .menu-toggle span { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; transition: transform .3s; }
+  .menu-toggle span { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; transition: transform .35s var(--ease); }
   .menu-toggle span:nth-child(1) { top: 19px; }
   .menu-toggle span:nth-child(2) { top: 27px; }
   .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
@@ -210,7 +234,7 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
   .menu-toggle:focus-visible, .nav-item:focus-visible, .logo:focus-visible, .panel a:focus-visible, .mobile-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
   /* Handy-Menü */
-  .mobile-nav { background: var(--ink); color: #fff; padding: 8px var(--gutter) 32px; height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; }
+  .mobile-nav { background: var(--ink); color: #fff; padding: 8px var(--gutter) 32px; height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; animation: panel-in .6s var(--ease); transition: opacity .18s ease, transform .18s ease; }
   .m-group { border-bottom: 1px solid rgba(255,255,255,.12); padding: 14px 0; }
   .m-top { display: block; text-decoration: none; font: 700 32px/1.15 var(--font-display); letter-spacing: -0.03em; padding: 4px 0; }
   .m-sub { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 2px; }
@@ -245,15 +269,28 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
   let openKey: string | null = null;
 
   // Aufklapp-Flächen (Desktop)
+  // Schließen blendet kurz aus, bevor das Element versteckt wird. Ohne Bewegung geschieht das sofort.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const timers = new WeakMap<HTMLElement, number>();
+  const show = (el: HTMLElement) => { window.clearTimeout(timers.get(el)); el.classList.remove('is-closing'); el.hidden = false; };
+  const hide = (el: HTMLElement, fade = true) => {
+    window.clearTimeout(timers.get(el));
+    if (el.hidden) return;
+    if (!fade || still.matches) { el.classList.remove('is-closing'); el.hidden = true; return; }
+    el.classList.add('is-closing');
+    timers.set(el, window.setTimeout(() => { el.hidden = true; el.classList.remove('is-closing'); }, 180));
+  };
   const openPanel = (key: string | null) => {
+    if (key === openKey) return;
+    header.classList.toggle('is-switch', !!key && !!openKey);
     openKey = key;
     btns.forEach((b) => {
       const on = b.dataset.panelBtn === key;
       b.setAttribute('aria-expanded', String(on));
-      panelOf(b).hidden = !on;
+      if (on) show(panelOf(b)); else hide(panelOf(b), !key);
     });
     header.classList.toggle('is-open', !!key);
-    scrim.hidden = !key;
+    if (key) show(scrim); else hide(scrim);
   };
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
   let closeTimer = 0;
@@ -272,7 +309,7 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
   const setMenu = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-    mobile.hidden = !open;
+    if (open) show(mobile); else hide(mobile);
     document.documentElement.classList.toggle('menu-open', open);
   };
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
