@@ -8,7 +8,7 @@ if (!reduce) {
   gsap.registerPlugin(ScrollTrigger);
 
   // Weiches Scrollen, an GSAP gekoppelt
-  const lenis = new Lenis({ lerp: 0.1 });
+  const lenis = new Lenis({ lerp: 0.1, anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -54,7 +54,7 @@ if (!reduce) {
     if (!next) return;
     gsap.to(card.querySelector('.stack-inner'), {
       scale: 0.92, filter: 'brightness(0.85)', ease: 'none',
-      scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 15%', scrub: true },
+      scrollTrigger: { trigger: next, start: 'top 55%', end: 'top 12%', scrub: true },
     });
   });
 
@@ -77,10 +77,14 @@ if (!reduce) {
     const rail = document.querySelector<HTMLElement>('[data-rail]');
     if (!rail) return;
     const section = rail.closest('section')!;
+    const bar = document.querySelector<HTMLElement>('[data-rail-progress]');
     gsap.to(rail, {
       x: () => -(rail.scrollWidth - window.innerWidth + 48),
       ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top top', end: () => `+=${rail.scrollWidth - window.innerWidth}`, scrub: true, pin: true, invalidateOnRefresh: true },
+      scrollTrigger: {
+        trigger: section, start: 'top top', end: () => `+=${rail.scrollWidth - window.innerWidth}`, scrub: true, pin: true, invalidateOnRefresh: true,
+        onUpdate: (self) => { if (bar) bar.style.transform = `scaleX(${self.progress})`; },
+      },
     });
   });
 }

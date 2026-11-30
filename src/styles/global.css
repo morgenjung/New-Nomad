@@ -51,13 +51,16 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+html.menu-open, html.menu-open body { overflow: hidden; }
+[id] { scroll-margin-top: 88px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 16px; z-index: 100; background: #fff; padding: 8px 12px; }
 
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 24px; border-radius: 999px;
+  padding: 16px 24px; min-height: 48px; border-radius: 999px;
   font: 600 15px/1 var(--font-body); text-decoration: none;
   transition: transform .4s var(--ease), background .3s, color .3s;
 }

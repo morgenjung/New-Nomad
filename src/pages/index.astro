@@ -3,40 +3,43 @@ import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import { business } from '../site';
 
-const features = [
-  { title: 'Eiche × Fenix', text: 'Massive Eiche trifft auf matte, robuste Fenix-Oberflächen. Warm im Griff, unempfindlich im Alltag.', label: 'Foto folgt: Küche Eiche × Fenix' },
-  { title: 'Maximale Autarkie', text: 'Energie, Wasser und Heizung so ausgelegt, dass du lange ohne Campingplatz auskommst.', label: 'Foto folgt: Technikraum' },
-  { title: 'Integrierte Außendusche', text: 'Warmes Wasser direkt am Fahrzeug, sauber verbaut statt nachgerüstet.', label: 'Foto folgt: Außendusche' },
-  { title: 'Leichtbau-Konstruktion', text: 'Jedes Kilo zählt. Möbel und Unterkonstruktion sind auf Gewicht und Stabilität optimiert.', label: 'Foto folgt: Möbelbau' },
-  { title: 'Plissee elegant integriert', text: 'Verdunkelung und Insektenschutz, die im Design verschwinden.', label: 'Foto folgt: Fenster mit Plissee' },
-];
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+const mail = (subject: string) => `mailto:${business.email}?subject=${encodeURIComponent(subject)}`;
 
 const stack = [
-  { kicker: '01 · Raumgefühl', title: 'Ein Van ist kein Hotelzimmer.', text: 'Er ist ein Ort, an dem Alltag und Reise zusammenkommen. Wir planen jeden Zentimeter so, dass Ruhe entsteht statt Enge.', label: 'Foto folgt: Innenraum N°7' },
-  { kicker: '02 · Handwerk', title: 'Handwerkliche Präzision.', text: 'Ein guter Raum entsteht aus präziser Fertigung und den richtigen Materialien. Beides entscheidet über Atmosphäre und Qualität.', label: 'Foto folgt: Werkstatt Braunschweig' },
-  { kicker: '03 · Material', title: 'Individuelle Materialwahl.', text: 'Von Holzoberflächen bis zu Stoffen und Farben: du entscheidest, welche Materialien deinen Raum prägen.', label: 'Foto folgt: Materialmuster' },
+  { kicker: '01 · Raumgefühl', title: 'Ein Van ist kein Hotelzimmer.', text: 'Er ist ein Ort, an dem Alltag und Reise zusammenkommen. Deshalb fragen wir zuerst, wie du unterwegs lebst, und zeichnen erst danach.', label: 'Foto folgt: Innenraum N°7' },
+  { kicker: '02 · Handwerk', title: 'Handwerkliche Präzision.', text: 'Ein guter Raum entsteht aus zwei Dingen: präziser Fertigung und den richtigen Materialien. Beides spürst du jeden Tag, den du im Fahrzeug verbringst.', label: 'Foto folgt: Werkstatt Braunschweig' },
+  { kicker: '03 · Material', title: 'Individuelle Materialwahl.', text: 'Holz, Stoffe, Farben: Du entscheidest, was deinen Raum prägt. Wir zeigen dir Muster zum Anfassen und sagen ehrlich, was sich auf Reisen bewährt.', label: 'Foto folgt: Materialmuster' },
+];
+
+const features = [
+  { title: 'Eiche × Fenix', text: 'Eiche neben mattem Fenix. Warm in der Hand und robust genug für den Alltag unterwegs.', label: 'Foto folgt: Küche Eiche × Fenix' },
+  { title: 'Maximale Autarkie', text: 'Strom, Wasser und Heizung sind so geplant, dass du länger dort stehen bleiben kannst, wo es dir gefällt.', label: 'Foto folgt: Technikraum' },
+  { title: 'Integrierte Außendusche', text: 'Sand, Schlamm und Hundepfoten bleiben draußen. Die Dusche sitzt fest am Fahrzeug und ist sofort griffbereit.', label: 'Foto folgt: Außendusche' },
+  { title: 'Leichtbau-Konstruktion', text: 'Wir sparen Gewicht, wo es geht. So bleibt Zuladung für das, was du wirklich mitnehmen willst.', label: 'Foto folgt: Möbelbau' },
+  { title: 'Plissee elegant integriert', text: 'Verdunkelung und Insektenschutz verschwinden im Rahmen, wenn du sie nicht brauchst.', label: 'Foto folgt: Fenster mit Plissee' },
 ];
 
 const services = [
-  { title: 'Die Basis', text: 'Sprinter 6 oder 7 Meter, 4×4 oder individuell. Wir wählen das Fahrzeug passend zu deiner Art zu reisen.' },
-  { title: 'Interior', text: 'Raumkonzept, Ausbauplanung, 3D-Visualisierung und technische Entwicklung.' },
-  { title: 'Ausbau', text: 'Möbelbau, Fenster und Dachluken, Heizung, Sanitär, Elektro und Licht.' },
-  { title: 'Exterior', text: 'Dach- und Heckträger, Leitern, Ersatzradhalter und Beleuchtung für die Fernreise.' },
+  { title: 'Die Basis', text: 'Sprinter mit 6 oder 7 Metern, 4×4 oder individuell konfiguriert. Wir suchen das Fahrzeug, das zu deiner Art zu reisen passt.' },
+  { title: 'Interior', text: 'Raumkonzept, Ausbauplanung und 3D-Visualisierung. Du siehst deinen Van, bevor wir anfangen zu bauen.' },
+  { title: 'Ausbau', text: 'Innenausbau, Fenster und Dachluken, Heizung, Sanitär, Elektrik und Licht. Alles aus einer Hand.' },
+  { title: 'Exterior', text: 'Dach- und Heckträger, Leitern, Ersatzradhalter und Beleuchtung für draußen.' },
 ];
 
 const steps = [
-  { n: '01', title: 'Kennenlernen', text: 'Wir sprechen über deine Reisen, dein Budget und dein Wunschfahrzeug.' },
-  { n: '02', title: 'Konzept & 3D', text: 'Du bekommst ein Raumkonzept mit Visualisierung und Materialauswahl.' },
-  { n: '03', title: 'Bau in Braunschweig', text: 'Wir bauen dein Fahrzeug in unserer Werkstatt. Du kannst jederzeit vorbeikommen.' },
-  { n: '04', title: 'Übergabe', text: 'Einweisung in alle Systeme, und dann geht es los.' },
+  { n: '01', title: 'Kennenlernen', text: 'Du erzählst, wohin es gehen soll und was dir unterwegs wichtig ist. Wir hören zu und geben dir eine erste Einschätzung.' },
+  { n: '02', title: 'Konzept & 3D', text: 'Du siehst deinen Grundriss in 3D und wählst Materialien aus, bevor wir das erste Brett zuschneiden.' },
+  { n: '03', title: 'Bau in Braunschweig', text: 'Wir bauen in unserer Werkstatt und zeigen dir Zwischenstände, damit es am Ende keine Überraschungen gibt.' },
+  { n: '04', title: 'Übergabe', text: 'Wir gehen jedes System gemeinsam mit dir durch. Danach gehört die Straße dir.' },
 ];
 
 const faq = [
-  { q: 'Was kostet ein individuell ausgebautes Expeditionsmobil?', a: 'Das hängt stark von Fahrzeugbasis, Autarkie-Ausstattung und Materialien ab. Nach einem ersten Gespräch erstellen wir dir ein Konzept mit einem klaren Kostenrahmen.' },
-  { q: 'Welche Fahrzeuge baut New Nomad aus?', a: 'Unser Schwerpunkt liegt auf Mercedes Sprinter mit 6 oder 7 Metern, gern als 4×4. Andere Kastenwagen sind nach Absprache möglich.' },
-  { q: 'Kann ich mein eigenes Fahrzeug mitbringen?', a: 'Ja. Wir prüfen gemeinsam, ob sich das Fahrzeug für deinen geplanten Ausbau eignet, oder helfen dir bei der Suche nach der passenden Basis.' },
-  { q: 'Wo befindet sich die Werkstatt?', a: `Unsere Werkstatt ist in ${business.street}, ${business.zip} ${business.city}. Wir bauen für Kundinnen und Kunden aus der Region Braunschweig, Wolfsburg und Hannover und darüber hinaus.` },
-  { q: 'Kann ich bei euch auch selbst an meinem Van schrauben?', a: 'Ja, du kannst unsere Werkstatt tageweise mieten. Die Pakete reichen vom Stellplatz draußen bis zur Hallennutzung mit Support.' },
+  { q: 'Was kostet ein individuell ausgebautes Expeditionsmobil?', a: 'Das hängt vor allem vom Fahrzeug, der Technik und den Materialien ab. Eine ehrliche Zahl gibt es deshalb erst nach einem Gespräch. Danach bekommst du ein Konzept mit einem klaren Kostenrahmen.' },
+  { q: 'Welche Fahrzeuge baut ihr aus?', a: 'Vor allem Mercedes Sprinter mit 6 oder 7 Metern, gern als 4×4. Wenn du ein anderes Fahrzeug im Kopf hast, sprich uns einfach an.' },
+  { q: 'Kann ich mein eigenes Fahrzeug mitbringen?', a: 'Ja. Wir schauen es uns gemeinsam an und sagen dir offen, ob es zu deinem Vorhaben passt. Wenn du noch keins hast, helfen wir dir bei der Suche.' },
+  { q: 'Wo ist eure Werkstatt?', a: `In Braunschweig, ${business.street}. Die meisten kommen aus der Region zwischen Hannover, Wolfsburg und Magdeburg zu uns. Wer von weiter weg kommt, ist genauso willkommen.` },
+  { q: 'Kann ich bei euch auch selbst an meinem Van schrauben?', a: 'Ja, du kannst unsere Werkstatt tageweise mieten. Es gibt vier Pakete, vom Platz mit Strom und Lagerfläche bis zur Halle mit einer Stunde Support.' },
 ];
 
 const faqSchema = {
@@ -47,7 +50,7 @@ const faqSchema = {
 ---
 <Base
   title="Expeditionsmobil & Fernreisemobil Ausbau in Braunschweig | New Nomad"
-  description="New Nomad baut individuelle Fernreise- und Expeditionsmobile auf Sprinter 4×4, geplant und gefertigt in Braunschweig. Jetzt Projekt anfragen."
+  description="New Nomad baut Fernreise- und Expeditionsmobile auf Sprinter 4×4. Jedes einzeln geplant und gefertigt in Braunschweig. Erzähl uns von deinem Van."
   schema={[faqSchema]}
 >
   <!-- HERO -->
@@ -62,18 +65,19 @@ const faqSchema = {
         <span class="line"><span data-hero-line>Expeditionsmobile,</span></span>
         <span class="line"><span data-hero-line>individuell gebaut.</span></span>
       </h1>
-      <p class="hero-sub">Fernreise-Ausbau auf Sprinter 4×4, geplant und gefertigt in unserer Werkstatt in Braunschweig.</p>
+      <p class="hero-sub">Wir bauen Fernreisemobile auf Sprinter 4×4. Jedes einzeln, in unserer Werkstatt in Braunschweig.</p>
       <div class="hero-actions">
-        <a class="btn btn--light" href="/nomads/">Unsere Nomads <Arrow /></a>
-        <a class="btn btn--ghost" href="/kontakt/">Projekt anfragen</a>
+        <a class="btn btn--light" href="#anfrage">Projekt anfragen <Arrow /></a>
+        <a class="btn btn--ghost" href="#nomads">Nomads ansehen</a>
       </div>
     </div>
+    <a class="scroll-hint" href="#idee" aria-label="Weiter nach unten"><span></span></a>
   </section>
 
   <!-- STATEMENT -->
-  <section class="statement wrap">
+  <section class="statement wrap" id="idee">
     <p class="eyebrow" data-reveal>Für Menschen, die unterwegs sein wollen</p>
-    <p class="statement-text" data-words>In einem Van zählt jeder Zentimeter. Doch nicht jeder Zentimeter muss gefüllt werden. Qualität entsteht durch Ruhe, klare Linien und Materialien, die sich gut anfühlen. So wird aus einem Fahrzeug ein Zuhause.</p>
+    <p class="statement-text" data-words>In einem Van zählt jeder Zentimeter. Doch nicht jeder Zentimeter muss gefüllt werden. Manchmal entsteht Qualität durch Ruhe, klare Linien und Materialien, die sich gut anfühlen. So wird aus einem Fahrzeug ein Raum.</p>
   </section>
 
   <!-- KARTEN-STAPEL -->
@@ -85,7 +89,6 @@ const faqSchema = {
             <p class="eyebrow">{s.kicker}</p>
             <h2>{s.title}</h2>
             <p>{s.text}</p>
-            <a class={`btn ${i % 2 ? 'btn--light' : 'btn--dark'}`} href="/kontakt/">Jetzt anfragen <Arrow /></a>
           </div>
           <div class="stack-img ph" data-label={s.label}><div class="ph-fill" data-parallax></div></div>
         </div>
@@ -111,54 +114,61 @@ const faqSchema = {
   <section class="models wrap" id="nomads">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-reveal>Unsere Modelle</p>
+        <p class="eyebrow" data-reveal>Unsere Nomads</p>
         <h2 data-reveal>Aus einer Idee<br />wird ein Nomad.</h2>
       </div>
-      <a class="btn btn--ghost" href="/nomads/" data-reveal>Alle Nomads <Arrow /></a>
+      <p class="section-note" data-reveal>Zwei Längen, ein Anspruch. Beide bauen wir nach deinen Wünschen aus.</p>
     </div>
     <div class="model-grid" data-stagger>
-      <a class="model" href="/nomads/">
+      <article class="model">
         <div class="model-img ph" data-label="Foto folgt: N°7 außen">
           <span class="badge" aria-hidden="true">
             <svg viewBox="0 0 100 100"><defs><path id="c7" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs><text><textPath href="#c7">4×4 · OFFROAD · 7 METER · </textPath></text></svg>
           </span>
         </div>
         <div class="model-meta"><h3>N°7</h3><span>Sprinter 4×4 · 7 m</span></div>
-        <p>Mehr Länge schafft mehr Möglichkeiten: großzügiger Wohnbereich, mehr Stauraum und ein komfortables Reisegefühl, ohne auf 4×4 zu verzichten.</p>
-      </a>
-      <a class="model" href="/nomads/">
+        <p>Mehr Länge schafft mehr Möglichkeiten. Der 7-Meter-Sprinter bietet Raum für einen großzügigen Wohnbereich und mehr Stauraum, ohne auf die Fähigkeiten des 4×4 zu verzichten.</p>
+        <a class="btn btn--dark" href={mail('Anfrage N°7')}>N°7 anfragen <Arrow /></a>
+      </article>
+      <article class="model">
         <div class="model-img ph" data-label="Foto folgt: N°6 außen"></div>
         <div class="model-meta"><h3>N°6</h3><span>Sprinter 4×4 · 6 m</span></div>
-        <p>Wendiger, kompakter, kompromisslos mobil. Offroad-tauglich und mit durchdachtem Raumkonzept für enge Straßen und spontane Abstecher.</p>
-      </a>
+        <p>Wendiger, kompakter, kompromisslos mobil. Der 6-Meter-Sprinter passt durch enge Straßen und Städte und nimmt auch den spontanen Abstecher abseits der Route mit.</p>
+        <a class="btn btn--dark" href={mail('Anfrage N°6')}>N°6 anfragen <Arrow /></a>
+      </article>
     </div>
   </section>
 
   <!-- FEATURES (horizontal) -->
   <section class="features">
     <div class="wrap features-head">
-      <p class="eyebrow">Details, die den Unterschied machen</p>
-      <h2>Durchdacht bis<br />ins Detail.</h2>
+      <div>
+        <p class="eyebrow">Im Detail</p>
+        <h2>Fünf Dinge, die du <br />unterwegs merkst.</h2>
+      </div>
+      <p class="rail-hint" aria-hidden="true">Wischen <Arrow /></p>
     </div>
-    <div class="rail" data-rail>
-      {features.map((f) => (
+    <div class="rail" data-rail tabindex="0" role="group" aria-label="Ausstattungsdetails">
+      {features.map((f, i) => (
         <article class="feature">
           <div class="feature-img ph" data-label={f.label}></div>
+          <span class="feature-num">{i + 1} / {features.length}</span>
           <h3>{f.title}</h3>
           <p>{f.text}</p>
         </article>
       ))}
     </div>
+    <div class="wrap"><div class="rail-progress" aria-hidden="true"><span data-rail-progress></span></div></div>
   </section>
 
   <!-- LEISTUNGEN -->
-  <section class="services wrap">
+  <section class="services wrap" id="leistungen">
     <div class="section-head">
       <div>
         <p class="eyebrow" data-reveal>Leistungen</p>
         <h2 data-reveal>Vom Fahrzeug<br />zum Fernreisemobil.</h2>
       </div>
-      <a class="btn btn--ghost" href="/leistungen/" data-reveal>Alle Leistungen <Arrow /></a>
+      <p class="section-note" data-reveal>Du kannst alles bei uns machen lassen oder nur einen Teil davon.</p>
     </div>
     <div class="service-grid" data-stagger>
       {services.map((s, i) => (
@@ -172,7 +182,7 @@ const faqSchema = {
   </section>
 
   <!-- ABLAUF -->
-  <section class="process">
+  <section class="process" id="ablauf">
     <div class="wrap">
       <p class="eyebrow" data-reveal>So entsteht dein Nomad</p>
       <h2 data-reveal>Vier Schritte bis<br />zur ersten Reise.</h2>
@@ -184,25 +194,37 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- REGION -->
-  <section class="region wrap">
-    <div class="region-img ph" data-label="Foto folgt: Werkstatt von außen"></div>
-    <div class="region-copy">
-      <p class="eyebrow" data-reveal>Werkstatt in Braunschweig</p>
-      <h2 data-reveal>Aus der Region für Reisen um die Welt.</h2>
-      <p data-reveal>In unserer Werkstatt in Braunschweig entstehen Fernreise- und Expeditionsmobile, die genau zu ihren Besitzern passen. Wir sind für dich da, wenn du aus Braunschweig, Wolfsburg, Salzgitter, Wolfenbüttel, Gifhorn, Peine, Hannover oder Magdeburg kommst, und gern auch von weiter weg.</p>
-      <p data-reveal>Du willst selbst Hand anlegen? Dann miete unsere <a href="/werkstatt/">Werkstatt tageweise</a>, mit Strom, Lagerfläche und auf Wunsch mit Support.</p>
-      <div class="hero-actions" data-reveal>
-        <a class="btn btn--dark" href="/werkstatt/">Werkstatt mieten <Arrow /></a>
-      </div>
+  <!-- GRÜNDER -->
+  <section class="founder wrap" id="ueber-uns">
+    <div class="founder-img ph" data-label="Foto folgt: Levent in der Werkstatt"></div>
+    <div class="founder-copy">
+      <p class="eyebrow" data-reveal>Über uns</p>
+      <h2 data-reveal>Hallo, ich bin Levent.</h2>
+      <p class="lead" data-reveal>Ich habe New Nomad gegründet. Ursprünglich komme ich aus dem UI/UX-Design, wo moderne Ästhetik und Funktionalität an erster Stelle stehen. Diesen Anspruch findest du in jedem Van wieder, den wir ausbauen.</p>
+      <p data-reveal>Für mich gibt es Parallelen zwischen dem Bau eines Vans und dem Design einer Webseite: Beides muss einfach, kompakt und benutzerfreundlich sein.</p>
+      <p data-reveal>Manche suchen eine Standardlösung für den Campingplatz. Andere träumen von Freiheit, Autarkie und Abenteuer. Für die bauen wir.</p>
     </div>
   </section>
 
+  <!-- WERKSTATT / REGION -->
+  <section class="region wrap" id="werkstatt">
+    <div class="region-copy">
+      <p class="eyebrow" data-reveal>Werkstatt in Braunschweig</p>
+      <h2 data-reveal>Gebaut in Braunschweig. Gemacht für weit weg.</h2>
+      <p data-reveal>Unsere Werkstatt steht in Braunschweig. Hier planen und bauen wir Fernreise- und Expeditionsmobile für Menschen aus der Region, von Wolfsburg, Salzgitter und Wolfenbüttel über Gifhorn und Peine bis Hannover und Magdeburg. Wer von weiter weg kommt, ist genauso willkommen.</p>
+      <p data-reveal><strong>Du baust lieber selbst?</strong> Dann miete dir bei uns einen Platz zum Schrauben, bei jedem Wetter, mit Strom und Lagerfläche. Los geht es ab 59 € pro Tag.</p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn--dark" href={mail('Anfrage Werkstatt mieten')}>Werkstatt anfragen <Arrow /></a>
+      </div>
+    </div>
+    <div class="region-img ph" data-label="Foto folgt: Werkstatt von außen"></div>
+  </section>
+
   <!-- FAQ -->
-  <section class="faq wrap">
+  <section class="faq wrap" id="fragen">
     <div>
-      <p class="eyebrow" data-reveal>Häufige Fragen</p>
-      <h2 data-reveal>Gut zu wissen.</h2>
+      <p class="eyebrow" data-reveal>Fragen</p>
+      <h2 data-reveal>Was die meisten zuerst wissen wollen.</h2>
     </div>
     <div class="faq-list">
       {faq.map((f) => (
@@ -214,18 +236,41 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section">
+  <!-- ANFRAGE -->
+  <section class="cta-section" id="anfrage" data-cta>
     <div class="wrap cta-inner">
       <p class="eyebrow">Projekt starten</p>
       <h2 data-reveal>Erzähl uns von<br />deinem Van.</h2>
+      <p class="cta-sub" data-reveal>Schreib uns ein paar Zeilen oder ruf einfach an. Hilfreich sind dein Fahrzeug oder Wunschfahrzeug, wohin du reisen willst und wann es losgehen soll.</p>
       <div class="hero-actions" data-reveal>
-        <a class="btn btn--light" href="/kontakt/">Anfrage senden <Arrow /></a>
-        <a class="btn btn--ghost" href={`tel:${business.phone.replace(/\s/g, '')}`}>{business.phoneDisplay}</a>
+        <a class="btn btn--light" href={mail('Anfrage Van-Ausbau')}>E-Mail schreiben <Arrow /></a>
+        <a class="btn btn--ghost" href={tel}>Anrufen: {business.phoneDisplay}</a>
       </div>
+      <p class="cta-meta" data-reveal>{business.email} · {business.street}, {business.zip} {business.city}</p>
     </div>
   </section>
+
+  <!-- Feste Anfrage-Leiste auf dem Handy -->
+  <div class="sticky-cta" data-sticky-cta hidden>
+    <a class="btn btn--dark" href="#anfrage">Projekt anfragen <Arrow /></a>
+    <a class="btn btn--ghost call" href={tel} aria-label={`Anrufen: ${business.phoneDisplay}`}>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
 </Base>
+
+<script>
+  // Anfrage-Leiste auf dem Handy: erscheint nach dem Hero, verschwindet am Anfrage-Bereich
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const hero = document.querySelector('[data-hero]');
+  const cta = document.querySelector('[data-cta]');
+  if (bar && hero && cta) {
+    let pastHero = false, atCta = false;
+    const update = () => { bar.hidden = !(pastHero && !atCta); };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atCta = e.isIntersecting; update(); }, { rootMargin: '0px 0px 200px 0px' }).observe(cta);
+  }
+</script>
 
 <style>
   section h2 { font-size: clamp(40px, 6.4vw, 96px); }
@@ -259,8 +304,7 @@ const faqSchema = {
   .stack-inner.is-dark { background: var(--ink); color: #f3f1eb; }
   .stack-copy { padding: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: flex-end; }
   .stack-copy h2 { font-size: clamp(36px, 4.6vw, 72px); margin: 18px 0 22px; }
-  .stack-copy p { max-width: 40ch; font-size: 18px; opacity: .85; }
-  .stack-copy .btn { align-self: flex-start; margin-top: 12px; }
+  .stack-copy p { max-width: 40ch; font-size: 18px; opacity: .85; margin: 0; }
   .stack-img { margin: 14px; border-radius: calc(var(--radius-xl) - 14px); }
   .ph-fill { position: absolute; inset: -10% 0; }
 
@@ -274,9 +318,8 @@ const faqSchema = {
   /* Modelle */
   .models { padding: clamp(60px, 10vw, 140px) var(--gutter); }
   .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .model { text-decoration: none; display: block; }
+  .model .btn { margin-top: 12px; }
   .model-img { aspect-ratio: 4 / 3.2; border-radius: var(--radius-l); transition: transform .7s var(--ease); }
-  .model:hover .model-img { transform: scale(.985); }
   .model-meta { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 8px; }
   .model-meta h3 { font-size: clamp(36px, 4vw, 56px); }
   .model-meta span { font-size: 14px; color: var(--ink-soft); }
@@ -288,7 +331,13 @@ const faqSchema = {
 
   /* Features */
   .features { background: var(--ink); color: #f3f1eb; padding: clamp(70px, 9vw, 120px) 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; overflow: hidden; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-  .features-head { margin-bottom: 48px; }
+  .features-head { margin-bottom: 48px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .rail-hint { display: none; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin: 0; color: rgba(243,241,235,.7); }
+  .rail-hint :global(svg) { width: 16px; height: 16px; }
+  .feature-num { display: block; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
+  .rail:focus-visible { outline-offset: -4px; }
+  .rail-progress { height: 2px; background: rgba(255,255,255,.14); margin-top: 40px; border-radius: 2px; overflow: hidden; }
+  .rail-progress span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
   .features-head .eyebrow { color: var(--accent); margin-bottom: 20px; }
   .rail { display: flex; gap: 20px; padding: 0 var(--gutter); width: max-content; }
   .feature { width: clamp(280px, 30vw, 440px); flex: none; }
@@ -316,7 +365,14 @@ const faqSchema = {
 
   /* Region */
   .region { padding: clamp(80px, 11vw, 160px) var(--gutter); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .region-img { aspect-ratio: 4 / 5; border-radius: var(--radius-xl); }
+  .region-img, .founder-img { aspect-ratio: 4 / 5; border-radius: var(--radius-xl); }
+  .founder { padding: clamp(80px, 11vw, 160px) var(--gutter) 0; display: grid; grid-template-columns: .8fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .founder h2 { font-size: clamp(38px, 4.6vw, 72px); margin-bottom: 28px; }
+  .founder p { color: var(--ink-soft); max-width: 54ch; }
+  .founder .lead { color: var(--ink); font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; }
+  .founder .eyebrow { margin-bottom: 20px; color: var(--accent-ink); }
+  .region strong { color: var(--ink); }
+  .section-note { max-width: 34ch; color: var(--ink-soft); margin: 0; }
   .region h2 { font-size: clamp(38px, 4.6vw, 72px); margin-bottom: 28px; }
   .region p { color: var(--ink-soft); max-width: 52ch; }
   .region a:not(.btn) { color: var(--ink); text-underline-offset: 4px; }
@@ -327,6 +383,8 @@ const faqSchema = {
   details { border-bottom: 1px solid var(--stone-dark); }
   summary { list-style: none; cursor: pointer; padding: 24px 40px 24px 0; font: 600 20px/1.3 var(--font-display); letter-spacing: -0.01em; position: relative; }
   summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent-ink); }
+  summary:focus-visible { outline-offset: -2px; border-radius: 6px; }
   summary::after { content: '+'; position: absolute; right: 4px; top: 20px; font: 400 28px var(--font-body); transition: transform .3s; }
   details[open] summary::after { transform: rotate(45deg); }
   details p { color: var(--ink-soft); padding-bottom: 24px; max-width: 60ch; }
@@ -335,18 +393,41 @@ const faqSchema = {
   .cta-section { background: var(--ink); color: #fff; border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding: clamp(100px, 14vw, 200px) 0; }
   .cta-inner .eyebrow { color: var(--accent); margin-bottom: 24px; }
   .cta-section h2 { font-size: clamp(48px, 9vw, 150px); }
+  .cta-sub { max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); color: rgba(255,255,255,.8); margin: 28px 0 0; }
+  .cta-meta { margin: 28px 0 0; font-size: 14px; color: rgba(255,255,255,.55); }
+
+  /* Scroll-Hinweis im Hero */
+  .scroll-hint { position: absolute; right: var(--gutter); bottom: clamp(48px, 9vh, 110px); width: 48px; height: 48px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 50%; display: grid; place-items: center; }
+  .scroll-hint span { width: 8px; height: 8px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg) translate(-2px, -2px); animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: rotate(45deg) translate(1px, 1px); } }
+
+  /* Feste Anfrage-Leiste (nur Handy) */
+  .sticky-cta { display: none; }
 
   @media (max-width: 1080px) {
     .service-grid, .steps { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 860px) {
-    .stack-card { position: relative; top: 0; height: auto; min-height: 0; }
+    .stack-card { position: relative; top: 0; height: auto; min-height: 0; margin-bottom: 16px; }
+    .scroll-hint { display: none; }
+    .rail-hint { display: inline-flex; }
+    .features-head { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
+    .features-head h2 br { display: none; }
+    .rail-progress { display: none; }
+    .founder { grid-template-columns: 1fr; }
+    .region-img { order: -1; }
+    .section-head { margin-bottom: 36px; }
+    .sticky-cta:not([hidden]) { display: flex; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; padding: 8px; border-radius: 999px; background: rgba(250,250,247,.92); backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+    .sticky-cta .btn { flex: 1; justify-content: center; }
+    .sticky-cta .call { flex: none; width: 48px; padding: 0; color: var(--ink); }
+    .sticky-cta .call svg { width: 20px; height: 20px; }
     .stack-inner { grid-template-columns: 1fr; }
     .stack-img { aspect-ratio: 4 / 3; order: -1; }
     .model-grid, .region, .faq { grid-template-columns: 1fr; }
     .features { min-height: 0; }
     .rail { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-bottom: 8px; }
     .feature { scroll-snap-align: start; width: 78vw; }
+    .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
     .badge { width: 84px; height: 84px; }
   }
   @media (max-width: 560px) {

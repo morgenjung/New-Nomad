@@ -1,10 +1,10 @@
 ---
 import Arrow from './Arrow.astro';
 const links = [
-  { href: '/nomads/', label: 'Nomads' },
-  { href: '/leistungen/', label: 'Leistungen' },
-  { href: '/werkstatt/', label: 'Werkstatt' },
-  { href: '/ueber-uns/', label: 'Über uns' },
+  { href: '/#nomads', label: 'Nomads' },
+  { href: '/#leistungen', label: 'Leistungen' },
+  { href: '/#werkstatt', label: 'Werkstatt' },
+  { href: '/#ueber-uns', label: 'Über uns' },
 ];
 ---
 <header class="site-header" data-header>
@@ -15,15 +15,15 @@ const links = [
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
-    <a href="/kontakt/" class="btn btn--light cta">Anfragen <Arrow /></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
-      <span></span><span></span><span class="sr">Menü</span>
+    <a href="/#anfrage" class="btn btn--light cta">Anfragen <Arrow /></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen" data-menu-toggle>
+      <span></span><span></span>
     </button>
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
     <ul>
       {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-      <li><a href="/kontakt/">Kontakt</a></li>
+      <li><a href="/#anfrage">Anfragen</a></li>
     </ul>
   </nav>
 </header>
@@ -46,14 +46,16 @@ const links = [
   nav a { text-decoration: none; font-weight: 500; font-size: 15px; opacity: .9; }
   nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
   .cta { padding: 11px 20px; }
-  .menu-toggle { display: none; background: none; border: 0; color: inherit; width: 40px; height: 40px; position: relative; cursor: pointer; }
-  .menu-toggle span:not(.sr) { position: absolute; left: 9px; right: 9px; height: 2px; background: currentColor; transition: transform .3s; }
-  .menu-toggle span:nth-child(1) { top: 15px; }
-  .menu-toggle span:nth-child(2) { top: 23px; }
+  .menu-toggle { display: none; background: none; border: 0; color: inherit; width: 48px; height: 48px; margin-right: -9px; position: relative; cursor: pointer; }
+  .menu-toggle span { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; transition: transform .3s; }
+  .menu-toggle span:nth-child(1) { top: 19px; }
+  .menu-toggle span:nth-child(2) { top: 27px; }
   .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .mobile-nav { background: var(--ink); color: #fff; padding: 8px var(--gutter) 28px; }
+  .mobile-nav { background: var(--ink); color: #fff; padding: 8px var(--gutter) 28px; height: calc(100dvh - 84px); overflow-y: auto; }
+  .mobile-nav a { display: block; padding: 8px 0; }
+  .menu-toggle:focus-visible, nav a:focus-visible, .logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
   .mobile-nav ul { flex-direction: column; gap: 6px; }
   .mobile-nav a { font: 700 34px/1.2 var(--font-display); letter-spacing: -0.03em; }
   @media (max-width: 860px) {
@@ -67,11 +69,16 @@ const links = [
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
   const mobile = document.getElementById('mobile-nav')!;
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    mobile.hidden = open;
-  });
+  const setMenu = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    mobile.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
+  };
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  mobile.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mobile.hidden) { setMenu(false); toggle.focus(); } });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
   let last = 0;
   const onScroll = () => {
     const y = window.scrollY;
