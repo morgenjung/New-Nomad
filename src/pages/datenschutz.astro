@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import TocLayout from '../components/TocLayout.astro';
 import { business } from '../site';
 const crumbs = [{ label: 'Datenschutz' }];
 ---
 <Base title="Datenschutzerklärung | New Nomad" description="Welche Daten beim Besuch von newnomad.de verarbeitet werden: keine Cookies, kein Tracking, nur Server-Protokolle und deine Anfrage." crumbs={crumbs}>
   <PageHero eyebrow="Rechtliches" title="Datenschutz" lead="Kurz gesagt: Diese Seite setzt keine Cookies, nutzt kein Tracking und lädt nichts von fremden Servern. Daten fallen nur dort an, wo es technisch nötig ist oder wo du uns schreibst." crumbs={crumbs} />
-  <div class="prose">
+  <TocLayout>
     <h2>1. Verantwortlicher</h2>
     <p>
       {business.name}, Inhaber {business.owner}<br />
@@ -57,5 +58,5 @@ const crumbs = [{ label: 'Datenschutz' }];
 
     <h2>8. Stand</h2>
     <p>Diese Datenschutzerklärung hat den Stand November 2026. Wenn sich an der Webseite etwas ändert, passen wir sie an.</p>
-  </div>
+  </TocLayout>
 </Base>

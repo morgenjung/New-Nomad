@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import TocLayout from '../components/TocLayout.astro';
 import { business } from '../site';
 const crumbs = [{ label: 'Impressum' }];
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
 ---
 <Base title="Impressum | New Nomad" description="Impressum von New Nomad, Inhaber Levent Demir, Rischbleek 6, 38126 Braunschweig." crumbs={crumbs}>
   <PageHero eyebrow="Rechtliches" title="Impressum" crumbs={crumbs} />
-  <div class="prose">
+  <TocLayout>
     <h2>Angaben gemäß § 5 DDG</h2>
     <p>
       {business.name}<br />
@@ -34,5 +35,5 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
     <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
     <h2>Werbung</h2>
     <p>Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten durch Dritte zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit ausdrücklich widersprochen.</p>
-  </div>
+  </TocLayout>
 </Base>

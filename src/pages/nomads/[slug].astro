@@ -4,6 +4,8 @@ import Arrow from '../../components/Arrow.astro';
 import Media from '../../components/Media.astro';
 import PageHero from '../../components/PageHero.astro';
 import Blocks from '../../components/Blocks.astro';
+import Rundgang from '../../components/Rundgang.astro';
+import type { MediaName } from '../../media';
 import ModelCards from '../../components/ModelCards.astro';
 import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
@@ -32,6 +34,10 @@ const crumbs = [{ label: 'Nomads', href: '/nomads/' }, { label: n.name }];
       {n.facts.map((f) => <li><span>{f.label}</span><strong>{f.value}</strong></li>)}
     </ul>
   </section>
+
+  {n.kind === 'serie' && (
+    <Rundgang image={`${n.id}-rundgang` as MediaName} title={`Schau dich im ${n.name} um.`} note="Tippe auf einen Punkt und sieh dir an, was dahintersteckt. Bis der Prototyp fertig ist, zeigen wir die Details als Visualisierung." />
+  )}
 
   <Blocks blocks={n.blocks} />
 

@@ -154,3 +154,30 @@ a.tile:hover .more svg { transform: translateX(5px); }
   .facts li { gap: 16px; padding: 18px; }
   .article p { font-size: 18px; }
 }
+
+/* Textseiten mit mitlaufendem Inhaltsverzeichnis (AGB, Impressum, Datenschutz) */
+.toc-layout { max-width: 1180px; margin: 0 auto; padding: clamp(48px, 7vw, 100px) var(--gutter) clamp(64px, 9vw, 130px); display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.toc-layout .prose { max-width: 720px; margin: 0; padding: 0; }
+.toc-layout .prose > :first-child { margin-top: 0; }
+.toc-side { position: sticky; top: 104px; }
+.toc-label { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 16px; }
+.toc-list { display: flex; flex-direction: column; max-height: calc(100dvh - 190px); overflow-y: auto; overscroll-behavior: contain; border-left: 1.5px solid var(--stone-dark); scrollbar-width: thin; }
+.toc-link { position: relative; display: block; padding: 8px 12px 8px 18px; margin-left: -1.5px; border-left: 1.5px solid transparent; text-decoration: none; font-size: 15px; line-height: 1.35; color: var(--ink-soft); transition: color .25s, border-color .25s, padding .35s var(--ease); }
+.toc-link[data-depth="3"] { padding-left: 32px; font-size: 14px; }
+.toc-link:hover { color: var(--ink); }
+.toc-link[aria-current="true"] { color: var(--ink); font-weight: 600; border-left-color: var(--ink); padding-left: 24px; }
+.toc-link[data-depth="3"][aria-current="true"] { padding-left: 38px; }
+.toc-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.prose h2, .prose h3 { scroll-margin-top: 110px; }
+.prose .clause { display: grid; grid-template-columns: 3.2em 1fr; gap: 0 4px; margin: 0 0 14px; }
+.prose .clause > span { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.prose .clause > div > :last-child { margin-bottom: 0; }
+.prose .clause ul { margin: 8px 0; }
+@media (max-width: 900px) {
+  .toc-layout { grid-template-columns: 1fr; gap: 32px; }
+  .toc-side { position: static; background: var(--stone); border-radius: var(--radius-l); padding: 20px 20px 14px; }
+  .toc-list { max-height: none; border-left: 0; }
+  .toc-link { padding: 9px 0; border-left: 0; margin-left: 0; border-top: 1px solid rgba(22,22,20,.1); }
+  .toc-link[data-depth="3"] { display: none; }
+  .toc-link[aria-current="true"] { padding-left: 0; font-weight: 400; color: var(--ink-soft); }
+}

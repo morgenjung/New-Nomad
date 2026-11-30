@@ -55,7 +55,7 @@ const offers = {
         <li>
           <div class:list={['pkg', p.top && 'pkg--top']}>
             <span class="pkg-size">{p.size}</span>
-            <p class="pkg-price">{p.price} € <small>pro Tag</small></p>
+            <p class="pkg-price"><span data-odo data-odo-duration="1.2">{p.price} €</span> <small>pro Tag</small></p>
             <p class="pkg-time">{p.time}</p>
             <ul>
               {p.hl.map((h) => <li class="hl">{h}</li>)}

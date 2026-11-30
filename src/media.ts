@@ -32,6 +32,10 @@ export const media = {
   'n6-grundriss': { art: 'grundriss', alt: 'Grundriss des New Nomad N°6', offen: 'Grundriss folgt: N°6' },
   'one-grundriss': { art: 'grundriss', alt: 'Beispiel-Grundriss eines New Nomad N° ONE', offen: 'Beispiel-Grundriss folgt: N° ONE' },
 
+  // Rundgang auf den Modellseiten: ein großes Bild, auf dem die Plus-Punkte sitzen
+  'n7-rundgang': { art: 'visualisierung', alt: 'Blick in den Innenraum des New Nomad N°7 von der Schiebetür aus', offen: 'Visualisierung folgt: Innenraum N°7 im Überblick' },
+  'n6-rundgang': { art: 'visualisierung', alt: 'Blick in den Innenraum des New Nomad N°6 von der Schiebetür aus', offen: 'Visualisierung folgt: Innenraum N°6 im Überblick' },
+
   // Details
   'detail-eiche-fenix': { art: 'visualisierung', alt: 'Küche im New Nomad mit Eiche und Fenix-Oberflächen', offen: 'Visualisierung folgt: Küche Eiche × Fenix' },
   'detail-autarkie': { art: 'visualisierung', alt: 'Technikbereich im New Nomad für Strom, Wasser und Heizung', offen: 'Visualisierung folgt: Technik' },

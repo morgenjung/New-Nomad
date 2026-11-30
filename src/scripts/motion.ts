@@ -71,6 +71,43 @@ if (!reduce) {
     gsap.fromTo(el, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el.parentElement, scrub: true } });
   });
 
+  // Zahlen-Effekt: Ziffern rollen beim ersten Sichtbarwerden von 0 auf ihren Wert.
+  // Der eigentliche Text bleibt für Screenreader erhalten, danach wird alles wieder zu normalem Text.
+  gsap.utils.toArray<HTMLElement>('[data-odo]').forEach((el) => {
+    const text = el.textContent!.trim();
+    if (!/\d/.test(text)) return;
+    const esc = (c: string) => c.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const html = [...text].map((c) => {
+      if (!/\d/.test(c)) return `<span class="odo-s">${esc(c)}</span>`;
+      const seq = [...Array(10).keys(), ...Array(Number(c) + 1).keys()];
+      return `<span class="odo-m"><span class="odo-r" data-n="${seq.length}">${seq.map((d) => `<span>${d}</span>`).join('')}</span></span>`;
+    }).join('');
+    el.innerHTML = `<span class="odo-sr">${esc(text)}</span><span class="odo" aria-hidden="true">${html}</span>`;
+    const rollers = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('.odo-r')).reverse();
+    gsap.to(rollers, {
+      yPercent: (_i, r: HTMLElement) => -100 * (Number(r.dataset.n) - 1) / Number(r.dataset.n),
+      duration: Number(el.dataset.odoDuration || 1.6), ease: 'power3.out', stagger: 0.06,
+      scrollTrigger: { trigger: el.closest('[data-odo-group]') || el, start: 'top 85%', once: true },
+      onComplete: () => { el.textContent = text; },
+    });
+  });
+
+  // Route: Die Linie wird von oben nach unten freigelegt, gekoppelt an die Scrollposition.
+  gsap.utils.toArray<HTMLElement>('[data-route]').forEach((wrap) => {
+    gsap.fromTo(wrap.querySelectorAll('.route-line'), { clipPath: 'inset(0 0 100% 0)' }, {
+      clipPath: 'inset(0 0 0% 0)', ease: 'none',
+      scrollTrigger: { trigger: wrap, start: 'top 60%', end: 'bottom 60%', scrub: true, invalidateOnRefresh: true },
+    });
+  });
+
+  // Footer: gleitet von oben herein und wird dabei heller
+  const footer = document.querySelector<HTMLElement>('[data-footer]');
+  if (footer) {
+    const st = { trigger: footer, start: 'clamp(top bottom)', end: 'clamp(bottom bottom)', scrub: true };
+    gsap.fromTo('[data-footer-inner]', { yPercent: -25 }, { yPercent: 0, ease: 'none', scrollTrigger: st });
+    gsap.fromTo('[data-footer-shade]', { opacity: 0.6 }, { opacity: 0, ease: 'none', scrollTrigger: st });
+  }
+
   // Horizontaler Feature-Slider: wird beim Scrollen seitlich bewegt (nur Desktop)
   const mm = gsap.matchMedia();
   mm.add('(min-width: 861px)', () => {
