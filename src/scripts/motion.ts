@@ -151,15 +151,29 @@ if (!reduce) {
     });
   });
 
-  // Footer: gleitet von oben herein und wird dabei heller
+  // Footer: gleitet am Desktop von oben herein und wird dabei heller.
+  // Am Handy ist der Footer höher als der Bildschirm, dort würde der Effekt
+  // die Links lange verdecken und abdunkeln. Deshalb steht er dort ruhig,
+  // nur der Schriftzug kommt einmal sanft herein.
   const footer = document.querySelector<HTMLElement>('[data-footer]');
   if (footer) {
-    const st = { trigger: footer, start: 'clamp(top bottom)', end: 'clamp(bottom bottom)', scrub: true };
-    gsap.fromTo('[data-footer-inner]', { yPercent: -25 }, { yPercent: 0, ease: 'none', scrollTrigger: st });
-    gsap.fromTo('[data-footer-shade]', { opacity: 0.6 }, { opacity: 0, ease: 'none', scrollTrigger: st });
+    const fm = gsap.matchMedia();
+    fm.add('(min-width: 861px) and (hover: hover) and (pointer: fine)', () => {
+      const st = { trigger: footer, start: 'clamp(top bottom)', end: 'clamp(bottom bottom)', scrub: true };
+      gsap.fromTo('[data-footer-inner]', { yPercent: -25 }, { yPercent: 0, ease: 'none', scrollTrigger: st });
+      gsap.fromTo('[data-footer-shade]', { opacity: 0.6 }, { opacity: 0, ease: 'none', scrollTrigger: st });
+    });
+    fm.add('(max-width: 860px), (hover: none), (pointer: coarse)', () => {
+      const mark = footer.querySelector('.wordmark');
+      if (mark) {
+        gsap.from(mark, {
+          y: 24, opacity: 0, duration: 0.8, ease: 'power3.out',
+          scrollTrigger: { trigger: mark, start: 'top 95%', once: true },
+        });
+      }
+    });
   }
 
-  // Nur mit Maus: Marke am Zeiger über Karten und leichtes Mitgehen des Hero-Bildes
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const tag = document.createElement('div');
     tag.className = 'cursor-tag'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = 'Ansehen';
