@@ -1,0 +1,98 @@
+---
+// „Welcher Nomad passt zu dir?“: drei Antworten, jede führt zu einem Modell.
+// Ohne JavaScript stehen alle drei Antworten untereinander.
+import Arrow from './Arrow.astro';
+import { nomads, nomadPath } from '../data/nomads';
+
+const wahl = [
+  { id: 'n6', frage: 'Ich will wendig bleiben', satz: 'Sechs Meter passen auf den Fährplatz, in die Altstadt und auf die schmale Piste.' },
+  { id: 'n7', frage: 'Ich bin lange unterwegs', satz: 'Sieben Meter geben dir den Raum und den Stauraum für Monate statt Wochen.' },
+  { id: 'one', frage: 'Ich weiß genau, was ich will', satz: 'Dann planen wir deinen Nomad von Grund auf mit dir. Es gibt ihn nur einmal.' },
+].map((w) => ({ ...w, n: nomads.find((n) => n.id === w.id)! }));
+---
+<section class="finder" id="finder" data-finder>
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>In drei Sekunden zum richtigen Nomad</p>
+    <h2 data-reveal>Wie reist du?</h2>
+    <div class="finder-grid">
+      <div class="finder-tabs" role="tablist" aria-label="Wie reist du?" data-reveal>
+        {wahl.map((w, i) => (
+          <button type="button" role="tab" id={`finder-tab-${w.id}`} aria-controls={`finder-panel-${w.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-finder-tab>
+            <span class="num">0{i + 1}</span>{w.frage}
+          </button>
+        ))}
+      </div>
+      <div class="finder-panels" data-reveal>
+        {wahl.map((w, i) => (
+          <article class="finder-panel" id={`finder-panel-${w.id}`} role="tabpanel" aria-labelledby={`finder-tab-${w.id}`} data-finder-panel data-active={i === 0 ? '' : undefined}>
+            <p class="finder-meta">{w.n.kind === 'one' ? w.n.meta : `${w.n.tag} · ${w.n.meta}`}</p>
+            <p class="finder-name">{w.n.name}</p>
+            <p class="finder-satz">{w.satz}</p>
+            <p class="finder-text">{w.n.text}</p>
+            <div class="hero-actions">
+              <a class="btn btn--light" href={nomadPath(w.n)}>Zum {w.n.name} <Arrow /></a>
+              <a class="btn btn--ghost" href="/kontakt/">Dazu anfragen</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-finder]');
+  if (root) {
+    root.classList.add('is-js');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-finder-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-finder-panel]')];
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { if (k === i) p.setAttribute('data-active', ''); else p.removeAttribute('data-active'); });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); select((i + d + tabs.length) % tabs.length, true); }
+      });
+    });
+  }
+</script>
+
+<style>
+  .finder { padding: clamp(80px, 11vw, 150px) 0; }
+  .finder h2 { font-size: clamp(30px, 4.4vw, 68px); margin: 14px 0 clamp(32px, 4vw, 56px); }
+  .finder .eyebrow { color: var(--accent-ink); }
+  .finder-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 48px); align-items: stretch; }
+  .finder-tabs { display: flex; flex-direction: column; border-top: 1px solid var(--stone-dark); }
+  .finder-tabs button {
+    display: flex; align-items: baseline; gap: 18px; text-align: left; width: 100%; padding: clamp(20px, 2.4vw, 32px) 0; border: 0; border-bottom: 1px solid var(--stone-dark); background: none; cursor: pointer;
+    font: 600 clamp(20px, 2.3vw, 34px)/1.15 var(--font-display); letter-spacing: -0.015em; color: var(--ink-soft);
+    transition: color .3s var(--ease), padding-left .4s var(--ease);
+  }
+  .finder-tabs .num { font: 600 13px/1 var(--font-body); letter-spacing: .08em; color: var(--accent-ink); }
+  .finder-tabs button[aria-selected='true'] { color: var(--ink); padding-left: 14px; }
+  .finder-tabs button:active { transform: scale(.99); }
+  .finder-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .finder-tabs button:hover { color: var(--ink); } }
+
+  .finder-panels { display: grid; }
+  .finder-panel { background: var(--night); color: #fff; border-radius: var(--radius-xl); padding: clamp(26px, 3.4vw, 52px); display: flex; flex-direction: column; margin-bottom: 16px; }
+  .finder.is-js .finder-panel { grid-area: 1 / 1; margin-bottom: 0; opacity: 0; visibility: hidden; transform: translateY(14px) scale(.985); transition: opacity .25s var(--ease), transform .45s var(--ease), visibility 0s .25s; }
+  .finder.is-js .finder-panel[data-active] { opacity: 1; visibility: visible; transform: none; transition-delay: .08s, .08s, 0s; }
+  .finder-meta { margin: 0; font: 600 13px/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .finder-name { margin: 10px 0 18px; font: 600 clamp(56px, 8vw, 128px)/.95 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
+  .finder-satz { margin: 0 0 12px; font: 600 clamp(19px, 1.7vw, 24px)/1.25 var(--font-display); max-width: 28ch; }
+  .finder-text { margin: 0; color: rgba(255,255,255,.7); max-width: 52ch; }
+  .finder-panel .hero-actions { margin-top: auto; padding-top: 28px; }
+
+  @media (max-width: 860px) {
+    .finder-grid { grid-template-columns: 1fr; }
+    .finder-tabs button[aria-selected='true'] { padding-left: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .finder.is-js .finder-panel, .finder-tabs button { transition: none; transform: none; }
+  }
+</style>
