@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
+import Media from '../components/Media.astro';
+import type { MediaName } from '../media';
 import { business } from '../site';
 
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
@@ -21,6 +23,7 @@ const modules = [
 const chapters = [
   { id: 'nomads', label: 'Nomads' },
   { id: 'details', label: 'Details' },
+  { id: 'prototyp', label: 'Prototyp' },
   { id: 'leistungen', label: 'Leistungen' },
   { id: 'ablauf', label: 'Ablauf' },
   { id: 'ueber-uns', label: 'Über uns' },
@@ -28,17 +31,17 @@ const chapters = [
 ];
 
 const stack = [
-  { kicker: 'Raumgefühl', title: 'Ein Van ist kein Hotelzimmer.', text: 'Er ist ein Ort, an dem Alltag und Reise zusammenkommen. Deshalb fragen wir zuerst, wie du unterwegs lebst, und zeichnen erst danach.', label: 'Foto folgt: Innenraum N°7' },
-  { kicker: 'Handwerk', title: 'Handwerkliche Präzision.', text: 'Ein guter Raum entsteht aus zwei Dingen: präziser Fertigung und den richtigen Materialien. Beides spürst du jeden Tag, den du im Fahrzeug verbringst.', label: 'Foto folgt: Werkstatt Braunschweig' },
-  { kicker: 'Material', title: 'Individuelle Materialwahl.', text: 'Holz, Stoffe, Farben: Du entscheidest, was deinen Raum prägt. Wir zeigen dir Muster zum Anfassen und sagen ehrlich, was sich auf Reisen bewährt.', label: 'Foto folgt: Materialmuster' },
+  { kicker: 'Raumgefühl', title: 'Ein Van ist kein Hotelzimmer.', text: 'Er ist ein Ort, an dem Alltag und Reise zusammenkommen. Deshalb fragen wir zuerst, wie du unterwegs lebst, und zeichnen erst danach.', img: 'stack-raum' as MediaName },
+  { kicker: 'Handwerk', title: 'Handwerkliche Präzision.', text: 'Ein guter Raum entsteht aus zwei Dingen: präziser Fertigung und den richtigen Materialien. Beides spürst du jeden Tag, den du im Fahrzeug verbringst.', img: 'stack-handwerk' as MediaName },
+  { kicker: 'Material', title: 'Individuelle Materialwahl.', text: 'Holz, Stoffe, Farben: Du entscheidest, was deinen Raum prägt. Wir zeigen dir Muster zum Anfassen und sagen ehrlich, was sich auf Reisen bewährt.', img: 'stack-material' as MediaName },
 ];
 
 const features = [
-  { title: 'Eiche × Fenix', text: 'Eiche neben mattem Fenix. Warm in der Hand und robust genug für den Alltag unterwegs.', label: 'Foto folgt: Küche Eiche × Fenix' },
-  { title: 'Maximale Autarkie', text: 'Strom, Wasser und Heizung sind so geplant, dass du länger dort stehen bleiben kannst, wo es dir gefällt.', label: 'Foto folgt: Technikraum' },
-  { title: 'Integrierte Außendusche', text: 'Sand, Schlamm und Hundepfoten bleiben draußen. Die Dusche sitzt fest am Fahrzeug und ist sofort griffbereit.', label: 'Foto folgt: Außendusche' },
-  { title: 'Leichtbau-Konstruktion', text: 'Wir sparen Gewicht, wo es geht. So bleibt Zuladung für das, was du wirklich mitnehmen willst.', label: 'Foto folgt: Möbelbau' },
-  { title: 'Plissee elegant integriert', text: 'Verdunkelung und Insektenschutz verschwinden im Rahmen, wenn du sie nicht brauchst.', label: 'Foto folgt: Fenster mit Plissee' },
+  { title: 'Eiche × Fenix', text: 'Eiche neben mattem Fenix. Warm in der Hand und robust genug für den Alltag unterwegs.', img: 'detail-eiche-fenix' as MediaName },
+  { title: 'Maximale Autarkie', text: 'Strom, Wasser und Heizung sind so geplant, dass du länger dort stehen bleiben kannst, wo es dir gefällt.', img: 'detail-autarkie' as MediaName },
+  { title: 'Integrierte Außendusche', text: 'Sand, Schlamm und Hundepfoten bleiben draußen. Die Dusche sitzt fest am Fahrzeug und ist sofort griffbereit.', img: 'detail-aussendusche' as MediaName },
+  { title: 'Leichtbau-Konstruktion', text: 'Wir sparen Gewicht, wo es geht. So bleibt Zuladung für das, was du wirklich mitnehmen willst.', img: 'detail-leichtbau' as MediaName },
+  { title: 'Plissee elegant integriert', text: 'Verdunkelung und Insektenschutz verschwinden im Rahmen, wenn du sie nicht brauchst.', img: 'detail-plissee' as MediaName },
 ];
 
 const services = [
@@ -56,7 +59,7 @@ const steps = [
 ];
 
 const faq = [
-  { q: 'Was ist der Unterschied zwischen N°6, N°7 und N° ONE?', a: 'N°6 und N°7 sind unsere beiden Serienmodelle auf Sprinter 4×4, mit 6 und mit 7 Metern. Grundriss und Ausbau sind erprobt und stehen fest. Der N° ONE ist ein Individualausbau: Wir planen ihn gemeinsam mit dir von Grund auf, und es gibt ihn nur einmal.' },
+  { q: 'Was ist der Unterschied zwischen N°6, N°7 und N° ONE?', a: 'N°6 und N°7 sind unsere beiden Serienmodelle auf Sprinter 4×4, mit 6 und mit 7 Metern. Grundriss und Ausbau stehen fest. Der N° ONE ist ein Individualausbau: Wir planen ihn gemeinsam mit dir von Grund auf, und es gibt ihn nur einmal.' },
   { q: 'Was kostet ein Nomad?', a: 'Bei N°6 und N°7 nennen wir dir den Preis auf Anfrage. Beim N° ONE hängt er vom Fahrzeug, der Technik und den Materialien ab. Eine ehrliche Zahl gibt es deshalb erst nach einem Gespräch, dann aber mit einem klaren Kostenrahmen.' },
   { q: 'Welche Fahrzeuge baut ihr aus?', a: 'Unsere Serienmodelle bauen wir auf Mercedes Sprinter 4×4. Beim N° ONE sind wir offener. Wenn du ein anderes Fahrzeug im Kopf hast, sprich uns einfach an.' },
   { q: 'Kann ich mein eigenes Fahrzeug mitbringen?', a: 'Ja, das ist dann ein N° ONE. Wir schauen uns dein Fahrzeug gemeinsam an und sagen dir offen, ob es zu deinem Vorhaben passt. Wenn du noch keins hast, helfen wir dir bei der Suche.' },
@@ -113,7 +116,7 @@ const faqSchema = {
             <h2>{s.title}</h2>
             <p>{s.text}</p>
           </div>
-          <div class="stack-img ph" data-label={s.label}><div class="ph-fill" data-parallax></div></div>
+          <Media name={s.img} class="stack-img" parallax sizes="(max-width: 860px) 100vw, 55vw" />
         </div>
       </article>
     ))}
@@ -140,17 +143,17 @@ const faqSchema = {
         <p class="eyebrow" data-reveal>Unsere Nomads</p>
         <h2 data-reveal>Zwei in Serie.<br />Einer nur für dich.</h2>
       </div>
-      <p class="section-note" data-reveal>N°6 und N°7 sind fertig entwickelt. Der N° ONE entsteht nach deinen Vorstellungen. Wähle aus und schick uns deine Anfrage mit einem Klick.</p>
+      <p class="section-note" data-reveal>N°6 und N°7 haben einen festen Grundriss. Der N° ONE entsteht nach deinen Vorstellungen. Wähle aus und schick uns deine Anfrage mit einem Klick.</p>
     </div>
 
     <form class="config" data-config>
       <div class="config-visual">
         <div class="config-stage">
           {bases.map((b, i) => (
-            <div class="stage-img ph" data-stage={b.id} data-label={`Foto folgt: ${b.name} außen`} hidden={i !== 0}></div>
+            <Media name={`${b.id}-aussen` as MediaName} class="stage-img" data-stage={b.id} hidden={i !== 0} />
           ))}
           {bases.map((b) => (
-            <div class="stage-img stage-plan ph" data-stage-plan={b.id} data-label={`Grundriss folgt: ${b.name}`} hidden></div>
+            <Media name={`${b.id}-grundriss` as MediaName} class="stage-img stage-plan" data-stage-plan={b.id} hidden />
           ))}
           <span class="badge" aria-hidden="true">
             <svg viewBox="0 0 100 100"><defs><path id="c7" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs><text><textPath href="#c7">4×4 · OFFROAD · FERNREISE · </textPath></text></svg>
@@ -170,7 +173,7 @@ const faqSchema = {
         <fieldset>
           <legend><span class="num">01</span> Modell wählen</legend>
           <div class="base-list">
-            <p class="base-group">Serienmodelle <span>erprobt und fertig entwickelt</span></p>
+            <p class="base-group">Serienmodelle <span>fester Grundriss, feste Ausstattung</span></p>
             {bases.filter((b) => b.kind === 'serie').map((b, i) => (
               <label class="base">
                 <input type="radio" name="basis" value={b.id} data-kind={b.kind} data-name={b.name} data-meta={b.meta} checked={i === 0} />
@@ -236,7 +239,7 @@ const faqSchema = {
     <div class="rail" data-rail tabindex="0" role="group" aria-label="Ausstattungsdetails">
       {features.map((f, i) => (
         <article class="feature">
-          <div class="feature-img ph" data-label={f.label}></div>
+          <Media name={f.img} class="feature-img" sizes="(max-width: 860px) 78vw, 30vw" />
           <span class="feature-num">{i + 1} / {features.length}</span>
           <h3>{f.title}</h3>
           <p>{f.text}</p>
@@ -244,6 +247,25 @@ const faqSchema = {
       ))}
     </div>
     <div class="wrap"><div class="rail-progress" aria-hidden="true"><span data-rail-progress></span></div></div>
+  </section>
+
+  <!-- PROTOTYP IN ARBEIT -->
+  <section class="proto wrap" id="prototyp">
+    <div class="proto-copy">
+      <p class="eyebrow" data-reveal><span class="pulse" aria-hidden="true"></span>Prototyp in Arbeit</p>
+      <h2 data-reveal>Der Prototyp entsteht gerade.</h2>
+      <p data-reveal>In unserer Werkstatt in Braunschweig bauen wir im Moment den Prototyp. Bis er fertig ist, zeigen wir dir den Innenraum als Visualisierung. Du erkennst diese Bilder an der kleinen Marke am Bildrand.</p>
+      <p data-reveal>Sobald das Fahrzeug steht, tauschen wir sie gegen echte Fotos. Bis dahin siehst du hier, wie es in der Werkstatt vorangeht.</p>
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn--dark" href={business.instagram} rel="noopener">Baufortschritt auf Instagram <Arrow /></a>
+        <a class="btn btn--ghost" href={mail('Werkstattbesuch')}>Werkstatt besuchen</a>
+      </div>
+    </div>
+    <div class="proto-grid" data-stagger>
+      <Media name="prototyp-1" class="proto-img proto-img--big" />
+      <Media name="prototyp-2" class="proto-img" sizes="(max-width: 860px) 50vw, 25vw" />
+      <Media name="prototyp-3" class="proto-img" sizes="(max-width: 860px) 50vw, 25vw" />
+    </div>
   </section>
 
   <!-- LEISTUNGEN -->
@@ -281,7 +303,7 @@ const faqSchema = {
 
   <!-- GRÜNDER -->
   <section class="founder wrap" id="ueber-uns">
-    <div class="founder-img ph" data-label="Foto folgt: Levent in der Werkstatt"></div>
+    <Media name="levent" class="founder-img" />
     <div class="founder-copy">
       <p class="eyebrow" data-reveal>Über uns</p>
       <h2 data-reveal>Hallo, ich bin Levent.</h2>
@@ -302,7 +324,7 @@ const faqSchema = {
         <a class="btn btn--dark" href={mail('Anfrage Werkstatt mieten')}>Werkstatt anfragen <Arrow /></a>
       </div>
     </div>
-    <div class="region-img ph" data-label="Foto folgt: Werkstatt von außen"></div>
+    <Media name="werkstatt" class="region-img" />
   </section>
 
   <!-- FAQ -->
@@ -466,7 +488,6 @@ const faqSchema = {
   .stack-copy h2 { font-size: clamp(36px, 4.6vw, 72px); margin: 18px 0 22px; }
   .stack-copy p { max-width: 40ch; font-size: 18px; opacity: .85; margin: 0; }
   .stack-img { margin: 14px; border-radius: calc(var(--radius-xl) - 14px); }
-  .ph-fill { position: absolute; inset: -10% 0; }
 
   /* Laufband */
   .marquee { overflow: hidden; padding: clamp(40px, 8vw, 110px) 0; background: var(--paper); }
@@ -566,6 +587,17 @@ const faqSchema = {
   .feature h3 { font-size: 28px; margin-bottom: 10px; }
   .feature p { color: rgba(243,241,235,.65); }
 
+  /* Prototyp in Arbeit */
+  .proto { padding: clamp(80px, 11vw, 160px) var(--gutter) 0; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .proto h2 { font-size: clamp(38px, 4.6vw, 72px); margin-bottom: 28px; }
+  .proto p { color: var(--ink-soft); max-width: 50ch; }
+  .proto .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: var(--accent-ink); }
+  .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(176,141,87,.6); animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { to { box-shadow: 0 0 0 12px rgba(176,141,87,0); } }
+  .proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .proto-img { aspect-ratio: 1; border-radius: var(--radius-l); }
+  .proto-img--big { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+
   /* Leistungen */
   .services { padding: clamp(80px, 11vw, 160px) var(--gutter); }
   .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -635,7 +667,7 @@ const faqSchema = {
     .features-head { flex-direction: column; align-items: flex-start; margin-bottom: 28px; }
     .features-head h2 br { display: none; }
     .rail-progress { display: none; }
-    .founder { grid-template-columns: 1fr; }
+    .founder, .proto { grid-template-columns: 1fr; }
     .region-img { order: -1; }
     .section-head { margin-bottom: 36px; }
     .sticky-cta:not([hidden]) { display: flex; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; padding: 8px; border-radius: 999px; background: rgba(250,250,247,.92); backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgba(0,0,0,.18); }
