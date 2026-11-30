@@ -1,27 +1,228 @@
 ---
+// Fehlerseite mit kleinem Spiel: Den Reifen zurückziehen, loslassen und die drei Ziffern treffen.
+// Die Wege zurück (Startseite, Nomads, Leistungen, Kontakt) bleiben immer sichtbar und bedienbar.
+// Wer weniger Bewegung eingestellt hat, sieht die Seite ohne Spiel.
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 ---
 <Base title="Seite nicht gefunden | New Nomad" description="Diese Seite gibt es bei New Nomad nicht oder nicht mehr. Hier geht es zurück zu den Nomads, den Leistungen und zum Kontakt." noindex>
-  <section class="nf" data-header-over>
-    <div class="wrap">
-      <p class="eyebrow">Fehler 404</p>
-      <h1>Hier geht es<br />nicht weiter.</h1>
-      <p>Diese Seite gibt es nicht oder nicht mehr. Auf der Startseite findest du alles zu unseren Nomads.</p>
-      <div class="nf-actions">
-        <a class="btn btn--light" href="/">Zur Startseite <Arrow /></a>
-        <a class="btn btn--ghost" href="/nomads/">Nomads</a>
-        <a class="btn btn--ghost" href="/leistungen/">Leistungen</a>
-        <a class="btn btn--ghost" href="/kontakt/">Kontakt</a>
+  <section class="nf" data-header-over data-game>
+    <div class="wrap nf-grid">
+      <div class="nf-copy">
+        <p class="eyebrow">Fehler 404</p>
+        <h1>Hier geht es<br />nicht weiter.</h1>
+        <p>Diese Seite gibt es nicht oder nicht mehr. Auf der Startseite findest du alles zu unseren Nomads.</p>
+        <div class="nf-actions">
+          <a class="btn btn--light" href="/">Zur Startseite <Arrow /></a>
+          <a class="btn btn--ghost" href="/nomads/">Nomads</a>
+          <a class="btn btn--ghost" href="/leistungen/">Leistungen</a>
+          <a class="btn btn--ghost" href="/kontakt/">Kontakt</a>
+        </div>
       </div>
+      <p class="nf-404" aria-hidden="true"><span data-game-target>4</span><span data-game-target>0</span><span data-game-target>4</span></p>
     </div>
+
+    <div class="game" data-game-ui>
+      <div class="game-bar">
+        <p class="game-status" data-game-status aria-live="polite">Zieh den Reifen zurück und lass los. Triff die 404.</p>
+        <button class="btn btn--ghost game-reset" type="button" data-game-reset hidden>Nochmal</button>
+      </div>
+      {Array.from({ length: 9 }).map(() => <span class="game-dot" data-game-dot></span>)}
+      <span class="game-band" data-game-band></span>
+      <span class="game-post"></span>
+      <button class="tire" type="button" data-game-tire aria-label="Reifen abschießen: mit den Pfeiltasten zielen, mit Leertaste oder Enter schießen">
+        <svg viewBox="0 0 56 56" aria-hidden="true">
+          <circle cx="28" cy="28" r="24" fill="#161614" stroke="#fafaf7" stroke-width="3" />
+          <circle cx="28" cy="28" r="24" fill="none" stroke="#fafaf7" stroke-width="5" stroke-dasharray="3 6.42" opacity=".55" />
+          <circle cx="28" cy="28" r="12" fill="#b08d57" />
+          <circle cx="28" cy="28" r="3.5" fill="#161614" />
+          <g fill="#161614"><circle cx="28" cy="20.5" r="1.6" /><circle cx="35.1" cy="25.7" r="1.6" /><circle cx="32.4" cy="34.1" r="1.6" /><circle cx="23.6" cy="34.1" r="1.6" /><circle cx="20.9" cy="25.7" r="1.6" /></g>
+        </svg>
+      </button>
+    </div>
+    <div class="nf-ground"></div>
   </section>
 </Base>
 
 <style>
-  .nf { background: var(--ink); color: #fff; min-height: 100svh; display: flex; align-items: center; padding: 140px 0 80px; }
+  .nf { position: relative; overflow: hidden; background: var(--ink); color: #fff; min-height: 100svh; display: flex; align-items: center; padding: 140px 0 220px; }
+  .nf-grid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; }
   .nf .eyebrow { color: var(--accent); margin-bottom: 20px; }
-  .nf h1 { font-size: clamp(46px, 9vw, 140px); margin-bottom: 28px; }
-  .nf p { max-width: 44ch; color: rgba(255,255,255,.8); margin-bottom: 28px; }
-  .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .nf h1 { font-size: clamp(40px, 5.4vw, 84px); margin-bottom: 24px; }
+  .nf-copy p { max-width: 44ch; color: rgba(255,255,255,.8); margin-bottom: 28px; }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 3; }
+  .nf-404 { margin: 0; display: flex; gap: .02em; font: 800 clamp(120px, 23vw, 380px)/.85 var(--font-display); letter-spacing: -0.05em; color: var(--accent); user-select: none; }
+  .nf-404 span { display: inline-block; transition: transform 1s cubic-bezier(.3,.1,.6,1), opacity 1s; }
+  .nf-ground { position: absolute; left: 0; right: 0; bottom: 96px; border-top: 1.5px dashed rgba(255,255,255,.25); }
+
+  .game { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .game-bar { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 36px; display: flex; align-items: center; gap: 16px; min-height: 44px; }
+  .game-status { margin: 0; font-size: 15px; color: rgba(255,255,255,.7); }
+  .game-reset { pointer-events: auto; padding: 8px 18px; min-height: 0; }
+  .game-reset[hidden] { display: none; }
+  .tire { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; pointer-events: auto; touch-action: none; will-change: transform; }
+  .tire:active { cursor: grabbing; }
+  .tire:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .tire svg { display: block; width: 100%; height: 100%; }
+  .game-post { position: absolute; left: var(--hx, 0); top: var(--hy, 0); width: 3px; height: var(--post, 60px); margin-left: -1.5px; background: rgba(255,255,255,.35); border-radius: 2px; }
+  .game-band { position: absolute; left: var(--hx, 0); top: var(--hy, 0); height: 2px; width: 0; background: var(--accent); transform-origin: 0 50%; }
+  .game-dot { position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(255,255,255,.55); opacity: 0; }
+
+  @media (max-width: 860px) {
+    .nf { padding: 110px 0 300px; align-items: flex-start; }
+    .nf-grid { grid-template-columns: 1fr; gap: 28px; }
+    .nf-404 { font-size: clamp(96px, 30vw, 200px); justify-content: flex-end; }
+    .nf-ground { bottom: 150px; }
+    .game-bar { bottom: 92px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .game, .nf-ground { display: none; }
+  }
 </style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-game]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (stage && !reduce) {
+    const tire = stage.querySelector<HTMLElement>('[data-game-tire]')!;
+    const band = stage.querySelector<HTMLElement>('[data-game-band]')!;
+    const ui = stage.querySelector<HTMLElement>('[data-game-ui]')!;
+    const status = stage.querySelector<HTMLElement>('[data-game-status]')!;
+    const reset = stage.querySelector<HTMLButtonElement>('[data-game-reset]')!;
+    const ground = stage.querySelector<HTMLElement>('.nf-ground')!;
+    const dots = [...stage.querySelectorAll<HTMLElement>('[data-game-dot]')];
+    const targets = [...stage.querySelectorAll<HTMLElement>('[data-game-target]')];
+
+    const R = 28, G = 1900, MAX_PULL = 130;
+    let home = { x: 0, y: 0 }, groundY = 0, vmax = 0;
+    let pos = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, rot = 0;
+    let flying = false, dragging = false, hits = 0, shots = 0, raf = 0, last = 0;
+    // Zielen per Tastatur: Winkel in Grad über der Waagerechten, Kraft von 0 bis 1
+    let aim = { angle: 50, power: 0.75 };
+    let boxes: { el: HTMLElement; l: number; t: number; r: number; b: number }[] = [];
+
+    const place = () => { tire.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${rot}deg)`; };
+    const measure = () => {
+      const s = stage.getBoundingClientRect();
+      groundY = ground.getBoundingClientRect().top - s.top;
+      const mobile = s.width <= 860;
+      home = { x: Math.max(70, s.width * (mobile ? 0.22 : 0.12)), y: groundY - (mobile ? 96 : 120) };
+      vmax = Math.min(2200, Math.sqrt(G * Math.max(s.width, s.height) * 1.25));
+      ui.style.setProperty('--hx', `${home.x}px`);
+      ui.style.setProperty('--hy', `${home.y}px`);
+      ui.style.setProperty('--post', `${groundY - home.y}px`);
+      if (!flying && !dragging) { pos = { ...home }; rot = 0; place(); }
+    };
+    const velocityFrom = (dx: number, dy: number) => {
+      // dx, dy: Zugrichtung. Geschossen wird in die Gegenrichtung.
+      const len = Math.hypot(dx, dy) || 1;
+      const p = Math.min(len, MAX_PULL) / MAX_PULL;
+      return { x: (-dx / len) * p * vmax, y: (-dy / len) * p * vmax };
+    };
+    const pullFromAim = () => {
+      const a = (aim.angle * Math.PI) / 180;
+      return { x: -Math.cos(a) * aim.power * MAX_PULL, y: Math.sin(a) * aim.power * MAX_PULL };
+    };
+    const preview = (pull: { x: number; y: number } | null) => {
+      if (!pull) { dots.forEach((d) => (d.style.opacity = '0')); band.style.width = '0'; return; }
+      const v = velocityFrom(pull.x, pull.y);
+      dots.forEach((d, i) => {
+        const t = (i + 1) * 0.085;
+        d.style.transform = `translate(${home.x + v.x * t}px, ${home.y + v.y * t + 0.5 * G * t * t}px)`;
+        d.style.opacity = String(0.7 - i * 0.07);
+      });
+      band.style.width = `${Math.hypot(pull.x, pull.y)}px`;
+      band.style.transform = `rotate(${Math.atan2(pull.y, pull.x)}rad)`;
+    };
+    const say = (t: string) => { status.textContent = t; };
+    const backHome = () => {
+      flying = false; cancelAnimationFrame(raf);
+      pos = { ...home }; rot = 0; place();
+      if (hits < targets.length && document.activeElement === tire) preview(pullFromAim());
+    };
+    const hit = (b: (typeof boxes)[number]) => {
+      hits++;
+      const dir = vel.x >= 0 ? 1 : -1;
+      b.el.style.transform = `translate(${dir * 160}px, 70vh) rotate(${dir * 70}deg)`;
+      b.el.style.opacity = '0';
+      b.el.dataset.hit = '';
+      boxes = boxes.filter((x) => x !== b);
+      vel.x *= 0.65; vel.y *= 0.65;
+      if (hits === targets.length) {
+        say(`Freie Bahn. Alle drei getroffen, mit ${shots} ${shots === 1 ? 'Schuss' : 'Schüssen'}.`);
+        reset.hidden = false;
+      } else say(`Treffer ${hits} von ${targets.length}.`);
+    };
+    const step = (now: number) => {
+      const dt = Math.min(0.032, (now - last) / 1000); last = now;
+      vel.y += G * dt; pos.x += vel.x * dt; pos.y += vel.y * dt; rot += vel.x * dt * 1.6;
+      for (const b of boxes) {
+        const cx = Math.max(b.l, Math.min(pos.x, b.r)), cy = Math.max(b.t, Math.min(pos.y, b.b));
+        if (Math.hypot(pos.x - cx, pos.y - cy) < R) { hit(b); break; }
+      }
+      if (pos.y > groundY - R && vel.y > 0) {
+        pos.y = groundY - R; vel.y *= -0.45; vel.x *= 0.7;
+        if (Math.abs(vel.y) < 140) { place(); flying = false; setTimeout(backHome, 500); return; }
+      }
+      place();
+      if (pos.x < -80 || pos.x > stage.clientWidth + 80) { setTimeout(backHome, 300); flying = false; return; }
+      raf = requestAnimationFrame(step);
+    };
+    const launch = (pull: { x: number; y: number }) => {
+      if (flying || Math.hypot(pull.x, pull.y) < 12) { backHome(); return; }
+      const s = stage.getBoundingClientRect();
+      boxes = targets.filter((t) => !('hit' in t.dataset)).map((el) => {
+        const r = el.getBoundingClientRect();
+        // Etwas kleiner als der Kasten, damit nur echte Treffer zählen
+        const ix = r.width * 0.12, iy = r.height * 0.14;
+        return { el, l: r.left - s.left + ix, t: r.top - s.top + iy, r: r.right - s.left - ix, b: r.bottom - s.top - iy };
+      });
+      vel = velocityFrom(pull.x, pull.y); pos = { ...home }; shots++;
+      preview(null); flying = true; last = performance.now(); raf = requestAnimationFrame(step);
+    };
+
+    // Maus und Finger
+    let start = { x: 0, y: 0 }, pull = { x: 0, y: 0 };
+    tire.addEventListener('pointerdown', (e) => {
+      if (flying) return;
+      dragging = true; tire.setPointerCapture(e.pointerId);
+      start = { x: e.clientX, y: e.clientY }; pull = { x: 0, y: 0 };
+    });
+    tire.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      let dx = e.clientX - start.x, dy = e.clientY - start.y;
+      const len = Math.hypot(dx, dy);
+      if (len > MAX_PULL) { dx *= MAX_PULL / len; dy *= MAX_PULL / len; }
+      pull = { x: dx, y: dy }; pos = { x: home.x + dx, y: home.y + dy }; place(); preview(pull);
+    });
+    const release = () => { if (!dragging) return; dragging = false; launch(pull); };
+    tire.addEventListener('pointerup', release);
+    tire.addEventListener('pointercancel', () => { dragging = false; preview(null); backHome(); });
+
+    // Tastatur
+    tire.addEventListener('focus', () => { if (!flying && !dragging && tire.matches(':focus-visible')) preview(pullFromAim()); });
+    tire.addEventListener('blur', () => { if (!flying && !dragging) preview(null); });
+    tire.addEventListener('keydown', (e) => {
+      if (flying) return;
+      const k = e.key;
+      if (k === 'ArrowUp') aim.angle = Math.min(85, aim.angle + 3);
+      else if (k === 'ArrowDown') aim.angle = Math.max(5, aim.angle - 3);
+      else if (k === 'ArrowRight') aim.power = Math.min(1, aim.power + 0.05);
+      else if (k === 'ArrowLeft') aim.power = Math.max(0.2, aim.power - 0.05);
+      else if (k === ' ' || k === 'Enter') { e.preventDefault(); launch(pullFromAim()); return; }
+      else return;
+      e.preventDefault(); preview(pullFromAim());
+    });
+
+    reset.addEventListener('click', () => {
+      hits = 0; shots = 0; reset.hidden = true;
+      targets.forEach((t) => { t.style.transform = ''; t.style.opacity = ''; delete t.dataset.hit; });
+      say('Zieh den Reifen zurück und lass los. Triff die 404.');
+      tire.focus({ preventScroll: true });
+    });
+
+    measure();
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
+  }
+</script>

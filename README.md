@@ -80,3 +80,14 @@ Webspace bei All-Inkl, nicht in der lokalen Vorschau.
 - Datenschutzerklärung und Impressum rechtlich prüfen lassen
 - Kontaktformular auf der Vorschau einmal testen (kommt die E-Mail an?)
 - Platzhalter durch Renderings und Fotos ersetzen
+
+## Effekte und Bausteine
+
+- **Rundgang** (`src/components/Rundgang.astro`, Inhalte in `src/data/rundgang.ts`): Bild mit Plus-Punkten und Karte zum Durchblättern, auf den Seiten von N°6 und N°7.
+- **Rechtstexte** (`src/components/TocLayout.astro`): Inhaltsverzeichnis „Auf dieser Seite“, entsteht automatisch aus den Überschriften. Genutzt für Impressum, Datenschutz und AGB.
+- **Zahlen** (`src/components/Zahlen.astro`, Attribut `data-odo`): Ziffern rollen beim ersten Sichtbarwerden hoch. Bitte nur Zahlen eintragen, die stimmen.
+- **Route** (`data-route`, Ablauf-Seite): gestrichelte Linie, die beim Scrollen sichtbar wird.
+- **Footer**: gleitet beim Scrollen herein und hellt sich auf.
+- **404-Seite**: kleines Spiel mit Reifen und Schleuder. Die Links zurück bleiben immer bedienbar.
+
+Alle Effekte laufen ohne fremde Skripte und sind abgeschaltet, wenn im System „Bewegung reduzieren“ eingestellt ist.

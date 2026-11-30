@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Zahlen from '../components/Zahlen.astro';
 import Arrow from '../components/Arrow.astro';
 import Media from '../components/Media.astro';
 import ModelCards from '../components/ModelCards.astro';
@@ -84,6 +85,14 @@ const faq = [
     <p class="eyebrow" data-reveal>Für Menschen, die unterwegs sein wollen</p>
     <p class="statement-text" data-words>In einem Van zählt jeder Zentimeter. Doch nicht jeder Zentimeter muss gefüllt werden. Manchmal entsteht Qualität durch Ruhe, klare Linien und Materialien, die sich gut anfühlen. So wird aus einem Fahrzeug ein Raum.</p>
   </section>
+
+  <!-- ZAHLEN: nur Werte, die feststehen. Weitere Kennzahlen folgen, sobald Levent sie nennt. -->
+  <Zahlen items={[
+    { value: '2', label: 'Serienmodelle, fertig geplant: N°6 und N°7' },
+    { value: '7 m', label: 'misst der N°7, der N°6 einen Meter weniger' },
+    { value: '4×4', label: 'Allradantrieb bei beiden Serienmodellen' },
+    { value: '100 %', label: 'geplant und gebaut in Braunschweig' },
+  ]} />
 
   <!-- KARTEN-STAPEL -->
   <section class="stack" aria-label="Was einen Nomad ausmacht">

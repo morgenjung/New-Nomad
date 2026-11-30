@@ -1,0 +1,77 @@
+---
+// Textseite mit mitlaufendem Inhaltsverzeichnis („Auf dieser Seite“).
+// Das Verzeichnis entsteht von selbst aus den Überschriften (h2, h3) im Inhalt.
+// Eine Überschrift mit data-toc-skip taucht nicht im Verzeichnis auf.
+interface Props { label?: string }
+const { label = 'Auf dieser Seite' } = Astro.props;
+---
+<div class="toc-layout" data-toc>
+  <aside class="toc-side" data-toc-side hidden>
+    <p class="toc-label">{label}</p>
+    <nav class="toc-list" data-toc-list aria-label="Inhalt dieser Seite"></nav>
+  </aside>
+  <div class="toc-content prose" data-toc-content>
+    <slot />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-toc]').forEach((wrap) => {
+    const side = wrap.querySelector<HTMLElement>('[data-toc-side]')!;
+    const list = wrap.querySelector<HTMLElement>('[data-toc-list]')!;
+    const content = wrap.querySelector<HTMLElement>('[data-toc-content]')!;
+    const heads = [...content.querySelectorAll<HTMLElement>('h2, h3')].filter((h) => !h.hasAttribute('data-toc-skip'));
+    if (heads.length < 2) return;
+
+    const used = new Set<string>();
+    const slug = (text: string) => {
+      const base = text.toLowerCase()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'abschnitt';
+      let id = base, n = 2;
+      while (used.has(id) || document.getElementById(id)) id = `${base}-${n++}`;
+      used.add(id);
+      return id;
+    };
+
+    const links = heads.map((h) => {
+      if (!h.id) h.id = slug(h.textContent || '');
+      const a = document.createElement('a');
+      a.className = 'toc-link';
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent;
+      if (h.tagName === 'H3') a.dataset.depth = '3';
+      list.append(a);
+      return a;
+    });
+    side.hidden = false;
+
+    // Aktive Überschrift: die letzte, die oben am Rand vorbeigezogen ist
+    const offset = 130;
+    let active = -1;
+    const update = () => {
+      let i = 0;
+      heads.forEach((h, n) => { if (h.getBoundingClientRect().top <= offset) i = n; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = Math.max(i, active);
+      if (i === active) return;
+      active = i;
+      links.forEach((a, n) => {
+        if (n === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      // Im Verzeichnis mitscrollen, falls es länger als der Bildschirm ist
+      const a = links[i];
+      if (list.scrollHeight > list.clientHeight) list.scrollTo({ top: a.offsetTop - list.clientHeight / 2, behavior: 'smooth' });
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    // Ohne weiches Scrollen der Seite (z. B. bei reduzierter Bewegung) springt der Browser von selbst.
+    links.forEach((a, n) => a.addEventListener('click', () => { active = n; links.forEach((l, m) => (m === n ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'))); }));
+  });
+</script>

@@ -1,0 +1,206 @@
+---
+// Allgemeine Geschäftsbedingungen, inhaltlich unverändert von der bisherigen Webseite übernommen.
+// Jeder Eintrag ist ein Absatz. Ein Eintrag mit `list` hängt Aufzählungspunkte an, `nach` steht dahinter.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TocLayout from '../components/TocLayout.astro';
+import { business } from '../site';
+
+const crumbs = [{ label: 'AGB' }];
+type Klausel = string | { text: string; list: string[]; nach?: string };
+const paragrafen: { h: string; k: Klausel[] }[] = [
+  {
+    h: 'Geltungsbereich und Begriffe',
+    k: [
+      'Diese Allgemeinen Geschäftsbedingungen („AGB“) gelten für alle Verträge zwischen New Nomad, Inhaber Levent Demir, Rischbleek 6, 38126 Braunschweig („wir“ oder „uns“), und unseren Auftraggebern. Sie gelten in der bei Vertragsschluss gültigen Fassung.',
+      'Auftraggeber sind Verbraucher und Unternehmer. Verbraucher ist jede natürliche Person, die einen Vertrag zu Zwecken schließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können (§ 13 BGB). Unternehmer ist eine natürliche oder juristische Person oder rechtsfähige Personengesellschaft, die bei Vertragsschluss in Ausübung ihrer gewerblichen oder selbständigen beruflichen Tätigkeit handelt (§ 14 BGB).',
+      'Abweichende, entgegenstehende oder ergänzende Geschäftsbedingungen des Auftraggebers werden nur Vertragsbestandteil, wenn wir ihrer Geltung ausdrücklich in Textform zustimmen.',
+      'Individuelle Vereinbarungen mit dem Auftraggeber haben Vorrang vor diesen AGB (§ 305b BGB).',
+    ],
+  },
+  {
+    h: 'Vertragsgegenstand',
+    k: [
+      'Wir bauen Fahrzeuge im Auftrag unserer Auftraggeber aus, insbesondere zu Campern und Wohnmobilen. Art und Umfang der Leistung ergeben sich aus unserem Angebot und der Auftragsbestätigung. Diese Leistungen sind Werkverträge im Sinne der §§ 631 ff. BGB.',
+      'Soweit wir zusätzlich ein von uns ausgebautes Fahrzeug verkaufen, gelten für diesen Verkauf die kaufrechtlichen Regelungen dieser AGB.',
+      'Maß- und Gewichtsangaben sowie Farben sind nur verbindlich, wenn sie ausdrücklich als verbindlich vereinbart sind. Bei Holz, Leder und anderen Naturmaterialien sind natürliche Unterschiede in Maserung, Farbe und Oberfläche materialtypisch und kein Mangel. Gleiches gilt für natürliche Alterung von Materialien, etwa leichtes Vergilben oder Verblassen durch Licht.',
+      'Ein Ausbau ist ein erheblicher Eingriff in das Fahrzeug. Er wird nach den anerkannten Regeln der Technik durchgeführt. Leichte, materialtypische Veränderungen am äußeren Erscheinungsbild, etwa geringe Wellungen an Befestigungspunkten der Karosserie, können auftreten. Sie beeinträchtigen weder Funktion noch Sicherheit. Der Auftraggeber wird vor Vertragsschluss darauf hingewiesen; die gesetzlichen Mängelrechte bleiben unberührt.',
+      'Sichtflächen des Ausbaus werden bei der Abnahme aus einem Abstand von etwa 1 Meter bei diffusem Tageslicht oder normaler Raumbeleuchtung und ohne Streiflicht beurteilt. Unregelmäßigkeiten wie feine Kratzer, kleine Kantenunebenheiten oder geringe Farbabweichungen, die dabei nicht erkennbar sind, sind kein Mangel. Verdeckte Flächen, etwa Rückwände oder Innenseiten von Staukästen, werden nur auf Funktion und ordnungsgemäße Verarbeitung geprüft. Die gesetzlichen Mängelrechte für erkennbare Mängel bleiben unberührt.',
+      'Wir dürfen zur Vertragserfüllung qualifizierte Subunternehmer einsetzen. Für deren Leistungen haften wir gegenüber dem Auftraggeber wie für eigene Leistungen.',
+      'Wir dürfen mit dem Fahrzeug die für den Auftrag nötigen Probe- und Überführungsfahrten durchführen, etwa zu Prüfstellen, Lackierereien oder Subunternehmern.',
+    ],
+  },
+  {
+    h: 'Vertragsschluss und Änderungen',
+    k: [
+      'Unsere Angebote sind 14 Tage ab Angebotsdatum gültig, sofern nichts anderes angegeben ist. Der Vertrag kommt zustande, wenn der Auftraggeber das Angebot annimmt und wir den Auftrag in Textform bestätigen.',
+      'Stellt der Auftraggeber sein eigenes Fahrzeug, besichtigen wir es vor dem verbindlichen Vertragsschluss. Ergeben sich bei der Besichtigung Umstände, die den Ausbau wesentlich erschweren oder verteuern, erstellen wir ein angepasstes Angebot. Zeigen sich erst während des Ausbaus verdeckte Schäden am Fahrzeug, etwa Rost oder beschädigte Leitungen, stimmen wir nötige Zusatzarbeiten und deren Kosten vorher mit dem Auftraggeber ab.',
+      'Kostenvoranschläge sind unverbindlich. Zeigt sich, dass ein Kostenvoranschlag um mehr als 5 % überschritten wird, informieren wir den Auftraggeber unverzüglich, bevor wir weiterarbeiten (§ 649 BGB).',
+      'Änderungs- und Zusatzwünsche nach Vertragsschluss vereinbaren wir in Textform. Mehrkosten und Auswirkungen auf den Fertigstellungstermin teilen wir dem Auftraggeber vorher mit.',
+      'Die Vertragssprache ist Deutsch.',
+    ],
+  },
+  {
+    h: 'Pflichten des Auftraggebers, Fahrzeugzustand und Zulassung',
+    k: [
+      {
+        text: 'Der Auftraggeber übergibt das Fahrzeug zum vereinbarten Termin in folgendem Zustand:',
+        list: [
+          'mit allen Schlüsseln und der Zulassungsbescheinigung Teil I',
+          'gereinigt und ohne persönliche Gegenstände',
+          'verkehrssicher, zugelassen und für die Dauer des Ausbaus mindestens teilkaskoversichert',
+        ],
+        nach: 'Ihm bekannte Schäden, Mängel und Besonderheiten des Fahrzeugs teilt er vorher mit.',
+      },
+      'Bei Übergabe dokumentieren wir den Zustand des Fahrzeugs gemeinsam mit dem Auftraggeber in einem Übergabeprotokoll mit Fotos. Für Schäden und Mängel, die bereits vor dem Ausbau bestanden und nicht durch unsere Arbeiten verursacht wurden, sind wir nicht verantwortlich.',
+      'Stellt der Auftraggeber selbst Material oder Bauteile bei, ist er für deren Eignung und Mangelfreiheit verantwortlich. Erkennbare Bedenken teilen wir ihm mit. Für Mängel, die allein auf beigestelltes Material zurückgehen, haften wir nicht.',
+      'Der Ausbau erhöht das Fahrzeuggewicht. Wir weisen den Auftraggeber auf das voraussichtliche Leergewicht und die verbleibende Zuladung hin. Für die Einhaltung des zulässigen Gesamtgewichts im späteren Betrieb ist der Auftraggeber verantwortlich.',
+      'Eine erforderliche Abnahme durch eine Prüforganisation (z. B. TÜV, DEKRA) und die Eintragung in die Fahrzeugpapiere oder eine Umschreibung zum Wohnmobil sind nur geschuldet, wenn dies ausdrücklich vereinbart ist. Wir stellen die dafür nötigen Unterlagen und Nachweise über die von uns ausgeführten Arbeiten bereit. Prüfgebühren trägt der Auftraggeber, falls im Angebot nicht inkludiert ist.',
+      'Sofern nichts anderes vereinbart ist, bauen wir das Fahrzeug als Reisemobil aus. Eine Umschreibung zum Wohnmobil ist damit nicht automatisch möglich und nur geschuldet, wenn sie ausdrücklich vereinbart ist.',
+      'Je nach Umfang des Ausbaus und der Anbauteile kann eine Auflastung auf ein zulässiges Gesamtgewicht von mehr als 3,5 Tonnen nötig werden. Wir weisen den Auftraggeber auf die Folgen hin, insbesondere für die erforderliche Führerscheinklasse, Geschwindigkeitsbegrenzungen und Maut. Ein zulässiges Gesamtgewicht von höchstens 3,5 Tonnen ist nur geschuldet, wenn es ausdrücklich zugesichert wurde.',
+    ],
+  },
+  {
+    h: 'Preise und Zahlung',
+    k: [
+      'Preise gegenüber Verbrauchern sind Endpreise einschließlich der gesetzlichen Umsatzsteuer. Preise gegenüber Unternehmern verstehen sich zuzüglich der gesetzlichen Umsatzsteuer.',
+      {
+        text: 'Bei einem Auftragswert über 5.000 Euro gilt folgender Zahlungsplan:',
+        list: [
+          '50 % Anzahlung bei Auftragserteilung, fällig vor Beginn der Arbeiten, insbesondere für die Beschaffung von Material',
+          '25 % nach Abschluss der Rohinstallation [z. B. Dämmung, Elektrik, Möbelkorpus], gegen Zwischenrechnung',
+          '25 % bei Fertigstellung, fällig vor bzw. bei Abholung des Fahrzeugs',
+        ],
+      },
+      'Bei einem Auftragswert bis 5.000 Euro ist der Preis bei Fertigstellung fällig, sofern nichts anderes vereinbart ist.',
+      'Rechnungen sind innerhalb von 7 Tagen nach Zugang ohne Abzug zu zahlen. Zahlung erfolgt ausschließlich per Überweisung auf unser Geschäftskonto.',
+      'Liegt der vereinbarte Fertigstellungstermin mehr als vier Monate nach Vertragsschluss und steigen danach die Preise für Material bei unseren Lieferanten erheblich, können wir den Preis für das noch nicht beschaffte Material entsprechend anpassen. Die Erhöhung beträgt höchstens 5 % des vereinbarten Gesamtpreises. Wir weisen die Kostensteigerung auf Verlangen nach. Kostensenkungen geben wir in gleicher Weise weiter.',
+      'Der Kunde kann nur mit Forderungen aufrechnen, die unbestritten oder rechtskräftig festgestellt sind oder die mit unserer Forderung in einem Gegenseitigkeitsverhältnis stehen, insbesondere Ansprüche wegen Mängeln.',
+      'Bei Zahlungsverzug gelten die gesetzlichen Verzugszinsen und -regelungen.',
+      'Wird nach Vertragsschluss erkennbar, dass unser Zahlungsanspruch durch mangelnde Leistungsfähigkeit des Kunden gefährdet ist, können wir die weitere Leistung verweigern, bis der Kunde zahlt oder Sicherheit leistet (§ 321 BGB).',
+    ],
+  },
+  {
+    h: 'Fertigstellung, Abnahme und Abholung',
+    k: [
+      'Fertigstellungstermine sind verbindlich, wenn sie ausdrücklich als verbindlich vereinbart sind. Andernfalls nennen wir einen voraussichtlichen Termin und informieren den Kunden unverzüglich über absehbare Verzögerungen. Die Ausbauzeit beginnt nicht vor Eingang der Anzahlung und, soweit vereinbart, der Übergabe des Fahrzeugs. Verspätet eingehende Abschlagszahlungen verschieben den Fertigstellungstermin entsprechend.',
+      'Verzögerungen durch Umstände, die wir nicht zu vertreten haben, verlängern die Frist angemessen. Dazu zählen insbesondere Lieferengpässe unserer Lieferanten trotz rechtzeitiger Bestellung, höhere Gewalt, verspätete Mitwirkung des Kunden und vom Kunden gewünschte Änderungen. Gesetzliche Rechte des Kunden bei Verzug bleiben unberührt. Ist ein von uns nicht zu vertretendes Hindernis auf absehbare Zeit nicht zu beseitigen, können beide Seiten vom Vertrag zurücktreten; bereits erhaltene Zahlungen erstatten wir abzüglich der Vergütung für bereits erbrachte, für den Kunden verwertbare Leistungen.',
+      'Wir teilen dem Kunden die Fertigstellung in Textform mit. Der Kunde nimmt das Fahrzeug bei der Abholung nach gemeinsamer Besichtigung ab. Wegen unwesentlicher Mängel darf die Abnahme nicht verweigert werden; festgestellte Mängel werden im Abnahmeprotokoll festgehalten.',
+      'Das Werk gilt auch als abgenommen, wenn wir dem Kunden nach Fertigstellung eine angemessene Frist zur Abnahme gesetzt haben und er die Abnahme nicht innerhalb dieser Frist unter Angabe mindestens eines Mangels verweigert hat. Ist der Kunde Verbraucher, gilt dies nur, wenn wir ihn zusammen mit der Aufforderung zur Abnahme in Textform auf diese Folgen hingewiesen haben (§ 640 Abs. 2 BGB).',
+      'Der Kunde holt das fertiggestellte Fahrzeug innerhalb von 7 Kalendertagen nach Zugang der Fertigstellungsmitteilung ab. Danach berechnen wir Standgebühren von 7,50 Euro je Kalendertag einschließlich Umsatzsteuer. Dem Kunden bleibt der Nachweis gestattet, dass uns kein oder ein wesentlich geringerer Schaden entstanden ist. Ab dem achten Tag haften wir für das abgestellte Fahrzeug nur bei Vorsatz und grober Fahrlässigkeit.',
+      'Das Fahrzeug wird nur gegen vollständige Zahlung der fälligen Vergütung herausgegeben, sofern nichts anderes vereinbart ist.',
+      'Die Gefahr geht mit der Abnahme auf den Kunden über. Gerät der Kunde mit der Abnahme oder Abholung in Verzug, geht die Gefahr mit Beginn des Verzugs auf ihn über (§ 644 BGB).',
+    ],
+  },
+  {
+    h: 'Eigentumsvorbehalt und Pfandrecht',
+    k: [
+      'Eingebaute Teile und gelieferte Waren bleiben bis zur vollständigen Bezahlung unser Eigentum, soweit sie nicht durch den Einbau wesentlicher Bestandteil des Fahrzeugs geworden sind. Ein von uns verkauftes Fahrzeug bleibt bis zur vollständigen Zahlung des Kaufpreises unser Eigentum. Gegenüber Unternehmern gilt der Eigentumsvorbehalt bis zur Begleichung aller Forderungen aus der laufenden Geschäftsbeziehung.',
+      'Wegen unserer Forderungen aus dem Auftrag steht uns ein Pfandrecht an dem Fahrzeug des Kunden zu, solange es sich aufgrund des Auftrags in unserem Besitz befindet (§ 647 BGB).',
+      'Wegen Forderungen aus früheren Arbeiten am selben Fahrzeug können wir das vertragliche Pfandrecht ebenfalls geltend machen, soweit sie mit dem Fahrzeug in Zusammenhang stehen. Für sonstige Forderungen aus der Geschäftsbeziehung gilt es nur, soweit diese unbestritten oder rechtskräftig festgestellt sind und das Fahrzeug dem Kunden gehört.',
+    ],
+  },
+  {
+    h: 'Mängelrechte',
+    k: [
+      'Es gelten die gesetzlichen Mängelrechte, soweit nachfolgend nichts anderes bestimmt ist.',
+      'Bei Ausbauarbeiten (Werkvertrag) verjähren Mängelansprüche von Verbrauchern in zwei Jahren ab Abnahme. Bei Unternehmern beträgt die Frist ein Jahr ab Abnahme.',
+      'Beim Verkauf eines neu ausgebauten Fahrzeugs verjähren Mängelansprüche von Verbrauchern in zwei Jahren ab Übergabe. Bei gebrauchten Basisfahrzeugen kann mit Verbrauchern eine Frist von einem Jahr nur durch eine gesonderte, ausdrücklich getroffene Vereinbarung im Kaufvertrag festgelegt werden (§ 476 Abs. 2 BGB). Gegenüber Unternehmern beträgt die Frist ein Jahr; der Verkauf gebrauchter Fahrzeuge an Unternehmer erfolgt unter Ausschluss der Mängelhaftung, soweit nicht anders vereinbart.',
+      'Die verkürzten Fristen und der Ausschluss nach 8.2 und 8.3 gelten nicht für Schadensersatzansprüche nach § 9.2, bei arglistig verschwiegenen Mängeln und soweit wir eine Garantie übernommen haben.',
+      'Bei Mängeln an Ausbauarbeiten leisten wir zunächst nach unserer Wahl Nacherfüllung durch Beseitigung des Mangels oder Neuherstellung (§ 635 BGB). Beim Kauf richtet sich die Wahl nach § 439 BGB; gegenüber Verbrauchern wählt der Käufer.',
+      'Schlägt die Nacherfüllung fehl, ist sie unzumutbar oder verweigern wir sie, kann der Kunde nach den gesetzlichen Vorschriften vom Vertrag zurücktreten, die Vergütung mindern, bei Werkleistungen den Mangel selbst beseitigen und Ersatz der erforderlichen Aufwendungen verlangen sowie Schadensersatz nach § 9 verlangen. Die Nachbesserung gilt in der Regel nach dem zweiten erfolglosen Versuch als fehlgeschlagen.',
+      'Die Nacherfüllung erfolgt in unserer Werkstatt. Ist das Fahrzeug wegen eines Mangels nicht fahrbereit, informiert der Kunde uns, und wir stimmen das weitere Vorgehen mit ihm ab. Die zur Nacherfüllung erforderlichen Aufwendungen tragen wir nach den gesetzlichen Vorschriften.',
+      'Ersetzte Teile gehen in unser Eigentum über.',
+      'Kein Mangel sind Schäden durch natürlichen Verschleiß, unsachgemäße Nutzung, Überladung, fehlende Wartung oder Eingriffe Dritter, die der Kunde ohne unsere Zustimmung vornehmen ließ, soweit sie den Mangel verursacht haben.',
+      'Wegen eines unerheblichen Mangels kann der Kunde die Abnahme nicht verweigern (§ 640 Abs. 1 Satz 2 BGB) und nicht vom Vertrag zurücktreten (§ 323 Abs. 5 Satz 2 BGB). Seine übrigen Mängelrechte, insbesondere Nacherfüllung und Minderung, bleiben unberührt.',
+      'Ist der Kunde Unternehmer, muss er offensichtliche Mängel innerhalb von zwei Wochen nach Abnahme oder Übergabe in Textform anzeigen. Andernfalls sind Ansprüche wegen dieser Mängel ausgeschlossen, außer wir haben den Mangel arglistig verschwiegen.',
+    ],
+  },
+  {
+    h: 'Haftung',
+    k: [
+      'Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz, bei arglistig verschwiegenen Mängeln und soweit wir eine Garantie übernommen haben.',
+      'Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten haften wir nur für den vorhersehbaren, vertragstypischen Schaden. Wesentliche Vertragspflichten sind Pflichten, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags erst ermöglicht und auf deren Einhaltung der Kunde regelmäßig vertrauen darf.',
+      'Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.',
+      'Diese Regelungen gelten auch zugunsten unserer Erfüllungsgehilfen und Subunternehmer.',
+      'Für Gegenstände, die der Kunde im Fahrzeug zurückgelassen hat, haften wir nur nach 9.1 bis 9.3. Der Kunde soll Wertgegenstände vor der Übergabe entfernen.',
+    ],
+  },
+  {
+    h: 'Kündigung und Stornierung',
+    k: [
+      'Der Kunde kann einen Ausbauauftrag bis zur Fertigstellung jederzeit kündigen (§ 648 BGB). Die Kündigung bedarf der Textform. Wir können dann die vereinbarte Vergütung verlangen, abzüglich ersparter Aufwendungen und anderweitigen Erwerbs.',
+      {
+        text: 'Kündigt der Kunde vor Beginn der Arbeiten, können wir statt der Abrechnung nach 10.1 eine Pauschale verlangen. Sie bemisst sich am Gesamtpreis laut Auftragsbestätigung oder, falls später angepasst, laut der zuletzt übermittelten Kostenkalkulation:',
+        list: [
+          'Kündigung mehr als 8 Wochen vor dem vereinbarten Arbeitsbeginn: 10 %',
+          'Kündigung ab 8 Wochen vor dem vereinbarten Arbeitsbeginn: 15 %',
+        ],
+        nach: 'Haben wir auf Wunsch des Kunden bereits Material beschafft, das speziell für den Auftrag angefertigt wurde oder nicht zurückgegeben werden kann, berechnen wir dessen Kosten zusätzlich. Das Material erhält in diesem Fall der Kunde.',
+      },
+      'Kündigt der Kunde nach Beginn der Arbeiten, rechnen wir nach 10.1 ab: die bis dahin erbrachten Leistungen, das beschaffte Material und für den noch nicht erbrachten Teil der Leistung 5 % der darauf entfallenden Vergütung (§ 648 Satz 3 BGB), sofern wir keinen höheren Anspruch nachweisen.',
+      'Dem Kunden bleibt ausdrücklich der Nachweis gestattet, dass uns keine oder eine wesentlich niedrigere Vergütung als die Pauschale zusteht. Uns bleibt der Nachweis einer höheren Vergütung nach 10.1 offen. Geleistete Anzahlungen werden verrechnet.',
+      'Beide Seiten können den Vertrag aus wichtigem Grund kündigen (§ 648a BGB). In diesem Fall steht uns die Vergütung für die bis zur Kündigung erbrachten Leistungen zu. Ansprüche auf Schadensersatz bleiben unberührt.',
+    ],
+  },
+  {
+    h: 'Widerrufsrecht für Verbraucher',
+    k: [
+      'Schließt ein Verbraucher den Vertrag in unseren Geschäftsräumen, besteht kein gesetzliches Widerrufsrecht.',
+      'Schließt ein Verbraucher den Vertrag ausschließlich per E-Mail, Telefon oder auf anderem Fernkommunikationsweg oder außerhalb unserer Geschäftsräume, steht ihm ein gesetzliches Widerrufsrecht von 14 Tagen zu. Einzelheiten ergeben sich aus der gesonderten Widerrufsbelehrung mit Muster-Widerrufsformular, die wir ihm vor Vertragsschluss aushändigen.',
+      'Der Widerruf ist an New Nomad, Rischbleek 6, 38126 Braunschweig, E-Mail: hey@newnomad.de, zu richten.',
+      'Verlangt der Verbraucher ausdrücklich, dass wir mit dem Ausbau vor Ablauf der Widerrufsfrist beginnen, schuldet er bei einem Widerruf Wertersatz für die bis dahin erbrachten Leistungen (§ 357a Abs. 2 BGB). Das Widerrufsrecht erlischt, wenn wir die Leistung vollständig erbracht haben und der Verbraucher dem vorzeitigen Beginn zugestimmt und seine Kenntnis vom Erlöschen bestätigt hat.',
+      'Beim Kauf von Waren, die nach Kundenspezifikation angefertigt oder eindeutig auf die persönlichen Bedürfnisse des Verbrauchers zugeschnitten sind, besteht kein Widerrufsrecht (§ 312g Abs. 2 Nr. 1 BGB).',
+    ],
+  },
+  {
+    h: 'Datenschutz, Streitbeilegung und Schlussbestimmungen',
+    k: [
+      'Wir verarbeiten personenbezogene Daten unserer Kunden nur, soweit dies zur Durchführung des Vertrags erforderlich ist. Daten geben wir nur an Dritte weiter, soweit dies zur Vertragserfüllung nötig ist, etwa an beauftragte Subunternehmer oder Prüforganisationen. Einzelheiten enthält unsere Datenschutzerklärung auf www.newnomad.de.',
+      'Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.',
+      'Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Gegenüber Verbrauchern gilt diese Rechtswahl nur, soweit ihnen dadurch nicht der Schutz zwingender Vorschriften des Staates ihres gewöhnlichen Aufenthalts entzogen wird.',
+      'Ist der Kunde Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist Gerichtsstand für alle Streitigkeiten aus dem Vertrag Braunschweig.',
+      'Änderungen dieser AGB gelten nur für Verträge, die nach der Änderung geschlossen werden.',
+      'Sollten einzelne Bestimmungen unwirksam sein, bleibt der Vertrag im Übrigen wirksam. An die Stelle der unwirksamen Bestimmung treten die gesetzlichen Vorschriften (§ 306 BGB).',
+      'Der Kunde darf Ansprüche gegen uns nur mit unserer Zustimmung abtreten. Wir stimmen zu, wenn der Kunde ein berechtigtes Interesse nachweist. § 354a HGB bleibt unberührt.',
+    ],
+  },
+];
+---
+<Base title="Allgemeine Geschäftsbedingungen (AGB) | New Nomad" description="Die Allgemeinen Geschäftsbedingungen von New Nomad für den Ausbau und Verkauf von Fahrzeugen: Vertrag, Preise, Zahlung, Abnahme, Mängelrechte und Widerruf." crumbs={crumbs}>
+  <PageHero eyebrow="Rechtliches" title="Allgemeine Geschäfts­bedingungen" crumbs={crumbs} />
+  <TocLayout>
+    <p>
+      {business.name}<br />
+      Inhaber: {business.owner}<br />
+      {business.street}, {business.zip} {business.city}<br />
+      Telefon: {business.phoneDisplay} · E-Mail: <a href={`mailto:${business.email}`}>{business.email}</a><br />
+      Web: www.newnomad.de<br />
+      USt-IdNr.: {business.vatId}
+    </p>
+    {paragrafen.map((par, i) => (
+      <section>
+        <h2 id={`paragraf-${i + 1}`}>§ {i + 1} {par.h}</h2>
+        {par.k.map((k, j) => (
+          <div class="clause">
+            <span>{i + 1}.{j + 1}</span>
+            <div>
+              {typeof k === 'string' ? <p>{k}</p> : (
+                <>
+                  <p>{k.text}</p>
+                  <ul>{k.list.map((li) => <li>{li}</li>)}</ul>
+                  {k.nach && <p>{k.nach}</p>}
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
+    <p class="stand">Stand: 11/2026</p>
+  </TocLayout>
+</Base>
+
+<style>
+  .stand { margin-top: 48px; font-weight: 600; }
+</style>

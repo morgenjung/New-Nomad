@@ -3,7 +3,8 @@ import { business } from '../site';
 import { nomadLinks, leistungLinks } from '../nav';
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
 ---
-<footer class="site-footer">
+<footer class="site-footer" data-footer>
+  <div class="footer-inner" data-footer-inner>
   <div class="wrap grid">
     <div class="about">
       <p class="logo">NEW NOMAD</p>
@@ -42,23 +43,35 @@ const tel = `tel:${business.phone.replace(/\s/g, '')}`;
   </div>
   <div class="wrap bottom">
     <span>© {new Date().getFullYear()} {business.name} · {business.city}</span>
-    <span class="legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+    <span class="legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/agb/">AGB</a></span>
   </div>
+  <svg class="wordmark" viewBox="0 0 1000 150" aria-hidden="true"><text x="0" y="132" textLength="1000" lengthAdjust="spacingAndGlyphs">NEW NOMAD</text></svg>
+  </div>
+  <div class="footer-shade" data-footer-shade></div>
 </footer>
 
 <style>
-  .site-footer { background: var(--night); color: #e9e7e1; padding: 80px 0 32px; }
+  /* Der Footer gleitet beim Scrollen von oben herein und hellt sich auf (siehe scripts/motion.ts). */
+  .site-footer { position: relative; overflow: clip; background: var(--night); color: #e9e7e1; }
+  .footer-inner { padding: clamp(72px, 9vw, 130px) 0 0; }
+  .footer-shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
   .grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.1fr; gap: 40px; }
   .logo { font: 800 28px/1 var(--font-display); letter-spacing: -0.02em; color: #fff; }
   .muted { color: rgba(233,231,225,.6); max-width: 34ch; }
-  .head { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(233,231,225,.5); margin-bottom: 12px; }
+  .head { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(233,231,225,.5); margin-bottom: 14px; }
   address { font-style: normal; line-height: 1.8; margin-top: 20px; }
-  ul { list-style: none; margin: 0; padding: 0; line-height: 2; }
-  a { text-decoration: none; display: inline-block; padding: 2px 0; }
-  a:hover { color: var(--accent); }
+  ul { list-style: none; margin: 0; padding: 0; line-height: 2; font-size: 18px; }
+  a { text-decoration: none; display: inline-block; padding: 2px 0; position: relative; }
+  a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+  a:hover::after, a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+  a:hover { color: #fff; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-  .bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; color: rgba(233,231,225,.5); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .bottom { margin-top: clamp(56px, 7vw, 96px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; color: rgba(233,231,225,.5); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   .legal { display: flex; gap: 24px; }
+  .wordmark { display: block; width: calc(100% - 2 * var(--gutter)); margin: clamp(28px, 4vw, 56px) auto 0; overflow: visible; }
+  .wordmark text { font: 800 170px/1 var(--font-display); letter-spacing: -0.03em; fill: #e9e7e1; }
+  @media (prefers-reduced-motion: reduce) { a::after { transition: none; } }
+  @media (max-width: 860px) { .footer-inner { padding-bottom: 84px; } }
   @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; } ul { font-size: 16px; } }
 </style>

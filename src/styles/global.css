@@ -91,3 +91,22 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Zahlen-Effekt: rollende Ziffern (data-odo) */
+.odo-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; }
+.odo-m { display: inline-block; height: 1.1em; line-height: 1.1; overflow: clip; }
+.odo-r { display: block; will-change: transform; }
+.odo-r > span { display: block; height: 1.1em; text-align: center; }
+.odo-s { display: inline-block; height: 1.1em; line-height: 1.1; white-space: pre; }
+
+/* Route: gestrichelte Linie, die beim Scrollen sichtbar wird (data-route) */
+.route { position: relative; }
+.route-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--accent); z-index: 0; }
+.route-line path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 12; vector-effect: non-scaling-stroke; }
+.route > :not(.route-line) { position: relative; z-index: 1; }
+.route-line--mobile { display: none; opacity: .55; }
+@media (max-width: 860px) {
+  .route-line--desktop { display: none; }
+  .route-line--mobile { display: block; }
+}

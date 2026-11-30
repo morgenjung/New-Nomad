@@ -68,7 +68,11 @@ const howTo = {
     <a class="btn btn--light" href="/kontakt/">Gespräch vereinbaren <Arrow /></a>
   </PageHero>
 
-  <Blocks blocks={blocks} numbered />
+  <div class="route" data-route>
+    <svg class="route-line route-line--desktop" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M3 0 C3 50 30 50 30 100 S3 150 3 200 S30 250 30 300 S3 350 3 400 S30 450 30 500 S3 550 3 600 S30 650 30 700 S3 750 3 800 S30 850 30 900 S3 950 3 1000" /></svg>
+    <svg class="route-line route-line--mobile" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M88 0 C88 36 98 36 98 71 S88 107 88 143 S98 179 98 214 S88 250 88 286 S98 321 98 357 S88 393 88 429 S98 464 98 500 S88 536 88 571 S98 607 98 643 S88 679 88 714 S98 750 98 786 S88 821 88 857 S98 893 98 929 S88 964 88 1000" /></svg>
+    <Blocks blocks={blocks} numbered />
+  </div>
 
   <Faq items={faq} title="Fragen zum Ablauf" />
   <Cta title="Der erste Schritt ist ein Gespräch." />
