@@ -1,0 +1,84 @@
+---
+import Arrow from './Arrow.astro';
+const links = [
+  { href: '/nomads/', label: 'Nomads' },
+  { href: '/leistungen/', label: 'Leistungen' },
+  { href: '/werkstatt/', label: 'Werkstatt' },
+  { href: '/ueber-uns/', label: 'Über uns' },
+];
+---
+<header class="site-header" data-header>
+  <div class="bar">
+    <a href="/" class="logo" aria-label="New Nomad – Startseite">NEW&nbsp;NOMAD</a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a href="/kontakt/" class="btn btn--light cta">Anfragen <Arrow /></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+      <span></span><span></span><span class="sr">Menü</span>
+    </button>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      <li><a href="/kontakt/">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    color: #fff; mix-blend-mode: normal;
+    transition: transform .5s var(--ease), background .4s, color .4s;
+  }
+  .site-header.is-hidden { transform: translateY(-110%); }
+  .site-header.is-solid { background: rgba(250,250,247,.88); color: var(--ink); backdrop-filter: blur(14px); }
+  .site-header.is-solid .cta { background: var(--ink); color: #fff; }
+  .bar {
+    max-width: var(--max); margin: 0 auto; padding: 18px var(--gutter);
+    display: flex; align-items: center; gap: 32px;
+  }
+  .logo { font: 800 20px/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; margin-right: auto; }
+  nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-weight: 500; font-size: 15px; opacity: .9; }
+  nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+  .cta { padding: 11px 20px; }
+  .menu-toggle { display: none; background: none; border: 0; color: inherit; width: 40px; height: 40px; position: relative; cursor: pointer; }
+  .menu-toggle span:not(.sr) { position: absolute; left: 9px; right: 9px; height: 2px; background: currentColor; transition: transform .3s; }
+  .menu-toggle span:nth-child(1) { top: 15px; }
+  .menu-toggle span:nth-child(2) { top: 23px; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .mobile-nav { background: var(--ink); color: #fff; padding: 8px var(--gutter) 28px; }
+  .mobile-nav ul { flex-direction: column; gap: 6px; }
+  .mobile-nav a { font: 700 34px/1.2 var(--font-display); letter-spacing: -0.03em; }
+  @media (max-width: 860px) {
+    .bar > nav, .cta { display: none; }
+    .menu-toggle { display: block; }
+    .site-header:has(.mobile-nav:not([hidden])) { background: var(--ink); color: #fff; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const mobile = document.getElementById('mobile-nav')!;
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    mobile.hidden = open;
+  });
+  let last = 0;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('is-solid', y > window.innerHeight * 0.8);
+    header.classList.toggle('is-hidden', y > last && y > 300 && mobile.hidden);
+    last = y;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
