@@ -31,11 +31,21 @@ jobs:
       # wenn die Zugangsdaten als Repository-Secrets hinterlegt sind.
       - name: Zu All-Inkl hochladen
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && env.FTP_SERVER != ''
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ./
+        # lftp statt FTP-Deploy-Action: Die Action brach bei All-Inkl mit ECONNRESET auf dem Datenkanal ab,
+        # vermutlich weil der Server die Wiederverwendung der TLS-Sitzung verlangt. lftp kann das.
+        # Achtung: --delete entfernt auf dem Server alles, was nicht im Build liegt.
+        env:
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -c "
+            set cmd:fail-exit true;
+            set net:max-retries 3;
+            set net:timeout 20;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            open --env-password -u \"$FTP_USERNAME\" \"ftp://$FTP_SERVER\";
+            mirror --reverse --delete --verbose --parallel=2 ./dist/ ./;
+          "
