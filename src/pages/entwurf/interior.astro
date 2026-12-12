@@ -1,0 +1,282 @@
+---
+// Entwurf „Interior“: Screendesign für New Nomad mit Fokus auf Möbel, Material und Möglichkeiten des N° ONE.
+// Stil-Inspiration (nur Haltung, nichts übernommen): ruhige skandinavische Kollektionsseiten von Küchenherstellern.
+// Eigenständige Testseite (noindex). Bildflächen sind Platzhalter in Materialtönen, bis Renderings/Fotos da sind.
+import '../../styles/global.css';
+import { business } from '../../site';
+
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+
+const fronten = [
+  { name: 'Eiche, natur geölt', note: 'Furnier auf Leichtbauplatte', tone: '#c8a77d', ink: '#3b2c1b' },
+  { name: 'Birke Multiplex', note: 'Kante sichtbar geschliffen', tone: '#e4d6bb', ink: '#4a3f2c' },
+  { name: 'Fenix, nero', note: 'Matt, fingerabdruckfrei', tone: '#2f2f2d', ink: '#e8e5de' },
+];
+
+const platten = [
+  { name: 'Fenix, nero', tone: '#2f2f2d', ink: '#e8e5de' },
+  { name: 'Eiche massiv', tone: '#b98f5f', ink: '#2e2113' },
+  { name: 'Linoleum, pistazie', tone: '#b9bfa3', ink: '#33372a' },
+  { name: 'Edelstahl gebürstet', tone: '#c9c9c6', ink: '#333' },
+];
+
+const bausteine = [
+  { gruppe: 'Schlafen', optionen: ['Querbett', 'Längsbetten', 'Hubbett über der Sitzgruppe'] },
+  { gruppe: 'Kochen', optionen: ['Küchenzeile', 'L-Küche', 'Auszugsküche nach außen'] },
+  { gruppe: 'Sitzen', optionen: ['Halbdinette', 'Sitzbank längs', 'Drehsitze mit Klapptisch'] },
+  { gruppe: 'Bad', optionen: ['Nasszelle', 'Trockentoilette im Schrank', 'Außendusche'] },
+  { gruppe: 'Stauraum', optionen: ['Heckgarage', 'Hängeschränke', 'Unterflurfächer'] },
+  { gruppe: 'Licht', optionen: ['Indirekte Leisten', 'Leseleuchten', 'Dimmbar nach Zonen'] },
+];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>N° ONE Interior: Möbel nach Maß für dein Expeditionsmobil | New Nomad</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="ix">
+  <header class="bar">
+    <a class="brand" href="/">New Nomad</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#" aria-current="page">Interior</a>
+      <a href="#">N° ONE</a>
+      <a href="#">Serie</a>
+      <a href="#">Materialien</a>
+      <a href="#">Werkstatt</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="box" href="/kontakt/">Termin im Studio</a>
+      <a class="box" href="/kontakt/?thema=N%C2%B0%20ONE">Preis einschätzen</a>
+    </div>
+  </header>
+  <p class="crumbs"><a href="#">Interior</a><span>•</span><a href="#">Kollektion</a><span>•</span>N° ONE</p>
+
+  <main>
+    <section class="title">
+      <h1>N° ONE</h1>
+      <p>Der Innenraum, den es nur einmal gibt.</p>
+    </section>
+
+    <figure class="full">
+      <div class="img" style="--t:#d9cbb3"><span>Rendering folgt: Wohnraum N° ONE, Blick durch die Schiebetür, Morgenlicht</span></div>
+    </figure>
+
+    <section class="intro">
+      <p class="lede">Einen Sprinter ausbauen kann jeder. Den Unterschied macht, was du jeden Tag anfasst: die Front, die leise schließt, die Platte, auf der morgens der Kaffee steht, das Licht am Abend.</p>
+      <p>Beim N° ONE zeichnen wir jedes Möbel für dein Fahrzeug und bauen es in unserer Werkstatt in Braunschweig. Du wählst Grundriss, Fronten, Platten und Griffe. Wir sorgen dafür, dass alles zusammenpasst und auf der Piste hält.</p>
+    </section>
+
+    <hr />
+
+    <section class="block">
+      <h2>Fronten</h2>
+      <p class="sub">Jede Front gibt es in drei Ausführungen. Alle sind leicht gebaut und verschraubt, nicht nur geklebt.</p>
+      <div class="variants" data-variants>
+        {fronten.map((f, i) => (
+          <figure class={i === 0 ? 'is-on' : ''}>
+            <div class="img img--tall" style={`--t:${f.tone};--i:${f.ink}`}><span>Foto folgt: Front {f.name}</span></div>
+            <figcaption><strong>{f.name}</strong>{f.note}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="center"><a class="box" href="/kontakt/?thema=Muster">Muster in der Werkstatt ansehen</a></p>
+    </section>
+
+    <hr />
+
+    <section class="block split">
+      <div>
+        <h2>Griffe</h2>
+        <p class="sub">Eine Griffmulde aus dem Vollen gefräst, oder ein Lederband, das du mit einer Hand greifst. Unterwegs klappert nichts: Jede Tür hat einen Schnapper, der auch auf Wellblech hält.</p>
+      </div>
+      <div class="pair">
+        <figure><div class="img img--sq" style="--t:#cdb491"><span>Detail: gefräste Griffmulde in Eiche</span></div><figcaption>Griffmulde, gefräst</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#8a5a3c;--i:#f2e6da"><span>Detail: Lederband, vernietet</span></div><figcaption>Lederband, cognac</figcaption></figure>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="block">
+      <h2>Arbeitsplatten</h2>
+      <p class="sub">Unsere Empfehlung ist Fenix in nero zu Eichenfronten. Robust, warm in der Hand, und Kratzer lassen sich ausbessern.</p>
+      <ul class="swatches">
+        {platten.map((p) => (
+          <li><div class="chip" style={`--t:${p.tone};--i:${p.ink}`}></div><span>{p.name}</span></li>
+        ))}
+      </ul>
+      <p class="center"><a class="textlink" href="#">Alle Materialien ansehen</a></p>
+    </section>
+
+    <hr />
+
+    <section class="block">
+      <h2>Grundriss</h2>
+      <p class="sub">Beim N° ONE gibt es keinen fertigen Plan. Wir setzen ihn aus dem zusammen, was du unterwegs wirklich brauchst. Hier ein Teil der Möglichkeiten.</p>
+      <div class="grid6">
+        {bausteine.map((b) => (
+          <div class="cell">
+            <h3>{b.gruppe}</h3>
+            <ul>{b.optionen.map((o) => <li>{o}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="center"><a class="box" href="/nomads/#konfigurator">Deinen N° ONE zusammenstellen</a></p>
+    </section>
+
+    <hr />
+
+    <section class="block split split--rev">
+      <figure><div class="img img--wide" style="--t:#bfb6a6"><span>Foto folgt: Kante Birke Multiplex, Nahaufnahme</span></div></figure>
+      <div>
+        <h2>Verarbeitung</h2>
+        <p class="sub">Wir arbeiten mit sichtbaren Kanten, sauberen Fugen und Beschlägen, die für Möbel im Haus gedacht sind. Ein Van bewegt sich. Deshalb planen wir jede Verbindung so, dass sie nach Jahren noch sitzt.</p>
+        <p class="sub">In der Werkstatt kannst du jedes Detail in die Hand nehmen, bevor du dich entscheidest.</p>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="block designer">
+      <h2>Gestaltet in Braunschweig</h2>
+      <div class="split">
+        <figure><div class="img img--port" style="--t:#cfc8bb"><span>Foto folgt: Levent am Zeichentisch</span></div></figure>
+        <p class="sub">New Nomad ist ein Designstudio mit eigener Werkstatt. Levent Demir kommt aus dem Design und zeichnet jeden Innenraum selbst. Gebaut wird ein paar Schritte weiter, von Hand und in kleiner Stückzahl. So geht zwischen Entwurf und fertigem Möbel nichts verloren.</p>
+      </div>
+    </section>
+
+    <section class="plan">
+      <div class="img" style="--t:#2f2f2d;--i:#e8e5de"><span>Foto folgt: Werkstatt, Möbel im Bau</span></div>
+      <div class="plan-copy">
+        <h2>Plane deinen N° ONE</h2>
+        <p>Komm in die Werkstatt, fass die Materialien an und erzähl uns, wohin du willst. Danach zeichnen wir den ersten Grundriss.</p>
+        <p><a class="box box--light" href="/kontakt/">Termin im Studio</a> <a class="textlink textlink--light" href={tel}>{business.phoneDisplay}</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>New Nomad · Designstudio &amp; Werkstatt · {business.street}, {business.zip} {business.city}</span>
+    <span><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/agb/">AGB</a></span>
+  </footer>
+
+  <script>
+    // Ausführung wählen: angeklickte Front hervorheben
+    document.querySelectorAll<HTMLElement>('[data-variants] figure').forEach((f, _, all) => {
+      f.tabIndex = 0;
+      const on = () => all.forEach((x) => x.classList.toggle('is-on', x === f));
+      f.addEventListener('click', on);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on(); } });
+    });
+  </script>
+</body>
+</html>
+
+<style is:global>
+  .ix {
+    --bg: #ffffff;
+    --ink: #1c1c1b;
+    --soft: #6d6b66;
+    --line: #e6e4df;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--font-body);
+  }
+  .ix a { text-decoration: none; color: inherit; }
+  .ix h1, .ix h2, .ix h3 { font-family: var(--font-body); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; }
+  .ix hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 16px 24px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .brand { font: 600 18px/1 var(--font-display); letter-spacing: -0.01em; }
+  .bar nav { display: flex; gap: 36px; }
+  .bar nav a { padding: 6px 0; border-bottom: 1px solid transparent; }
+  .bar nav a[aria-current], .bar nav a:hover { border-color: var(--ink); }
+  .bar-actions { justify-self: end; display: flex; gap: 12px; }
+  .box { display: inline-block; border: 1px solid var(--ink); padding: 9px 16px; font-size: 13px; transition: background .2s, color .2s; }
+  .box:hover { background: var(--ink); color: var(--bg); }
+  .box--light { border-color: #f1efe9; color: #f1efe9; }
+  .box--light:hover { background: #f1efe9; color: var(--ink); }
+  .textlink { border-bottom: 1px solid currentColor; font-size: 14px; padding-bottom: 2px; }
+  .textlink--light { color: #f1efe9; margin-left: 20px; }
+  .crumbs { display: flex; gap: 12px; padding: 10px 24px; font-size: 12px; margin: 0; }
+  .crumbs span { color: var(--soft); }
+
+  .title { padding: clamp(60px, 9vw, 120px) clamp(24px, 7vw, 104px) clamp(48px, 6vw, 80px); }
+  .title h1 { font-size: clamp(22px, 1.8vw, 28px); margin-bottom: 6px; }
+  .title p { margin: 0; color: var(--soft); font-size: clamp(17px, 1.3vw, 20px); }
+
+  .img { position: relative; background: var(--t, #ddd); color: var(--i, rgba(0,0,0,.55)); aspect-ratio: 16 / 9; display: flex; align-items: flex-end; }
+  .img span { font-size: 12px; padding: 14px 16px; opacity: .75; }
+  .img--tall { aspect-ratio: 3 / 4; }
+  .img--sq { aspect-ratio: 1; }
+  .img--wide { aspect-ratio: 4 / 3; }
+  .img--port { aspect-ratio: 4 / 5; }
+  .ix figure { margin: 0; }
+  .full .img { aspect-ratio: 21 / 10; min-height: 360px; }
+
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding: clamp(72px, 9vw, 140px) clamp(24px, 7vw, 104px); }
+  .lede { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.4; margin: 0; }
+  .intro p:not(.lede) { color: var(--soft); margin: 0; max-width: 46ch; align-self: end; }
+
+  .block { padding: clamp(64px, 8vw, 120px) clamp(24px, 7vw, 104px); }
+  .block h2 { font-size: clamp(22px, 1.8vw, 28px); margin-bottom: 14px; }
+  .sub { color: var(--soft); max-width: 56ch; margin: 0 0 40px; }
+  .center { text-align: center; margin: 56px 0 0; }
+
+  .variants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .variants figure { cursor: pointer; outline-offset: 6px; }
+  .variants figcaption, .pair figcaption { display: flex; flex-direction: column; font-size: 13px; margin-top: 12px; color: var(--soft); }
+  .variants figcaption strong { font-weight: 400; color: var(--ink); font-size: 14px; }
+  .variants figure .img { transition: transform .5s var(--ease); }
+  .variants figure.is-on figcaption strong { border-bottom: 1px solid var(--ink); align-self: flex-start; }
+  .variants figure:hover .img { transform: scale(.985); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .split--rev > figure { order: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .chip { aspect-ratio: 1; background: var(--t); }
+  .swatches span { display: block; font-size: 13px; margin-top: 10px; }
+
+  .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .cell { padding: 28px 28px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cell h3 { font-size: 17px; margin-bottom: 14px; }
+  .cell ul { list-style: none; margin: 0; padding: 0; color: var(--soft); }
+  .cell li { padding: 4px 0; }
+  .cell li::before { content: '+ '; color: var(--ink); }
+
+  .designer .split { margin-top: 28px; grid-template-columns: minmax(0, 420px) 1fr; }
+  .designer .sub { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: var(--ink); align-self: end; }
+
+  .plan { position: relative; background: #2f2f2d; color: #f1efe9; }
+  .plan .img { aspect-ratio: 21 / 8; min-height: 420px; }
+  .plan-copy { position: absolute; left: clamp(24px, 7vw, 104px); bottom: clamp(32px, 5vw, 72px); max-width: 520px; }
+  .plan-copy h2 { font-size: clamp(26px, 2.4vw, 36px); margin-bottom: 12px; }
+  .plan-copy p { color: rgba(241,239,233,.8); }
+
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 24px; font-size: 12px; color: var(--soft); }
+  .foot a { margin-left: 18px; }
+
+  @media (max-width: 960px) {
+    .bar { grid-template-columns: 1fr auto; }
+    .bar nav { display: none; }
+    .bar-actions .box:last-child { display: none; }
+    .intro, .split, .pair, .designer .split { grid-template-columns: 1fr; }
+    .variants { grid-template-columns: 1fr 1fr; }
+    .swatches { grid-template-columns: 1fr 1fr; }
+    .grid6 { grid-template-columns: 1fr 1fr; }
+    .full .img { min-height: 260px; aspect-ratio: 4 / 3; }
+    .plan .img { min-height: 520px; }
+  }
+  @media (max-width: 560px) {
+    .grid6 { grid-template-columns: 1fr; }
+    .variants { grid-template-columns: 1fr; }
+    .variants figure .img { aspect-ratio: 4 / 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { .variants figure .img { transition: none; } }
+</style>
