@@ -1,0 +1,289 @@
+---
+// Entwurf „Werkplan“: neues Layout für New Nomad als Designstudio mit Werkstatt.
+// Eigenständige Testseite (noindex), nutzt nur Schriften und Firmendaten der Seite.
+import '../../styles/global.css';
+import { business } from '../../site';
+
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+
+const modelle = [
+  { n: 'N°6', laenge: '6 000', art: 'Serie', text: 'Kompakt genug für enge Pässe und Altstädte. Fester Grundriss, alles an seinem Platz.', href: '/nomads/n6/' },
+  { n: 'N°7', laenge: '7 000', art: 'Serie', text: 'Ein Meter mehr für Wohnraum und Stauraum. Für Reisen, die eher Monate dauern als Wochen.', href: '/nomads/n7/' },
+  { n: 'N° ONE', laenge: 'nach Maß', art: 'Einzelstück', text: 'Wir zeichnen ihn mit dir von Grund auf. Es gibt ihn genau einmal.', href: '/nomads/n-one/' },
+];
+
+const studio = [
+  { t: 'Zuhören', p: 'Wohin willst du, mit wem, zu welcher Jahreszeit? Daraus entsteht die erste Skizze.' },
+  { t: 'Zeichnen', p: 'Grundriss und Möbel entstehen in 3D. Du siehst jeden Zentimeter, bevor wir sägen.' },
+  { t: 'Bemustern', p: 'Holz, Stoffe, Oberflächen liegen bei uns auf dem Tisch. Du entscheidest mit den Händen.' },
+];
+const werkstatt = [
+  { t: 'Bauen', p: 'Möbel, Elektrik, Wasser und Heizung entstehen in unserer Werkstatt in Braunschweig.' },
+  { t: 'Zeigen', p: 'Du bekommst Zwischenstände, vorbeikommen ist ausdrücklich erwünscht.' },
+  { t: 'Übergeben', p: 'Wir gehen jedes System mit dir durch. Ab hier schreibst du weiter.' },
+];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entwurf Layout „Werkplan“ | New Nomad</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="wp">
+  <header class="top">
+    <a class="mark" href="/">New Nomad</a>
+    <nav aria-label="Hauptmenü">
+      <a href="/nomads/">Nomads</a>
+      <a href="/ablauf/">Studio &amp; Werkstatt</a>
+      <a href="/ratgeber/">Ratgeber</a>
+      <a href="/ueber-uns/">Über uns</a>
+    </nav>
+    <a class="top-cta" href="/kontakt/">Gespräch vereinbaren</a>
+  </header>
+
+  <main>
+    <!-- BLATT 01: AUFTAKT -->
+    <section class="sheet hero">
+      <div class="hero-copy">
+        <p class="pos"><span>01</span> Designstudio &amp; Werkstatt in Braunschweig</p>
+        <h1>Du schreibst<br />die Geschichte.<br /><em>Wir bauen das Fahrzeug.</em></h1>
+        <p class="lead">New Nomad entwirft und baut hochwertige Expeditionsmobile auf Sprinter 4×4. Gezeichnet im eigenen Studio, gebaut in der eigenen Werkstatt.</p>
+        <p class="actions">
+          <a class="btn" href="/kontakt/">Gespräch vereinbaren</a>
+          <a class="textlink" href="/nomads/">Die drei Nomads ansehen</a>
+        </p>
+      </div>
+
+      <figure class="plate">
+        <div class="frame hatch"><span>Foto folgt: N°7 im Gelände</span></div>
+        <div class="dim dim-x" aria-hidden="true"><i></i><b>ca. 7 000 mm</b><i></i></div>
+        <figcaption>Abb. 1 · N°7, Sprinter 4×4, Seitenansicht</figcaption>
+      </figure>
+
+      <dl class="titleblock">
+        <div><dt>Projekt</dt><dd>Dein Nomad</dd></div>
+        <div><dt>Entwurf</dt><dd>Studio</dd></div>
+        <div><dt>Ausführung</dt><dd>Werkstatt</dd></div>
+        <div><dt>Ort</dt><dd>{business.street}, {business.city}</dd></div>
+        <div><dt>Blatt</dt><dd>01 / 05</dd></div>
+      </dl>
+    </section>
+
+    <!-- BLATT 02: IDEE -->
+    <section class="sheet idea">
+      <p class="pos"><span>02</span> Die Idee</p>
+      <p class="say">Wir zeichnen, bevor wir sägen. Jeder Nomad beginnt am Tisch im Studio, mit deinem Grundriss und Materialien zum Anfassen. Ein paar Schritte weiter wird daraus in der Werkstatt ein Fahrzeug.</p>
+      <p class="say say--quiet">Was danach kommt, schreibst du.</p>
+    </section>
+
+    <!-- BLATT 03: MODELLE ALS STÜCKLISTE -->
+    <section class="sheet models">
+      <div class="head">
+        <p class="pos"><span>03</span> Die Nomads</p>
+        <h2>Zwei in Serie. Einer nur für dich.</h2>
+      </div>
+      <table class="parts">
+        <thead><tr><th>Modell</th><th>Länge</th><th>Art</th><th>Kurz gesagt</th><th><span class="sr">Link</span></th></tr></thead>
+        <tbody>
+          {modelle.map((m) => (
+            <tr>
+              <th scope="row"><a href={m.href}>{m.n}</a></th>
+              <td class="num">{m.laenge}{m.laenge !== 'nach Maß' && <small> mm</small>}</td>
+              <td>{m.art}</td>
+              <td class="txt">{m.text}</td>
+              <td class="go"><a href={m.href} aria-label={`${m.n} ansehen`}>Ansehen</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BLATT 04: STUDIO | WERKSTATT -->
+    <section class="sheet split">
+      <div class="head">
+        <p class="pos"><span>04</span> So entsteht ein Nomad</p>
+        <h2>Zwei Räume, eine Hand.</h2>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <h3>Im Studio</h3>
+          <ol>{studio.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><strong>{s.t}</strong><p>{s.p}</p></li>)}</ol>
+        </div>
+        <div class="col">
+          <h3>In der Werkstatt</h3>
+          <ol start="4">{werkstatt.map((s, i) => <li><span>{String(i + 4).padStart(2, '0')}</span><strong>{s.t}</strong><p>{s.p}</p></li>)}</ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLATT 05: ÜBER UNS -->
+    <section class="sheet about">
+      <figure class="portrait"><div class="frame hatch"><span>Foto folgt: Levent am Zeichentisch</span></div><figcaption>Abb. 2 · Levent Demir</figcaption></figure>
+      <div class="about-copy">
+        <p class="pos"><span>05</span> Über uns</p>
+        <h2>Hallo, ich bin Levent.</h2>
+        <p class="big">Ich komme aus dem Design. New Nomad ist das, was passiert, wenn man diesen Blick auf ein Fahrzeug richtet.</p>
+        <p>Deshalb sind wir kein klassischer Ausbaubetrieb. Im Studio planen wir jeden Zentimeter, in der eigenen Werkstatt setzen wir ihn um. Weil beides in einer Hand liegt, geht zwischen Entwurf und Ausführung nichts verloren.</p>
+        <p>Am Ende übergeben wir dir einen Anfang. Die erste Nacht am Fjord, der Umweg, der sich gelohnt hat, der Morgen, an dem keiner losfahren will: Das schreibst du.</p>
+      </div>
+    </section>
+
+    <!-- ANFRAGE -->
+    <section class="sheet ask">
+      <h2>Erzähl uns, wohin<br />es gehen soll.</h2>
+      <div class="ask-side">
+        <p>Am liebsten bei einem Kaffee in der Werkstatt. Schreib uns ein paar Zeilen oder ruf an.</p>
+        <p class="actions">
+          <a class="btn btn--light" href="/kontakt/">Gespräch vereinbaren</a>
+          <a class="textlink textlink--light" href={tel}>{business.phoneDisplay}</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>New Nomad · Designstudio &amp; Werkstatt · {business.street}, {business.zip} {business.city}</p>
+    <p><a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a> <a href="/agb/">AGB</a></p>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  .wp {
+    --paper: #f1eee6;
+    --ink: #1a1a17;
+    --line: rgba(26, 26, 23, 0.22);
+    --soft: rgba(26, 26, 23, 0.6);
+    --red: #c4442b;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+  }
+  .wp a { text-decoration: none; }
+  .wp .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Kopf: eine Zeile, durch eine Linie getrennt, keine Pillen */
+  .top {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 18px var(--gutter); border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .mark { font: 700 19px/1 var(--font-display); letter-spacing: -0.01em; }
+  .top nav { display: flex; gap: 32px; }
+  .top nav a:hover, .textlink:hover { color: var(--red); }
+  .top-cta { justify-self: end; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+  /* Jeder Abschnitt ist ein „Blatt“ mit Haarlinie oben */
+  .sheet { padding: clamp(56px, 8vw, 120px) var(--gutter); border-bottom: 1px solid var(--line); max-width: 1600px; margin: 0 auto; }
+  .pos { font-size: 14px; color: var(--soft); margin: 0 0 28px; display: flex; gap: 14px; align-items: baseline; }
+  .pos span { color: var(--red); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .wp h1, .wp h2 { font-weight: 600; letter-spacing: -0.025em; }
+  .wp h2 { font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; }
+
+  /* Auftakt */
+  .hero { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: end; padding-top: clamp(40px, 6vw, 88px); }
+  .hero h1 { font-size: clamp(36px, 4.6vw, 74px); line-height: 1.02; margin-bottom: 28px; }
+  .hero h1 em { font-style: normal; color: var(--soft); }
+  .lead { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; max-width: 34ch; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin-top: 36px; }
+  .btn { display: inline-block; background: var(--ink); color: var(--paper); padding: 17px 26px; font-weight: 600; font-size: 15px; border-radius: 2px; transition: background .2s; }
+  .btn:hover { background: var(--red); }
+  .btn--light { background: var(--paper); color: var(--ink); }
+  .textlink { font-weight: 600; font-size: 15px; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+  .textlink--light { color: var(--paper); }
+
+  .plate { position: relative; margin: 0; padding: 0; margin-top: 26px; }
+  .frame { position: relative; aspect-ratio: 16 / 10; display: grid; place-items: end start; }
+  .hatch {
+    background:
+      repeating-linear-gradient(135deg, transparent 0 9px, rgba(26,26,23,.09) 9px 10px),
+      #e6e2d7;
+  }
+  .frame span { font-size: 13px; color: var(--soft); padding: 14px 16px; }
+  .dim { position: absolute; display: flex; align-items: center; gap: 10px; color: var(--red); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .dim i { flex: 1; height: 1px; background: currentColor; position: relative; }
+  .dim-x { left: 0; right: 0; top: -26px; }
+  .dim-x i:first-child::before, .dim-x i:last-child::after { content: ''; position: absolute; top: -5px; width: 1px; height: 11px; background: currentColor; }
+  .dim-x i:first-child::before { left: 0; } .dim-x i:last-child::after { right: 0; }
+  .dim-y { left: 0; top: 0; bottom: 30px; width: 20px; flex-direction: column; }
+  .dim-y i { width: 1px; height: auto; flex: 1; }
+  .dim-y b { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 400; }
+  .dim b { font-weight: 400; white-space: nowrap; }
+  .plate figcaption, .portrait figcaption { font-size: 13px; color: var(--soft); margin-top: 12px; }
+
+  .titleblock { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); margin: clamp(24px, 4vw, 56px) 0 0; border: 1px solid var(--line); }
+  .titleblock div { padding: 12px 16px; border-right: 1px solid var(--line); }
+  .titleblock div:last-child { border-right: 0; }
+  .titleblock dt { font-size: 12px; color: var(--soft); }
+  .titleblock dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
+
+  /* Idee */
+  .idea .say { font: 500 clamp(24px, 2.7vw, 42px)/1.25 var(--font-body); letter-spacing: -0.015em; max-width: 30ch; margin: 0; }
+  .idea .say--quiet { color: var(--red); margin-top: .6em; }
+
+  /* Stückliste */
+  .head { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: baseline; margin-bottom: 48px; }
+  .head .pos { margin: 0; }
+  .parts { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .parts thead th { text-align: left; font-weight: 400; font-size: 13px; color: var(--soft); padding: 0 16px 12px 0; border-bottom: 1px solid var(--ink); }
+  .parts tbody th, .parts td { text-align: left; padding: 26px 16px 26px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+  .parts tbody th a { font: 600 clamp(26px, 2.8vw, 44px)/1 var(--font-display); letter-spacing: -0.02em; }
+  .parts .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .parts small { color: var(--soft); font-size: 13px; }
+  .parts .txt { color: var(--soft); max-width: 46ch; }
+  .parts .go a { font-weight: 600; border-bottom: 1px solid currentColor; }
+  .parts tbody tr:hover th a, .parts tbody tr:hover .go a { color: var(--red); }
+
+  /* Studio | Werkstatt */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+  .col { padding: 28px 40px 0 0; }
+  .col + .col { border-left: 1px solid var(--line); padding-left: 40px; }
+  .col h3 { font: 600 15px/1 var(--font-body); margin-bottom: 28px; letter-spacing: 0; }
+  .col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .col li { display: grid; grid-template-columns: 44px 1fr; column-gap: 8px; }
+  .col li span { color: var(--red); font-variant-numeric: tabular-nums; font-size: 14px; padding-top: 4px; grid-row: span 2; }
+  .col strong { font: 600 clamp(20px, 1.6vw, 26px)/1.2 var(--font-display); letter-spacing: -0.01em; }
+  .col li p { margin: 6px 0 0; color: var(--soft); max-width: 40ch; }
+
+  /* Über uns */
+  .about { display: grid; grid-template-columns: 4fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .portrait { margin: 0; }
+  .portrait .frame { aspect-ratio: 4 / 5; }
+  .about h2 { margin-bottom: 24px; }
+  .about .big { font-size: clamp(19px, 1.5vw, 23px); line-height: 1.45; }
+  .about-copy p:not(.big):not(.pos) { color: var(--soft); max-width: 52ch; }
+
+  /* Anfrage */
+  .ask { background: var(--ink); color: var(--paper); max-width: none; display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: end; border: 0; }
+  .ask h2 { font-size: clamp(34px, 4.6vw, 72px); }
+  .ask-side p { color: rgba(241,238,230,.7); max-width: 36ch; }
+  .ask .btn:hover { background: var(--red); color: var(--paper); }
+
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 22px var(--gutter); font-size: 13px; color: var(--soft); }
+  .foot p { margin: 0; } .foot a { margin-left: 18px; }
+
+  @media (max-width: 900px) {
+    .top { grid-template-columns: 1fr auto; }
+    .top nav { display: none; }
+    .hero, .head, .about, .ask, .cols { grid-template-columns: 1fr; }
+    .plate { order: -1; margin-top: 28px; }
+    .titleblock { grid-template-columns: 1fr 1fr; }
+    .titleblock div { border-bottom: 1px solid var(--line); }
+    .titleblock div:nth-child(2n) { border-right: 0; }
+    .titleblock div:last-child { grid-column: 1 / -1; border-bottom: 0; }
+    .head { gap: 12px; }
+    .parts thead { display: none; }
+    .parts, .parts tbody, .parts tr { display: block; }
+    .parts tr { display: grid; grid-template-columns: 1fr auto; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .parts tbody th, .parts td { border: 0; padding: 0; }
+    .parts .num, .parts td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; font-size: 14px; }
+    .parts td:nth-child(3) { grid-row: 2; color: var(--soft); }
+    .parts .txt { grid-column: 1 / -1; margin-top: 10px; }
+    .parts .go { grid-column: 1 / -1; margin-top: 12px; }
+    .col, .col + .col { padding: 28px 0 0; border-left: 0; }
+    .col + .col { border-top: 1px solid var(--line); margin-top: 36px; }
+  }
+</style>
