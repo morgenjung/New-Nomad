@@ -4,6 +4,8 @@
 // Eigenständige Testseite (noindex). Bildflächen sind Platzhalter in Materialtönen, bis Renderings/Fotos da sind.
 import '../../styles/global.css';
 import { business } from '../../site';
+import IsoSchritte from '../../components/IsoSchritte.astro';
+import IsoPlaner from '../../components/IsoPlaner.astro';
 
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
 
@@ -70,7 +72,11 @@ const bausteine = [
       <p>Beim N° ONE zeichnen wir jedes Möbel für dein Fahrzeug und bauen es in unserer Werkstatt in Braunschweig. Du wählst Grundriss, Fronten, Platten und Griffe. Wir sorgen dafür, dass alles zusammenpasst und auf der Piste hält.</p>
     </section>
 
-    <hr />
+    <section class="block tinted">
+      <h2>So entsteht dein ONE</h2>
+      <p class="sub">Alle fangen mit demselben Fahrzeug an. Was danach passiert, zeigen wir dir Linie für Linie.</p>
+      <IsoSchritte />
+    </section>
 
     <section class="block">
       <h2>Fronten</h2>
@@ -83,7 +89,6 @@ const bausteine = [
           </figure>
         ))}
       </div>
-      <p class="center"><a class="box" href="/kontakt/?thema=Muster">Muster in der Werkstatt ansehen</a></p>
     </section>
 
     <hr />
@@ -101,42 +106,25 @@ const bausteine = [
 
     <hr />
 
-    <section class="block">
-      <h2>Arbeitsplatten</h2>
-      <p class="sub">Unsere Empfehlung ist Fenix in nero zu Eichenfronten. Robust, warm in der Hand, und Kratzer lassen sich ausbessern.</p>
-      <ul class="swatches">
-        {platten.map((p) => (
-          <li><div class="chip" style={`--t:${p.tone};--i:${p.ink}`}></div><span>{p.name}</span></li>
-        ))}
-      </ul>
-      <p class="center"><a class="textlink" href="#">Alle Materialien ansehen</a></p>
+
+    <section class="block" id="planer">
+      <h2>Stell deinen Innenraum zusammen</h2>
+      <p class="sub">Auch Serienmöbel werden deine, wenn Farbe und Material stimmen. Beim N° ONE kommt der Grundriss dazu. Probier es aus, die Zeichnung baut sich mit.</p>
+      <IsoPlaner />
     </section>
 
     <hr />
 
     <section class="block">
-      <h2>Grundriss</h2>
-      <p class="sub">Beim N° ONE gibt es keinen fertigen Plan. Wir setzen ihn aus dem zusammen, was du unterwegs wirklich brauchst. Hier ein Teil der Möglichkeiten.</p>
-      <div class="grid6">
-        {bausteine.map((b) => (
-          <div class="cell">
-            <h3>{b.gruppe}</h3>
-            <ul>{b.optionen.map((o) => <li>{o}</li>)}</ul>
-          </div>
-        ))}
+      <h2>Aus der Nähe</h2>
+      <p class="sub">Andere fotografieren den fertigen Van von weitem. Wir zeigen dir die Stellen, die du jeden Tag in der Hand hast. Hier entscheidet sich, ob ein Möbel nach Jahren noch sitzt.</p>
+      <div class="macro">
+        <figure><div class="img img--sq" style="--t:#d9c7a6"><span>Makro folgt</span></div><figcaption><strong>Kante</strong>Birke Multiplex, sichtbar geschliffen und geölt</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#c8a77d"><span>Makro folgt</span></div><figcaption><strong>Fuge</strong>Drei Millimeter, rundum gleich</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#bdbcb8"><span>Makro folgt</span></div><figcaption><strong>Beschlag</strong>Schließt leise und bleibt auf der Piste zu</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#2f2f2d;--i:#e8e5de"><span>Makro folgt</span></div><figcaption><strong>Oberfläche</strong>Fenix, matt und unempfindlich</figcaption></figure>
       </div>
-      <p class="center"><a class="box" href="/nomads/#konfigurator">Deinen N° ONE zusammenstellen</a></p>
-    </section>
-
-    <hr />
-
-    <section class="block split split--rev">
-      <figure><div class="img img--wide" style="--t:#bfb6a6"><span>Foto folgt: Kante Birke Multiplex, Nahaufnahme</span></div></figure>
-      <div>
-        <h2>Verarbeitung</h2>
-        <p class="sub">Wir arbeiten mit sichtbaren Kanten, sauberen Fugen und Beschlägen, die für Möbel im Haus gedacht sind. Ein Van bewegt sich. Deshalb planen wir jede Verbindung so, dass sie nach Jahren noch sitzt.</p>
-        <p class="sub">In der Werkstatt kannst du jedes Detail in die Hand nehmen, bevor du dich entscheidest.</p>
-      </div>
+      <p class="center"><a class="box" href="/kontakt/?thema=Muster">Muster in der Werkstatt ansehen</a></p>
     </section>
 
     <hr />
@@ -216,7 +204,7 @@ const bausteine = [
   .img--wide { aspect-ratio: 4 / 3; }
   .img--port { aspect-ratio: 4 / 5; }
   .ix figure { margin: 0; }
-  .full .img { aspect-ratio: 21 / 10; min-height: 360px; }
+  .full .img { aspect-ratio: 21 / 10; }
 
   .intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding: clamp(72px, 9vw, 140px) clamp(24px, 7vw, 104px); }
   .lede { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.4; margin: 0; }
@@ -250,11 +238,31 @@ const bausteine = [
   .cell li { padding: 4px 0; }
   .cell li::before { content: '+ '; color: var(--ink); }
 
+  .tinted { background: #f6f4ee; }
+  .macro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .macro figcaption { display: flex; flex-direction: column; font-size: 13px; margin-top: 12px; color: var(--soft); }
+  .macro figcaption strong { font-weight: 400; color: var(--ink); font-size: 14px; }
+  /* Umrisszeichnungen */
+  .ix svg .shell { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .55; }
+  .ix svg .shell--front { stroke-dasharray: 4 4; opacity: .4; }
+  .ix svg .floor { fill: #f3f1ec; }
+  .ix svg .floor-dark { fill: #2f2f2d; }
+  .ix svg polygon[class^="f-"], .ix svg .zone { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .35s; }
+  .ix svg .f-line { fill: #fff; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 3; }
+  .ix svg .zone { fill: #e9e4d6; stroke-dasharray: 3 3; }
+  .ix svg text { font: 400 230px/1 var(--font-body); fill: var(--ink); }
+  .ix svg .f-top { fill: var(--top, #2f2f2d); }
+  .ix svg .f-front { fill: var(--front, #c8a77d); }
+  .ix svg .f-x { filter: brightness(.86); }
+  .ix svg .f-lid { filter: brightness(1.08); }
+  .ix svg .f-soft { fill: #efeae0; } .ix svg .f-soft-s { fill: #ddd6c8; }
+  .ix svg .f-plain { fill: #fff; } .ix svg .f-plain-s { fill: #e7e5e0; }
+  .ix svg .off { display: none; }
   .designer .split { margin-top: 28px; grid-template-columns: minmax(0, 420px) 1fr; }
   .designer .sub { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: var(--ink); align-self: end; }
 
   .plan { position: relative; background: #2f2f2d; color: #f1efe9; }
-  .plan .img { aspect-ratio: 21 / 8; min-height: 420px; }
+  .plan .img { aspect-ratio: 21 / 8; }
   .plan-copy { position: absolute; left: clamp(24px, 7vw, 104px); bottom: clamp(32px, 5vw, 72px); max-width: 520px; }
   .plan-copy h2 { font-size: clamp(26px, 2.4vw, 36px); margin-bottom: 12px; }
   .plan-copy p { color: rgba(241,239,233,.8); }
@@ -268,10 +276,10 @@ const bausteine = [
     .bar-actions .box:last-child { display: none; }
     .intro, .split, .pair, .designer .split { grid-template-columns: 1fr; }
     .variants { grid-template-columns: 1fr 1fr; }
-    .swatches { grid-template-columns: 1fr 1fr; }
+    .swatches, .macro { grid-template-columns: 1fr 1fr; }
     .grid6 { grid-template-columns: 1fr 1fr; }
-    .full .img { min-height: 260px; aspect-ratio: 4 / 3; }
-    .plan .img { min-height: 520px; }
+    .full .img { min-height: 0; aspect-ratio: 4 / 3; }
+    .plan .img { min-height: 560px; aspect-ratio: auto; }
   }
   @media (max-width: 560px) {
     .grid6 { grid-template-columns: 1fr; }
