@@ -10,6 +10,8 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0); renderer.localClippingEnabled = true;
 document.body.appendChild(renderer.domElement);
+const rendererID = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+rendererID.setPixelRatio(1); rendererID.setClearColor(0x000000, 0); rendererID.localClippingEnabled = true;
 
 // Flächen leicht nach Richtung getönt: oben hell, Front etwas dunkler, Stirnseiten am dunkelsten
 const shade = (hell, clip) => new THREE.ShaderMaterial({
@@ -63,23 +65,30 @@ window.bereit = (async () => { await ladeVan(); moebel = await (await fetch('moe
           stuecke:[{key, frei, modus:'zeichnung'|'maske'|'verdeckt', explo}], lw, farbe } */
 window.zeichne = async (job) => {
   await window.bereit;
-  const { w: W, h: H, box } = job; renderer.setSize(W, H);
+  const { w: W, h: H, box } = job; const rr = job.ohneAA ? rendererID : renderer; rr.setSize(W, H);
   const scene = new THREE.Scene();
   const d = new THREE.Vector3(...job.d).normalize();
   const cam = new THREE.OrthographicCamera(box[0], box[1], -box[2], -box[3], 1, 200000);
   cam.up.set(0, 0, 1); cam.position.copy(d.clone().multiplyScalar(60000)); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
   const res = new THREE.Vector2(W, H);
   if (job.van) {
-    const v = job.van; const clip = v.clipx != null ? [new THREE.Plane(new THREE.Vector3(1, 0, 0), -v.clipx)] : null;
-    const fm = v.verdeckt ? tiefe() : shade(new THREE.Vector3(...(v.hell || [0, 0, 0])), clip); if (v.verdeckt && clip) fm.clippingPlanes = clip;
+    const v = job.van; let clip = v.clipx != null ? [new THREE.Plane(new THREE.Vector3(1, 0, 0), -v.clipx)] : null;
+    if (v.clipz != null) clip = [...(clip || []), new THREE.Plane(new THREE.Vector3(0, 0, 1), -v.clipz)];
     const lm = new LineMaterial({ color: v.farbe || '#8d8d88', linewidth: v.lw || 1.2, resolution: res, clippingPlanes: clip || [] });
-    for (const name of v.teile) for (const geo of van[name] || []) { const vm = new THREE.Mesh(geo, fm); if (v.verdeckt) vm.renderOrder = -1; scene.add(vm); if (!v.verdeckt) scene.add(linien(geo, v.thr || 35, lm)); }
+    for (const name of v.teile) {
+      // ids: jedes Teil in einer eigenen Vollfarbe (daraus entstehen später die einfachen Außenlinien)
+      let fm;
+      if (v.verdeckt) fm = tiefe(); else if (v.ids) fm = flat(v.ids[name] || '#ff0000'); else fm = shade(new THREE.Vector3(...(v.hell || [0, 0, 0])), clip);
+      if (clip && (v.verdeckt || v.ids)) fm.clippingPlanes = clip;
+      for (const geo of van[name] || []) { const vm = new THREE.Mesh(geo, fm); if (v.verdeckt) vm.renderOrder = -1; scene.add(vm); if (!v.verdeckt && !v.ids && !v.ohneLinien) scene.add(linien(geo, v.thr || 35, lm)); }
+    }
   }
   if (job.bodenplatte) {
+    const bp = job.bodenplatte;
     const s = new THREE.Shape(boden.umriss.map(([x, y]) => new THREE.Vector2(x, y)));
     const g = new THREE.ExtrudeGeometry(s, { depth: 28, bevelEnabled: false }); g.translate(0, 0, -13);
-    { const bm = new THREE.Mesh(g, job.bodenplatte.verdeckt ? tiefe() : shade(new THREE.Vector3(0.05, 0.03, 0))); if (job.bodenplatte.verdeckt) bm.renderOrder = -1; scene.add(bm); }
-    if (!job.bodenplatte.verdeckt) scene.add(linien(g, 30, new LineMaterial({ color: job.bodenplatte.farbe || '#5d5d59', linewidth: job.bodenplatte.lw || 1.4, resolution: res })));
+    const bm = new THREE.Mesh(g, bp.verdeckt ? tiefe() : shade(new THREE.Vector3(...(bp.id ? [0.5, 0.5, 0] : (bp.hell || [0.05, 0.03, 0]))))); if (bp.verdeckt) bm.renderOrder = -1; scene.add(bm);
+    if (!bp.verdeckt && !bp.id && !bp.ohneLinien) scene.add(linien(g, 30, new LineMaterial({ color: bp.farbe || '#5d5d59', linewidth: bp.lw || 1.4, resolution: res })));
   }
   const lmM = new LineMaterial({ color: job.farbe || '#1c1c1b', linewidth: job.lw || 1.8, resolution: res });
   for (const s of job.stuecke || []) {
@@ -99,8 +108,8 @@ window.zeichne = async (job) => {
       if (!s.modus || s.modus === 'zeichnung') scene.add(linien(g, 20, lmM, M));
     }
   }
-  renderer.render(scene, cam);
-  return renderer.domElement.toDataURL('image/png');
+  rr.render(scene, cam);
+  return rr.domElement.toDataURL('image/png');
 };
 window.done = true;
 </script></body></html>

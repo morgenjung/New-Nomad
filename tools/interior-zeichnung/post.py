@@ -13,8 +13,10 @@ def maske(im):
 def webp(im, name, q=82, lossless=False):
     p=WEB+name+'.webp'; im.save(p,'WEBP',quality=q, alpha_quality=90, method=6, lossless=lossless); return os.path.getsize(p)
 man={'rahmen':{'w':W,'h':H},'stuecke':{},'einzel':{}}
-v=klein('van',(W,H)); print('van', webp(v,'van',q=78))
-print('van klein', webp(klein('van-s',(1000,round(H*1000/W))),'van-s',q=80))
+import sys; sys.path.insert(0,'/tmp/three')
+from van import van_bild
+v=van_bild(OUT+'van-id.png',W).resize((W,H)); print('van', webp(v,'van',q=84))
+print('van klein', webp(van_bild(OUT+'van-id-s.png',1000).resize((1000,round(H*1000/W))),'van-s',q=84))
 for key,g in geo['stuecke'].items():
     m=klein('m-'+key,(W,H)); bb=m.split()[3].getbbox()
     bb=(max(0,bb[0]-2),max(0,bb[1]-2),min(W,bb[2]+2),min(H,bb[3]+2))
