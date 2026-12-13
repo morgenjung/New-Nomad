@@ -1,0 +1,42 @@
+---
+// Grundriss als ruhige Skizze: Levents Draufsicht des Sprinters, darin Möbel als Flächen.
+// Unterscheidet, was in jedem New Nomad gleich bleibt (fest) und was sich anpasst (frei).
+// Maße in mm, Fahrzeugkoordinaten: x nach hinten ab Vorderachse, y zur Beifahrerseite.
+import roh from '../assets/entwurf/sprinter-draufsicht-1zu30.svg?raw';
+import plan from '../data/interior-grundriss.json';
+export interface Stueck { name: string; x0: number; x1: number; y0: number; y1: number; art: 'fest' | 'frei' | 'neutral'; oben?: boolean }
+interface Props { stuecke: Stueck[]; label: string }
+const { stuecke, label } = Astro.props;
+const MM = plan.mm, BUG = 74.9, MITTE = 14.3, UEBERHANG = 1004;
+const wagen = roh.slice(roh.indexOf('</defs>') + 7, roh.lastIndexOf('</svg>'));
+const r = stuecke.map((s) => ({ ...s, x: BUG - (s.x1 + UEBERHANG) / MM, y: MITTE + s.y0 / MM, w: (s.x1 - s.x0) / MM, h: (s.y1 - s.y0) / MM }));
+---
+<svg class="kz" viewBox="6 2.6 56 23.4" role="img" aria-label={label}>
+  <g class="kz-wagen" set:html={wagen} />
+  <polygon class="kz-boden" points={plan.boden} />
+  {r.filter((s) => !s.oben).map((s) => (
+    <g class={`kz-st kz-st--${s.art}`}>
+      <rect x={s.x} y={s.y} width={s.w} height={s.h} />
+      <text x={s.x + s.w / 2} y={s.y + s.h / 2}>{s.name}</text>
+    </g>
+  ))}
+  {r.filter((s) => s.oben).map((s) => <rect class="kz-oben" x={s.x} y={s.y} width={s.w} height={s.h} />)}
+</svg>
+
+<style>
+  .kz { display: block; width: 100%; height: auto; letter-spacing: 0; }
+  .kz-wagen :global(*) { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .kz-wagen :global(.st0), .kz-wagen :global(.st2), .kz-wagen :global(.st3), .kz-wagen :global(.st6) { display: none; }
+  .kz-wagen :global(.st5) { fill: #fff; stroke: #000; stroke-width: 1.5px; }
+  .kz-wagen :global(.st1) { fill: #ececea; stroke: none; }
+  .kz-wagen :global(.st4) { fill: #d6d6d3; stroke: none; }
+  .kz-boden { fill: #fff; stroke: #000; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .kz-st rect { vector-effect: non-scaling-stroke; stroke: #000; stroke-width: 1px; }
+  .kz-st--fest rect { fill: #dcdad2; }
+  .kz-st--neutral rect { fill: #f0f0ee; }
+  .kz-st--frei rect { fill: #2f2f2d; }
+  .kz-st text { font: 400 1.35px/1 var(--font-body); text-anchor: middle; dominant-baseline: central; fill: #000; }
+  .kz-st--frei text { fill: #fff; }
+  .kz-oben { fill: none; stroke: #000; stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+  @media (max-width: 720px) { .kz-st text { font-size: 1.6px; } }
+</style>

@@ -7,12 +7,31 @@ import '@fontsource-variable/instrument-sans/wdth.css';
 import { business } from '../../site';
 import Raum from '../../components/Raum.astro';
 import RaumSchritte from '../../components/RaumSchritte.astro';
-import RaumPlaner from '../../components/RaumPlaner.astro';
-import MoebelEinzeln from '../../components/MoebelEinzeln.astro';
 import MoebelExplo from '../../components/MoebelExplo.astro';
-import Grundriss from '../../components/Grundriss.astro';
+import Konzept from '../../components/Konzept.astro';
+import type { Stueck } from '../../components/Konzept.astro';
+import Zeichnung from '../../components/Zeichnung.astro';
+import raum from '../../data/interior-raum.json';
 
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+
+// Zwei Grundrisse für den N° ONE. „Mit Bad“ ist der Stand aus dem Planungswerkzeug (Dezember 2026).
+// „Ohne Dusche“ ist eine Skizze nach Levents Beispiel: Küchenzeile und Hochschrank statt Nasszelle.
+const fest: Stueck[] = [
+  { name: 'Bank', x0: 1971, x1: 2592, y0: -869, y1: -14, art: 'fest' },
+  { name: '', x0: 3725, x1: 5505, y0: -760, y1: -506, art: 'fest', oben: true },
+];
+const technik: Stueck[] = [
+  { name: 'Technik', x0: 3743, x1: 5583, y0: -877, y1: -377, art: 'neutral' },
+  { name: 'Technik', x0: 4209, x1: 5582, y0: 292, y1: 885, art: 'neutral' },
+];
+const mitBad: Stueck[] = [...fest, ...technik, { name: 'Bad', x0: 2592, x1: 3726, y0: -890, y1: -144, art: 'frei' }];
+const ohneDusche: Stueck[] = [...fest, ...technik,
+  { name: 'Hochschrank', x0: 2592, x1: 3692, y0: -885, y1: -285, art: 'frei' },
+  { name: 'Küche', x0: 2650, x1: 4190, y0: 335, y1: 885, art: 'frei' },
+];
+const E = raum.einzel as Record<string, any>;
+const mm = (v: number) => Math.round(v).toLocaleString('de-DE');
 
 // Oberflächen aus der Materialdatenbank des Planungswerkzeugs (Farbtöne: Näherung, bis Fotos da sind)
 const oberflaechen = [
@@ -26,7 +45,7 @@ const oberflaechen = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>N° ONE Interior: Möbel nach Maß für dein Expeditionsmobil | New Nomad</title>
+  <title>Interior: zwei feste Grundrisse und der N° ONE | New Nomad</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
@@ -45,12 +64,12 @@ const oberflaechen = [
       <a class="box" href="/kontakt/?thema=N%C2%B0%20ONE">Preis einschätzen</a>
     </div>
   </header>
-  <p class="crumbs"><a href="#">Interior</a><span>•</span><a href="#">Kollektion</a><span>•</span>N° ONE</p>
+  <p class="crumbs"><a href="#">New Nomad</a><span>•</span>Interior</p>
 
   <main>
     <section class="title">
-      <h1>N° ONE</h1>
-      <p>Der Innenraum, den es nur einmal gibt.</p>
+      <h1>Interior</h1>
+      <p>Zwei Grundrisse stehen fest. Den dritten entwerfen wir mit dir.</p>
     </section>
 
     <figure class="full">
@@ -60,25 +79,78 @@ const oberflaechen = [
 
     <section class="intro">
       <p class="lede">Einen Sprinter ausbauen kann jeder. Den Unterschied macht, was du jeden Tag anfasst: die Front, die leise schließt, die Platte, auf der morgens der Kaffee steht, das Licht am Abend.</p>
-      <p>Beim N° ONE zeichnen wir jedes Möbel für dein Fahrzeug und bauen es in unserer Werkstatt in Braunschweig. Du wählst Grundriss, Fronten, Platten und Griffe. Wir sorgen dafür, dass alles zusammenpasst und auf der Piste hält.</p>
+      <p>Wir zeichnen jeden Innenraum selbst und bauen ihn in unserer Werkstatt in Braunschweig. Den N°6 und den N°7 gibt es mit festem Grundriss. Beim N° ONE setzen wir uns mit dir an den leeren Sprinter und entwerfen ein Konzept, das zu deinen Reisen passt.</p>
     </section>
 
-    <section class="block">
-      <h2>Von oben</h2>
-      <p class="sub">Derselbe Innenraum als Grundriss. Hier siehst du, wie viel Platz jedes Möbel am Boden braucht und wie breit der Gang bleibt. Tipp auf einen Punkt, dann steht das Möbel daneben.</p>
-      <Grundriss />
+    <section class="block" id="konzepte">
+      <h2>Drei Konzepte</h2>
+      <p class="sub">Alle drei stehen auf dem Sprinter. Der Unterschied ist, wie viel schon entschieden ist.</p>
+      <ul class="konzepte">
+        <li>
+          <div class="k-bild"><span>Grundriss folgt</span></div>
+          <h3>N°6</h3>
+          <dl><div><dt>6 m</dt><dd>Fahrzeuglänge</dd></div><div><dt>Fest</dt><dd>Grundriss</dd></div></dl>
+          <p>Der kurze. Ein Grundriss, den wir einmal zu Ende gedacht haben. Du wählst Farben und Oberflächen.</p>
+        </li>
+        <li>
+          <div class="k-bild"><span>Grundriss folgt</span></div>
+          <h3>N°7</h3>
+          <dl><div><dt>7 m</dt><dd>Fahrzeuglänge</dd></div><div><dt>Fest</dt><dd>Grundriss</dd></div></dl>
+          <p>Der lange. Derselbe Gedanke mit einem Meter mehr Raum. Du wählst Farben und Oberflächen.</p>
+        </li>
+        <li>
+          <div class="k-bild k-bild--plan"><Konzept stuecke={mitBad} label="Grundriss-Beispiel N° ONE von oben" /></div>
+          <h3>N° ONE</h3>
+          <dl><div><dt>6 oder 7 m</dt><dd>Fahrzeuglänge</dd></div><div><dt>Deiner</dt><dd>Grundriss</dd></div></dl>
+          <p>Das Einzelstück. Wir entwerfen das Konzept gemeinsam mit dir, für genau deine Art zu reisen.</p>
+        </li>
+      </ul>
     </section>
 
     <section class="block tinted">
-      <h2>So entsteht dein ONE</h2>
-      <p class="sub">Alle fangen mit demselben Fahrzeug an. Was danach passiert, zeigen wir dir Linie für Linie. Die Zeichnungen sind nicht gemalt: Sie kommen aus demselben Werkzeug wie später die Fertigungsdaten.</p>
-      <RaumSchritte />
+      <h2>Der N° ONE</h2>
+      <p class="sub">Beim ONE suchst du dir keine Bauteile aus einem Katalog aus. Wir nehmen den Sprinter als Grundriss und fragen, was du darin brauchst. Manches bleibt dabei immer gleich, anderes richtet sich nach dir.</p>
+
+      <div class="gleich">
+        <div class="gleich-kopf">
+          <h3>Was immer gleich bleibt</h3>
+          <p>Die Sitzbank und die Hängeschränke sind in jedem New Nomad dieselben. An ihnen ändern wir nichts, damit wir die Zeit für das haben, was bei dir anders ist.</p>
+        </div>
+        {(['sitzbank', 'haenge'] as const).map((key) => (
+          <figure>
+            <div class="gleich-bild"><div style={`width:${(Math.min(1, E[key].w / E[key].hh) * 78).toFixed(1)}%`}><Zeichnung m={`e-${key}`} k={`ek-${key}`} f={`ef-${key}`} w={E[key].w} h={E[key].hh} /></div></div>
+            <figcaption><strong>{key === 'haenge' ? 'Hängeschrank' : E[key].titel}</strong>{mm(E[key].b)} × {mm(E[key].t)} × {mm(E[key].h)} mm</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="frei">
+        <div class="frei-kopf">
+          <h3>Was sich dir anpasst</h3>
+          <p>Zwei Beispiele auf demselben Fahrzeug. Die dunklen Flächen sind das, was wir für dich entwerfen.</p>
+        </div>
+        <figure>
+          <Konzept stuecke={mitBad} label="Grundriss mit Bad von oben" />
+          <figcaption><strong>Mit Bad</strong>Nasszelle hinter der Sitzbank, Technik im Heck.</figcaption>
+        </figure>
+        <figure>
+          <Konzept stuecke={ohneDusche} label="Grundriss ohne Dusche von oben, mit Küchenzeile und Hochschrank" />
+          <figcaption><strong>Ohne Dusche</strong>Dafür eine Küchenzeile und ein Hochschrank, in dem deine Jacken hängen.</figcaption>
+        </figure>
+      </div>
+
+      <ul class="stell">
+        <li><strong>Küche</strong>Wie lang sie wird, was eingebaut ist und wie viele Schubkästen du brauchst.</li>
+        <li><strong>Hochschrank</strong>Mit Schubladen, Türen, einer Klappe oben oder einer Stange für Kleidung.</li>
+        <li><strong>Bad</strong>Mit Dusche oder ohne. Der Platz geht dann an etwas, das dir wichtiger ist.</li>
+        <li><strong>Farben und Oberflächen</strong>Sie machen aus jedem Grundriss deinen, auch beim N°6 und N°7.</li>
+      </ul>
     </section>
 
     <section class="block">
-      <h2>Jedes Möbel für sich</h2>
-      <p class="sub">Im fertigen Van siehst du ein Möbel nur von vorn. Hier steht jedes so da, wie wir es zeichnen: mit Maß, Plattenzahl und Gewicht. Die Front trägt jedes Mal eine andere Farbe aus unserer Kollektion.</p>
-      <MoebelEinzeln />
+      <h2>So entsteht dein ONE</h2>
+      <p class="sub">Wir fangen mit dem leeren Fahrzeug an und entwerfen gemeinsam. Was dabei passiert, zeigen wir dir Linie für Linie. Die Zeichnungen sind nicht gemalt: Sie kommen aus demselben Werkzeug wie später die Fertigungsdaten.</p>
+      <RaumSchritte />
     </section>
 
     <hr />
@@ -107,14 +179,6 @@ const oberflaechen = [
         <figure><div class="img img--sq" style="--t:#cac4b0"><span>Foto folgt: Klappe mit Beschlag, offen</span></div><figcaption>Klappe, Hängeschrank</figcaption></figure>
         <figure><div class="img img--sq" style="--t:#4e5754;--i:#f2efe9"><span>Foto folgt: Blende mit Magnet und Winkel</span></div><figcaption>Blende, Technikschrank</figcaption></figure>
       </div>
-    </section>
-
-    <hr />
-
-    <section class="block" id="planer">
-      <h2>Stell deinen Innenraum zusammen</h2>
-      <p class="sub">Auch Serienmöbel werden deine, wenn Farbe und Material stimmen. Beim N° ONE kommt der Grundriss dazu. Probier es aus: Die Zeichnung zeigt echte Möbel im echten Fahrzeug.</p>
-      <RaumPlaner />
     </section>
 
     <hr />
@@ -251,6 +315,29 @@ const oberflaechen = [
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
   .tinted { background: var(--feld); }
+  .ix h3 { font-size: var(--t-m); margin: 0; }
+
+  .konzepte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .k-bild { aspect-ratio: 4 / 3; background: var(--feld); display: grid; place-items: center; margin-bottom: 18px; padding: 0 6%; }
+  .k-bild .kz-st text { display: none; }
+  .k-bild span { font-size: var(--t-s); color: var(--soft); }
+  .konzepte h3 { font-size: var(--t-l); margin-bottom: 14px; }
+  .konzepte dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+  .konzepte dl div:last-child { text-align: right; }
+  .konzepte dt { font-size: var(--t-m); }
+  .konzepte dd { margin: 0; font-size: var(--t-s); color: var(--soft); }
+  .konzepte p { margin: 0; font-size: var(--t-s); color: var(--soft); max-width: 40ch; }
+
+  .gleich, .frei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr); gap: 20px; align-items: start; }
+  .frei { margin-top: clamp(56px, 7vw, 104px); }
+  .gleich-kopf p, .frei-kopf p { margin: 8px 0 0; font-size: var(--t-s); color: var(--soft); max-width: 32ch; }
+  .gleich-bild { aspect-ratio: 4 / 3; background: #fff; display: grid; place-items: center; }
+  .frei figure > svg { background: #fff; }
+  .gleich figcaption, .frei figcaption { display: flex; flex-direction: column; gap: 2px; font-size: var(--t-s); margin-top: 12px; color: var(--soft); }
+  .gleich figcaption strong, .frei figcaption strong { font-weight: 400; color: var(--ink); }
+  .stell { list-style: none; margin: clamp(56px, 7vw, 104px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .stell li { border-top: 1px solid var(--ink); padding-top: 12px; font-size: var(--t-s); color: var(--soft); display: flex; flex-direction: column; gap: 4px; }
+  .stell strong { font-weight: 400; color: var(--ink); }
   .macro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .macro figcaption { display: flex; flex-direction: column; gap: 2px; font-size: var(--t-s); margin-top: 12px; color: var(--soft); }
   .macro figcaption strong { font-weight: 400; color: var(--ink); }
@@ -280,7 +367,9 @@ const oberflaechen = [
     .bar nav { display: none; }
     .bar-actions .box:last-child { display: none; }
     .bar-actions .box { padding: 8px 14px 9px; }
-    .intro, .split, .pair, .designer .split { grid-template-columns: 1fr; }
+    .intro, .split, .pair, .designer .split, .konzepte, .gleich, .frei { grid-template-columns: 1fr; }
+    .konzepte { gap: 48px; }
+    .stell { grid-template-columns: 1fr 1fr; }
     .variants { grid-template-columns: 1fr 1fr; }
     .macro { grid-template-columns: 1fr 1fr; }
     .plan .img { min-height: 560px; aspect-ratio: auto; }
