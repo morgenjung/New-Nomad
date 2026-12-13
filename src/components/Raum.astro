@@ -1,0 +1,48 @@
+---
+// Fahrzeugansicht aus echten Daten: Karosserie Sprinter L3H2 (Herstellermodell, nur als einfache Außenlinien) und die Möbel aus dem Planungswerkzeug,
+// jedes Möbel als eigene Ebene, damit es sich ein- und ausblenden und einfärben lässt.
+// Bilder und Lagen erzeugt tools/interior-zeichnung (siehe LIESMICH dort).
+import raum from '../data/interior-raum.json';
+import Zeichnung from './Zeichnung.astro';
+interface Props { stuecke?: string[]; aus?: string[]; zonen?: boolean; label: string; lazy?: boolean; klein?: 'immer' | 'handy' }
+const { stuecke = [], aus = [], zonen = false, label, lazy = true, klein } = Astro.props;
+// Reihenfolge von hinten nach vorn, aus Sicht der Kamera (vorn rechts oben)
+const REIHE = ['technik', 'haenge', 'haenge_regal', 'nasszelle', 'sitzbank', 'technik_bfs'] as const;
+const liste = REIHE.filter((k) => stuecke.includes(k));
+const S = raum.stuecke as Record<string, any>;
+const ZONE: Record<string, string> = { sitzbank: 'Sitzen', nasszelle: 'Bad', technik: 'Technik', technik_bfs: 'Technik' };
+const zonenListe = Object.keys(ZONE).map((k) => {
+  const f = S[k].fuss as number[][];
+  return { name: ZONE[k], pts: f.map((p) => p.join(',')).join(' '), x: f.reduce((a, p) => a + p[0], 0) / 4, y: f.reduce((a, p) => a + p[1], 0) / 4 };
+});
+---
+<div class="raum" role="img" aria-label={label} style={`aspect-ratio:${raum.rahmen.w}/${raum.rahmen.h}`}>
+  <picture>
+    {klein === 'handy' && <source media="(max-width: 720px)" srcset="/entwurf/interior/van-s.webp" />}
+    <img class="raum-van" src={`/entwurf/interior/van${klein === 'immer' ? '-s' : ''}.webp`} alt="" width={raum.rahmen.w} height={raum.rahmen.h} loading={lazy ? 'lazy' : 'eager'} decoding="async" />
+  </picture>
+  {zonen && (
+    <>
+      <svg class="raum-zonen" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {zonenListe.map((z) => <polygon points={z.pts} />)}
+      </svg>
+      {zonenListe.map((z) => <span class="raum-zl" style={`left:${z.x}%;top:${z.y}%`}>{z.name}</span>)}
+    </>
+  )}
+  {liste.map((k) => (
+    <div class="raum-st" data-st={k} data-aus={aus.includes(k) ? '' : undefined} style={`left:${S[k].l}%;top:${S[k].o}%;width:${S[k].w}%`}>
+      <Zeichnung m={`m-${k}`} k={`k-${k}`} f={`f-${k}`} w={S[k].px[0]} h={S[k].px[1]} lazy={lazy} klein={klein} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .raum { position: relative; width: 100%; }
+  .raum-van { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .raum-st { position: absolute; transition: opacity .4s, transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s; }
+  .raum-st[data-aus] { opacity: 0; transform: translateY(-4%); visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .raum-zonen { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .raum-zonen polygon { fill: rgba(196, 160, 104, .28); stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+  .raum-zl { position: absolute; transform: translate(-50%, -50%); font-size: 11px; line-height: 1; background: #fff; padding: 3px 5px; white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .raum-st, .raum-st[data-aus] { transition: none; transform: none; } }
+</style>

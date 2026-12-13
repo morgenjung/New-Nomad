@@ -1,0 +1,26 @@
+---
+// Eine Zeichnung aus dem Planungswerkzeug in drei Ebenen: Linien auf Weiß, darüber Korpus- und Frontfläche zum Einfärben.
+// Die Farbe kommt von außen über --korpus und --front (Standard: weiß, also reine Linienzeichnung).
+// klein: zweite Fassung mit im Verhältnis kräftigeren Linien, für kleine Darstellung ('immer') oder nur am Handy ('handy').
+interface Props { m: string; k: string; f: string; w: number; h: number; lazy?: boolean; klein?: 'immer' | 'handy' }
+const { m, k, f, w, h, lazy = true, klein } = Astro.props;
+const B = '/entwurf/interior/';
+---
+<span class="zg">
+  <picture>
+    {klein === 'handy' && <source media="(max-width: 720px)" srcset={`${B}${m}-s.webp`} />}
+    <img src={`${B}${m}${klein === 'immer' ? '-s' : ''}.webp`} alt="" width={w} height={h} loading={lazy ? 'lazy' : 'eager'} decoding="async" />
+  </picture>
+  <i class="zg-k" style={`--m:url(${B}${k}.webp)`}></i>
+  <i class="zg-f" style={`--m:url(${B}${f}.webp)`}></i>
+</span>
+
+<style>
+  .zg { position: relative; display: block; isolation: isolate; }
+  .zg img { display: block; width: 100%; height: auto; }
+  .zg i { position: absolute; inset: 0; mix-blend-mode: multiply; transition: background-color .35s;
+    -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+  .zg-k { background-color: var(--korpus, #fff); }
+  .zg-f { background-color: var(--front, #fff); }
+  @media (prefers-reduced-motion: reduce) { .zg i { transition: none; } }
+</style>

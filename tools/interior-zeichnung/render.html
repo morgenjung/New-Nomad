@@ -1,0 +1,115 @@
+<!doctype html><html><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0); renderer.localClippingEnabled = true;
+document.body.appendChild(renderer.domElement);
+const rendererID = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+rendererID.setPixelRatio(1); rendererID.setClearColor(0x000000, 0); rendererID.localClippingEnabled = true;
+
+// Flächen leicht nach Richtung getönt: oben hell, Front etwas dunkler, Stirnseiten am dunkelsten
+const shade = (hell, clip) => new THREE.ShaderMaterial({
+  uniforms: { k: { value: hell } }, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+  clipping: !!clip, clippingPlanes: clip || [],
+  vertexShader: `
+#include <clipping_planes_pars_vertex>
+varying vec3 vW;
+void main(){
+  vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; vec4 mvPosition = viewMatrix*w;
+#include <clipping_planes_vertex>
+  gl_Position = projectionMatrix*mvPosition;
+}`,
+  fragmentShader: `
+#include <clipping_planes_pars_fragment>
+varying vec3 vW; uniform vec3 k;
+void main(){
+#include <clipping_planes_fragment>
+  vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
+  float s = 1.0 - k.x*abs(n.x) - k.y*abs(n.y) - k.z*abs(n.z); gl_FragColor = vec4(vec3(s), 1.0);
+}`,
+});
+const flat = (c) => new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+const tiefe = () => new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+
+const van = {}; let moebel = {}, boden = null;
+const ladeVan = () => new Promise((ok) => new GLTFLoader().load('van.glb', (g) => { g.scene.updateMatrixWorld(true);
+  g.scene.traverse((o) => { if (o.isMesh) { const geo = o.geometry.clone(); geo.applyMatrix4(o.matrixWorld); (van[o.name] ||= []).push(geo); } }); ok(); }));
+
+// Platte als Prisma: Profil (u,v) entlang der Zug-Achse von w0 bis w1
+function prisma(q) {
+  const s = new THREE.Shape(q.pts.map(([u, v]) => new THREE.Vector2(u, v)));
+  for (const h of q.holes || []) s.holes.push(new THREE.Path(h.map(([u, v]) => new THREE.Vector2(u, v))));
+  const g = new THREE.ExtrudeGeometry(s, { depth: q.w1 - q.w0, bevelEnabled: false, curveSegments: 1 });
+  g.translate(0, 0, q.w0);
+  const m = new THREE.Matrix4();
+  if (q.achse === 'x') m.set(0,0,1,0, 1,0,0,0, 0,1,0,0, 0,0,0,1);        // (u,v,w) -> (w,u,v)
+  else if (q.achse === 'y') m.set(1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,1);   // (u,v,w) -> (u,w,v)
+  g.applyMatrix4(m); return g;
+}
+function lage(st, frei) {
+  if (frei) return new THREE.Matrix4();
+  const x = new THREE.Vector3(...st.x_achse), z = new THREE.Vector3(0, 0, 1), y = new THREE.Vector3().crossVectors(z, x);
+  return new THREE.Matrix4().makeBasis(x, y, z).setPosition(...st.ursprung);
+}
+const linien = (geo, thr, mat, M) => { const l = new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(geo, thr)), mat); if (M) l.applyMatrix4(M); return l; };
+
+window.bereit = (async () => { await ladeVan(); moebel = await (await fetch('moebel.json')).json(); boden = await (await fetch('boden.json')).json(); return Object.keys(van); })();
+
+/* job: { w,h, box:[umin,umax,vmin,vmax], d:[x,y,z], van:{teile:[], thr, lw, farbe, clipx}, bodenplatte:bool,
+          stuecke:[{key, frei, modus:'zeichnung'|'maske'|'verdeckt', explo}], lw, farbe } */
+window.zeichne = async (job) => {
+  await window.bereit;
+  const { w: W, h: H, box } = job; const rr = job.ohneAA ? rendererID : renderer; rr.setSize(W, H);
+  const scene = new THREE.Scene();
+  const d = new THREE.Vector3(...job.d).normalize();
+  const cam = new THREE.OrthographicCamera(box[0], box[1], -box[2], -box[3], 1, 200000);
+  cam.up.set(0, 0, 1); cam.position.copy(d.clone().multiplyScalar(60000)); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
+  const res = new THREE.Vector2(W, H);
+  if (job.van) {
+    const v = job.van; let clip = v.clipx != null ? [new THREE.Plane(new THREE.Vector3(1, 0, 0), -v.clipx)] : null;
+    if (v.clipz != null) clip = [...(clip || []), new THREE.Plane(new THREE.Vector3(0, 0, 1), -v.clipz)];
+    const lm = new LineMaterial({ color: v.farbe || '#8d8d88', linewidth: v.lw || 1.2, resolution: res, clippingPlanes: clip || [] });
+    for (const name of v.teile) {
+      // ids: jedes Teil in einer eigenen Vollfarbe (daraus entstehen später die einfachen Außenlinien)
+      let fm;
+      if (v.verdeckt) fm = tiefe(); else if (v.ids) fm = flat(v.ids[name] || '#ff0000'); else fm = shade(new THREE.Vector3(...(v.hell || [0, 0, 0])), clip);
+      if (clip && (v.verdeckt || v.ids)) fm.clippingPlanes = clip;
+      for (const geo of van[name] || []) { const vm = new THREE.Mesh(geo, fm); if (v.verdeckt) vm.renderOrder = -1; scene.add(vm); if (!v.verdeckt && !v.ids && !v.ohneLinien) scene.add(linien(geo, v.thr || 35, lm)); }
+    }
+  }
+  if (job.bodenplatte) {
+    const bp = job.bodenplatte;
+    const s = new THREE.Shape(boden.umriss.map(([x, y]) => new THREE.Vector2(x, y)));
+    const g = new THREE.ExtrudeGeometry(s, { depth: 28, bevelEnabled: false }); g.translate(0, 0, -13);
+    const bm = new THREE.Mesh(g, bp.verdeckt ? tiefe() : shade(new THREE.Vector3(...(bp.id ? [0.5, 0.5, 0] : (bp.hell || [0.05, 0.03, 0]))))); if (bp.verdeckt) bm.renderOrder = -1; scene.add(bm);
+    if (!bp.verdeckt && !bp.id && !bp.ohneLinien) scene.add(linien(g, 30, new LineMaterial({ color: bp.farbe || '#5d5d59', linewidth: bp.lw || 1.4, resolution: res })));
+  }
+  const lmM = new LineMaterial({ color: job.farbe || '#1c1c1b', linewidth: job.lw || 1.8, resolution: res });
+  for (const s of job.stuecke || []) {
+    const st = moebel[s.key]; const M = lage(st, s.frei);
+    const hu = st.huelle, mitte = new THREE.Vector3((hu[0] + hu[1]) / 2, (hu[2] + hu[3]) / 2, (hu[4] + hu[5]) / 2);
+    for (const q of st.parts) {
+      const g = prisma(q);
+      if (s.explo) { // Teile vom Mittelpunkt weg schieben
+        const b = q.box, c = new THREE.Vector3((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2).sub(mitte);
+        const f = s.explo; g.translate(c.x * f[0], c.y * f[1], c.z * f[2]);
+      }
+      let fm;
+      if (s.modus === 'maske') fm = q.kat === (s.kat || 'front') ? flat(0x000000) : tiefe();
+      else if (s.modus === 'verdeckt') fm = tiefe();
+      else fm = shade(new THREE.Vector3(0.10, 0.045, 0));
+      const m = new THREE.Mesh(g, fm); m.applyMatrix4(M); if (fm.colorWrite === false) m.renderOrder = -1; scene.add(m);
+      if (!s.modus || s.modus === 'zeichnung') scene.add(linien(g, 20, lmM, M));
+    }
+  }
+  rr.render(scene, cam);
+  return rr.domElement.toDataURL('image/png');
+};
+window.done = true;
+</script></body></html>

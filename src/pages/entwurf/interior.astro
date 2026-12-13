@@ -1,0 +1,262 @@
+---
+// Entwurf „Interior“: Screendesign für New Nomad mit Fokus auf Möbel, Material und Möglichkeiten des N° ONE.
+// Stil-Inspiration (nur Haltung, nichts übernommen): ruhige skandinavische Kollektionsseiten von Küchenherstellern.
+// Eigenständige Testseite (noindex). Bildflächen sind Platzhalter in Materialtönen, bis Renderings/Fotos da sind.
+import '../../styles/global.css';
+import { business } from '../../site';
+import Raum from '../../components/Raum.astro';
+import RaumSchritte from '../../components/RaumSchritte.astro';
+import RaumPlaner from '../../components/RaumPlaner.astro';
+import MoebelEinzeln from '../../components/MoebelEinzeln.astro';
+import MoebelExplo from '../../components/MoebelExplo.astro';
+
+const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+
+// Oberflächen aus der Materialdatenbank des Planungswerkzeugs (Farbtöne: Näherung, bis Fotos da sind)
+const oberflaechen = [
+  { name: 'HPL, matt', note: '21 Dekore, von Weiß über Sand, Ziegel und Petrol bis Schwarz', tone: '#7c765a', ink: '#f1efe9' },
+  { name: 'Echtholzfurnier', note: 'Eiche, Asteiche, Esche, Nussbaum, Kastanie, Zirbe', tone: '#b08a5e', ink: '#2e2113' },
+  { name: 'Extrem matt', note: 'Samtige Oberfläche in Weiß, Grau, Petrol und Schwarz', tone: '#2f2f2d', ink: '#e8e5de' },
+];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>N° ONE Interior: Möbel nach Maß für dein Expeditionsmobil | New Nomad</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="ix">
+  <header class="bar">
+    <a class="brand" href="/">New Nomad</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#" aria-current="page">Interior</a>
+      <a href="#">N° ONE</a>
+      <a href="#">Serie</a>
+      <a href="#">Materialien</a>
+      <a href="#">Werkstatt</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="box" href="/kontakt/">Termin im Studio</a>
+      <a class="box" href="/kontakt/?thema=N%C2%B0%20ONE">Preis einschätzen</a>
+    </div>
+  </header>
+  <p class="crumbs"><a href="#">Interior</a><span>•</span><a href="#">Kollektion</a><span>•</span>N° ONE</p>
+
+  <main>
+    <section class="title">
+      <h1>N° ONE</h1>
+      <p>Der Innenraum, den es nur einmal gibt.</p>
+    </section>
+
+    <figure class="full">
+      <div class="full-raum"><Raum label="Sprinter L3H2 von innen: Sitzbank, Nasszelle, zwei Technikschränke und Hängeschrank als Zeichnung" stuecke={['technik', 'haenge', 'nasszelle', 'sitzbank', 'technik_bfs']} lazy={false} klein="handy" /></div>
+      <figcaption>Sprinter L3H2 mit Sitzbank, Nasszelle, zwei Technikschränken und Hängeschrank. Karosserie nach Herstellerdaten, Möbel aus unserem Planungswerkzeug, Stand Dezember 2026.</figcaption>
+    </figure>
+
+    <section class="intro">
+      <p class="lede">Einen Sprinter ausbauen kann jeder. Den Unterschied macht, was du jeden Tag anfasst: die Front, die leise schließt, die Platte, auf der morgens der Kaffee steht, das Licht am Abend.</p>
+      <p>Beim N° ONE zeichnen wir jedes Möbel für dein Fahrzeug und bauen es in unserer Werkstatt in Braunschweig. Du wählst Grundriss, Fronten, Platten und Griffe. Wir sorgen dafür, dass alles zusammenpasst und auf der Piste hält.</p>
+    </section>
+
+    <section class="block tinted">
+      <h2>So entsteht dein ONE</h2>
+      <p class="sub">Alle fangen mit demselben Fahrzeug an. Was danach passiert, zeigen wir dir Linie für Linie. Die Zeichnungen sind nicht gemalt: Sie kommen aus demselben Werkzeug wie später die Fertigungsdaten.</p>
+      <RaumSchritte />
+    </section>
+
+    <section class="block">
+      <h2>Jedes Möbel für sich</h2>
+      <p class="sub">Im fertigen Van siehst du ein Möbel nur von vorn. Hier steht jedes so da, wie wir es zeichnen: mit Maß, Plattenzahl und Gewicht. Die Front trägt jedes Mal eine andere Farbe aus unserer Kollektion.</p>
+      <MoebelEinzeln />
+    </section>
+
+    <hr />
+
+    <section class="block">
+      <h2>Oberflächen</h2>
+      <p class="sub">Fast alle Platten haben einen Kern aus leichtem Sperrholz. Das spart Gewicht, das du lieber für Wasser und Ausrüstung hast.</p>
+      <div class="variants" data-variants>
+        {oberflaechen.map((f, i) => (
+          <figure class={i === 0 ? 'is-on' : ''}>
+            <div class="img img--tall" style={`--t:${f.tone};--i:${f.ink}`}><span>Foto folgt: {f.name}</span></div>
+            <figcaption><strong>{f.name}</strong>{f.note}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="block split">
+      <div>
+        <h2>Beschläge</h2>
+        <p class="sub">Die Klappen der Hängeschränke öffnen mit Free-space-Beschlägen von Häfele, Schubkästen laufen in Legrabox von Blum. Die Sitzbank ist mit Cabineo von Lamello verbunden, also verschraubt und nicht nur geklebt. Die Blenden am Technikschrank hängen in Winkeln und halten mit Magneten.</p>
+      </div>
+      <div class="pair">
+        <figure><div class="img img--sq" style="--t:#cac4b0"><span>Foto folgt: Klappe mit Beschlag, offen</span></div><figcaption>Klappe, Hängeschrank</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#4e5754;--i:#f2efe9"><span>Foto folgt: Blende mit Magnet und Winkel</span></div><figcaption>Blende, Technikschrank</figcaption></figure>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="block" id="planer">
+      <h2>Stell deinen Innenraum zusammen</h2>
+      <p class="sub">Auch Serienmöbel werden deine, wenn Farbe und Material stimmen. Beim N° ONE kommt der Grundriss dazu. Probier es aus: Die Zeichnung zeigt echte Möbel im echten Fahrzeug.</p>
+      <RaumPlaner />
+    </section>
+
+    <hr />
+
+    <section class="block">
+      <h2>Aus der Nähe</h2>
+      <p class="sub">Andere fotografieren den fertigen Van von weitem. Wir zeigen dir, woraus ein Möbel besteht. Hier ist der Technikschrank von der Fahrerseite, einmal auseinandergezogen.</p>
+      <MoebelExplo />
+      <div class="macro">
+        <figure><div class="img img--sq" style="--t:#d9cfc0"><span>Makro folgt</span></div><figcaption><strong>Kante</strong>Foto aus der Werkstatt folgt</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#cac4b0"><span>Makro folgt</span></div><figcaption><strong>Fuge</strong>Foto aus der Werkstatt folgt</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#a8a6a0"><span>Makro folgt</span></div><figcaption><strong>Beschlag</strong>Foto aus der Werkstatt folgt</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#282828;--i:#e8e5de"><span>Makro folgt</span></div><figcaption><strong>Oberfläche</strong>Foto aus der Werkstatt folgt</figcaption></figure>
+      </div>
+      <p class="center"><a class="box" href="/kontakt/?thema=Muster">Muster in der Werkstatt ansehen</a></p>
+    </section>
+
+    <hr />
+
+    <section class="block designer">
+      <h2>Gestaltet in Braunschweig</h2>
+      <div class="split">
+        <figure><div class="img img--port" style="--t:#cfc8bb"><span>Foto folgt: Levent am Zeichentisch</span></div></figure>
+        <p class="sub">New Nomad ist ein Designstudio mit eigener Werkstatt. Levent Demir kommt aus dem Design und zeichnet jeden Innenraum selbst. Gebaut wird ein paar Schritte weiter, von Hand und in kleiner Stückzahl. So geht zwischen Entwurf und fertigem Möbel nichts verloren.</p>
+      </div>
+    </section>
+
+    <section class="plan">
+      <div class="img" style="--t:#2f2f2d;--i:#e8e5de"><span>Foto folgt: Werkstatt, Möbel im Bau</span></div>
+      <div class="plan-copy">
+        <h2>Plane deinen N° ONE</h2>
+        <p>Komm in die Werkstatt, fass die Materialien an und erzähl uns, wohin du willst. Danach zeichnen wir den ersten Grundriss.</p>
+        <p><a class="box box--light" href="/kontakt/">Termin im Studio</a> <a class="textlink textlink--light" href={tel}>{business.phoneDisplay}</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>New Nomad · Designstudio &amp; Werkstatt · {business.street}, {business.zip} {business.city}</span>
+    <span><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/agb/">AGB</a></span>
+  </footer>
+
+  <script>
+    // Ausführung wählen: angeklickte Front hervorheben
+    document.querySelectorAll<HTMLElement>('[data-variants] figure').forEach((f, _, all) => {
+      f.tabIndex = 0;
+      const on = () => all.forEach((x) => x.classList.toggle('is-on', x === f));
+      f.addEventListener('click', on);
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on(); } });
+    });
+  </script>
+</body>
+</html>
+
+<style is:global>
+  .ix {
+    --bg: #ffffff;
+    --ink: #1c1c1b;
+    --soft: #6d6b66;
+    --line: #e6e4df;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--font-body);
+  }
+  .ix a { text-decoration: none; color: inherit; }
+  .ix h1, .ix h2, .ix h3 { font-family: var(--font-body); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; }
+  .ix hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 16px 24px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .brand { font: 600 18px/1 var(--font-display); letter-spacing: -0.01em; }
+  .bar nav { display: flex; gap: 36px; }
+  .bar nav a { padding: 6px 0; border-bottom: 1px solid transparent; }
+  .bar nav a[aria-current], .bar nav a:hover { border-color: var(--ink); }
+  .bar-actions { justify-self: end; display: flex; gap: 12px; }
+  .box { display: inline-block; border: 1px solid var(--ink); padding: 9px 16px; font-size: 13px; transition: background .2s, color .2s; }
+  .box:hover { background: var(--ink); color: var(--bg); }
+  .box--light { border-color: #f1efe9; color: #f1efe9; }
+  .box--light:hover { background: #f1efe9; color: var(--ink); }
+  .textlink { border-bottom: 1px solid currentColor; font-size: 14px; padding-bottom: 2px; }
+  .textlink--light { color: #f1efe9; margin-left: 20px; }
+  .crumbs { display: flex; gap: 12px; padding: 10px 24px; font-size: 12px; margin: 0; }
+  .crumbs span { color: var(--soft); }
+
+  .title { padding: clamp(60px, 9vw, 120px) clamp(24px, 7vw, 104px) clamp(48px, 6vw, 80px); }
+  .title h1 { font-size: clamp(22px, 1.8vw, 28px); margin-bottom: 6px; }
+  .title p { margin: 0; color: var(--soft); font-size: clamp(17px, 1.3vw, 20px); }
+
+  .img { position: relative; background: var(--t, #ddd); color: var(--i, rgba(0,0,0,.55)); aspect-ratio: 16 / 9; display: flex; align-items: flex-end; }
+  .img span { font-size: 12px; padding: 14px 16px; opacity: .75; }
+  .img--tall { aspect-ratio: 3 / 4; }
+  .img--sq { aspect-ratio: 1; }
+  .img--wide { aspect-ratio: 4 / 3; }
+  .img--port { aspect-ratio: 4 / 5; }
+  .ix figure { margin: 0; }
+  .full { background: #f6f4ee; padding: clamp(24px, 4vw, 56px) clamp(16px, 7vw, 104px) 20px; --front: #7c765a; }
+  .full-raum { max-width: 1180px; margin: 0 auto; }
+  .full figcaption { max-width: 1180px; margin: 14px auto 0; font-size: 12px; color: var(--soft); }
+
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding: clamp(72px, 9vw, 140px) clamp(24px, 7vw, 104px); }
+  .lede { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.4; margin: 0; }
+  .intro p:not(.lede) { color: var(--soft); margin: 0; max-width: 46ch; align-self: end; }
+
+  .block { padding: clamp(64px, 8vw, 120px) clamp(24px, 7vw, 104px); }
+  .block h2 { font-size: clamp(22px, 1.8vw, 28px); margin-bottom: 14px; }
+  .sub { color: var(--soft); max-width: 56ch; margin: 0 0 40px; }
+  .center { text-align: center; margin: 56px 0 0; }
+
+  .variants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .variants figure { cursor: pointer; outline-offset: 6px; }
+  .variants figcaption, .pair figcaption { display: flex; flex-direction: column; font-size: 13px; margin-top: 12px; color: var(--soft); }
+  .variants figcaption strong { font-weight: 400; color: var(--ink); font-size: 14px; }
+  .variants figure .img { transition: transform .5s var(--ease); }
+  .variants figure.is-on figcaption strong { border-bottom: 1px solid var(--ink); align-self: flex-start; }
+  .variants figure:hover .img { transform: scale(.985); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .split--rev > figure { order: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+
+
+  .tinted { background: #f6f4ee; }
+  .macro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .macro figcaption { display: flex; flex-direction: column; font-size: 13px; margin-top: 12px; color: var(--soft); }
+  .macro figcaption strong { font-weight: 400; color: var(--ink); font-size: 14px; }
+  .macro { margin-top: clamp(48px, 6vw, 88px); }
+  .designer .split { margin-top: 28px; grid-template-columns: minmax(0, 420px) 1fr; }
+  .designer .sub { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: var(--ink); align-self: end; }
+
+  .plan { position: relative; background: #2f2f2d; color: #f1efe9; }
+  .plan .img { aspect-ratio: 21 / 8; }
+  .plan-copy { position: absolute; left: clamp(24px, 7vw, 104px); bottom: clamp(32px, 5vw, 72px); max-width: 520px; }
+  .plan-copy h2 { font-size: clamp(26px, 2.4vw, 36px); margin-bottom: 12px; }
+  .plan-copy p { color: rgba(241,239,233,.8); }
+
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 24px; font-size: 12px; color: var(--soft); }
+  .foot a { margin-left: 18px; }
+
+  @media (max-width: 960px) {
+    .bar { grid-template-columns: 1fr auto; }
+    .bar nav { display: none; }
+    .bar-actions .box:last-child { display: none; }
+    .intro, .split, .pair, .designer .split { grid-template-columns: 1fr; }
+    .variants { grid-template-columns: 1fr 1fr; }
+    .macro { grid-template-columns: 1fr 1fr; }
+      .plan .img { min-height: 560px; aspect-ratio: auto; }
+  }
+  @media (max-width: 560px) {
+      .variants { grid-template-columns: 1fr; }
+    .variants figure .img { aspect-ratio: 4 / 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { .variants figure .img { transition: none; } }
+</style>

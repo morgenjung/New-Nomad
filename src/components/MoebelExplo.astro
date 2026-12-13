@@ -1,0 +1,32 @@
+---
+// Ein Möbel in seine Platten zerlegt (Explosionszeichnung aus dem Planungswerkzeug), daneben die Stückliste.
+import raum from '../data/interior-raum.json';
+import Zeichnung from './Zeichnung.astro';
+const x = raum.explo as { key: string; w: number; hh: number; teile: { name: string; typ: string; mass: number[] }[] };
+const st = (raum.einzel as Record<string, any>)[x.key];
+const kg = (v: number) => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+---
+<div class="explo">
+  <figure>
+    <Zeichnung m={`x-${x.key}`} k={`xk-${x.key}`} f={`xf-${x.key}`} w={x.w} h={x.hh} klein="handy" />
+  </figure>
+  <div class="liste">
+    <h3>{st.titel}</h3>
+    <p class="kopf">{st.platten} Platten · {kg(st.kg)} kg · jede einzeln gezeichnet</p>
+    <ol>
+      {x.teile.map((t) => <li><span>{t.name}</span><span>{t.mass[0]} × {t.mass[1]} mm</span></li>)}
+    </ol>
+  </div>
+</div>
+
+<style>
+  .explo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; --front: #7c765a; }
+  figure { margin: 0; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  .kopf { color: var(--soft); font-size: 13px; margin: 0 0 18px; }
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: t; border-top: 1px solid var(--line); }
+  li { counter-increment: t; display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
+  li::before { content: counter(t, decimal-leading-zero); color: var(--soft); }
+  li span:last-child { color: var(--soft); }
+  @media (max-width: 960px) { .explo { grid-template-columns: 1fr; } }
+</style>

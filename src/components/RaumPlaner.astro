@@ -1,0 +1,141 @@
+---
+// Planer mit echten Möbeln im echten Fahrzeug. Serie: Grundriss steht fest, Farben sind frei. N° ONE: alles frei.
+// Möbel, Plattenzahl und Gewicht kommen aus dem Planungswerkzeug (src/data/interior-raum.json),
+// die Farbnamen aus der Materialdatenbank. Die Farbwerte sind Näherungen, keine Muster.
+import raum from '../data/interior-raum.json';
+import Raum from './Raum.astro';
+const S = raum.stuecke as Record<string, any>;
+const m = (mm: number) => (mm / 1000).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const gruppen = [
+  { id: 'sitzen', name: 'Sitzen', opt: [{ id: 'sitzbank', name: 'Sitzbank mit Rückenteil' }] },
+  { id: 'bad', name: 'Bad', opt: [{ id: 'nasszelle', name: 'Nasszelle' }] },
+  { id: 'fs', name: 'Fahrerseite', opt: [{ id: 'technik', name: `Technikschrank, ${m(S.technik.b)} m` }] },
+  { id: 'oben', name: 'Darüber', opt: [{ id: 'haenge', name: 'Hängeschrank mit drei Klappen' }, { id: 'haenge_regal', name: 'Hängeregal, offen' }] },
+  { id: 'bfs', name: 'Beifahrerseite', opt: [{ id: 'technik_bfs', name: `Technikschrank, ${m(S.technik_bfs.b)} m` }] },
+];
+const alle = gruppen.flatMap((g) => g.opt.map((o) => o.id));
+// doppelte Farbwerte (Gris Nube / Niebla) nur einmal zeigen
+const dekore = (raum.dekore as { name: string; c: string }[]).filter((d, i, a) => a.findIndex((x) => x.c === d.c) === i);
+const hell = (c: string) => { const n = parseInt(c.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255); };
+const fronten = [...dekore].sort((a, b) => hell(b.c) - hell(a.c));
+const korpusNamen = ['White 2125/2261', 'Linen Beige 2514', 'Latte 2167', 'Taupe 2165', 'Shadow 2259', 'Black 2110/2260'];
+const korpus = korpusNamen.map((n) => dekore.find((d) => d.name === n)!).filter(Boolean);
+const startFront = 'Bonsai 2325';
+const f0 = fronten.find((d) => d.name === startFront) ?? fronten[0];
+---
+<div class="planer" data-planer data-modus="one" style={`--front:${f0.c};--korpus:${korpus[0].c}`}>
+  <div class="stage">
+    <div class="modus" role="radiogroup" aria-label="Modell">
+      <button type="button" role="radio" aria-checked="false" data-modus-btn="serie">N°6 / N°7 · Serie</button>
+      <button type="button" role="radio" aria-checked="true" data-modus-btn="one">N° ONE · Einzelstück</button>
+    </div>
+    <Raum label="Zeichnung des Innenraums mit deiner Auswahl" stuecke={alle} aus={['haenge_regal']} klein="handy" />
+    <p class="summe" aria-live="polite"><span data-summe></span></p>
+    <p class="hint" data-hint>Beim N° ONE ist alles frei. Wähle rechts, die Zeichnung baut sich mit.</p>
+  </div>
+
+  <div class="panel">
+    {gruppen.map((g) => (
+      <fieldset class="grp" data-grp={g.id}>
+        <legend>{g.name}</legend>
+        {g.opt.map((o, i) => (
+          <label class="opt"><input type="radio" name={`p-${g.id}`} value={o.id} checked={i === 0} data-platten={S[o.id].platten} data-kg={S[o.id].kg} /><span>{o.name}</span></label>
+        ))}
+        <label class="opt"><input type="radio" name={`p-${g.id}`} value="" /><span>Ohne</span></label>
+      </fieldset>
+    ))}
+    <fieldset class="grp">
+      <legend>Fronten</legend>
+      <div class="farben">{fronten.map((f) => (
+        <label title={f.name}><input type="radio" name="p-front" value={f.c} data-name={f.name} checked={f.name === f0.name} /><i style={`--c:${f.c}`}></i><span class="sr">{f.name}</span></label>
+      ))}</div>
+      <p class="farbname"><span data-front-name>{f0.name}</span> · HPL matt</p>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>Korpus</legend>
+      <div class="farben">{korpus.map((p, i) => (
+        <label title={p.name}><input type="radio" name="p-korpus" value={p.c} data-name={p.name} checked={i === 0} /><i style={`--c:${p.c}`}></i><span class="sr">{p.name}</span></label>
+      ))}</div>
+      <p class="farbname"><span data-korpus-name>{korpus[0].name}</span> · HPL matt</p>
+    </fieldset>
+    <a class="box" href="/kontakt/?thema=N%C2%B0%20ONE" data-send>Mit dieser Auswahl anfragen</a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-planer]').forEach((root) => {
+    const ebenen = [...root.querySelectorAll<HTMLElement>('[data-st]')];
+    const gruppen = [...root.querySelectorAll<HTMLElement>('[data-grp]')];
+    const val = (n: string) => root.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`);
+    const update = () => {
+      const gewaehlt = gruppen.map((g) => val('p-' + g.dataset.grp)).filter((i): i is HTMLInputElement => !!i && i.value !== '');
+      const an = new Set(gewaehlt.map((i) => i.value));
+      ebenen.forEach((e) => { if (an.has(e.dataset.st!)) e.removeAttribute('data-aus'); else e.setAttribute('data-aus', ''); });
+      const platten = gewaehlt.reduce((a, i) => a + Number(i.dataset.platten), 0);
+      const kg = gewaehlt.reduce((a, i) => a + Number(i.dataset.kg), 0);
+      root.querySelector('[data-summe]')!.textContent = gewaehlt.length
+        ? `${gewaehlt.length} Möbel · ${platten} Platten · ${Math.round(kg)} kg Plattengewicht`
+        : 'Leerer Laderaum. Fang rechts an.';
+      const f = val('p-front'), k = val('p-korpus');
+      if (f) { root.style.setProperty('--front', f.value); root.querySelector('[data-front-name]')!.textContent = f.dataset.name!; }
+      if (k) { root.style.setProperty('--korpus', k.value); root.querySelector('[data-korpus-name]')!.textContent = k.dataset.name!; }
+    };
+    const setModus = (m: string) => {
+      const serie = m === 'serie';
+      root.dataset.modus = m;
+      root.querySelectorAll<HTMLButtonElement>('[data-modus-btn]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.modusBtn === m)));
+      // Serie: der Grundriss aus dem Projekt steht fest (jeweils die erste Möglichkeit)
+      gruppen.forEach((g) => g.querySelectorAll<HTMLInputElement>('input').forEach((i, n) => { i.disabled = serie; if (serie) i.checked = n === 0; }));
+      root.querySelector('[data-hint]')!.textContent = serie
+        ? 'In Serie steht der Grundriss fest. Fronten und Korpus wählst du trotzdem selbst.'
+        : 'Beim N° ONE ist alles frei. Wähle rechts, die Zeichnung baut sich mit.';
+      update();
+    };
+    root.addEventListener('change', update);
+    root.querySelectorAll<HTMLButtonElement>('[data-modus-btn]').forEach((b) => b.addEventListener('click', () => setModus(b.dataset.modusBtn!)));
+    root.querySelector('[data-send]')?.addEventListener('click', () => {
+      const lines = [...root.querySelectorAll<HTMLElement>('fieldset')].map((fs) => {
+        const c = fs.querySelector<HTMLInputElement>('input:checked');
+        const name = c?.dataset.name ?? c?.closest('label')?.textContent?.trim();
+        return `- ${fs.querySelector('legend')!.textContent}: ${name}`;
+      });
+      sessionStorage.setItem('nn-packliste', `Meine Auswahl (${root.dataset.modus === 'serie' ? 'Serie' : 'N° ONE'}):\n${lines.join('\n')}\n\n`);
+    });
+    update();
+  });
+</script>
+
+<style>
+  .planer { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .stage { position: sticky; top: 80px; }
+  .modus { display: inline-flex; border: 1px solid var(--ink); margin-bottom: 24px; }
+  .modus button { font: inherit; font-size: 13px; padding: 9px 14px; background: none; border: 0; cursor: pointer; color: var(--ink); }
+  .modus button[aria-checked="true"] { background: var(--ink); color: #fff; }
+  .summe { font-size: 14px; margin: 18px 0 0; font-variant-numeric: tabular-nums; }
+  .hint { color: var(--soft); font-size: 13px; margin: 6px 0 0; }
+  .panel { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .grp { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 18px 0; min-width: 0; }
+  .grp legend { float: left; width: 100%; font-size: 14px; margin-bottom: 10px; }
+  .opt { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--soft); padding: 3px 0; cursor: pointer; clear: both; }
+  .opt input { accent-color: var(--ink); margin: 0; }
+  .opt input:checked + span { color: var(--ink); }
+  .opt input:disabled + span { opacity: .45; }
+  .planer[data-modus="serie"] .opt input:checked:disabled + span { opacity: 1; }
+  .farben { display: flex; gap: 8px; flex-wrap: wrap; clear: both; }
+  .farben label { cursor: pointer; }
+  .farben input { position: absolute; opacity: 0; }
+  .farben i { display: block; width: 30px; height: 30px; background: var(--c); outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
+  .farben input:checked + i { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--ink); }
+  .farben input:focus-visible + i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+  .farbname { font-size: 12px; color: var(--soft); margin: 10px 0 0; }
+  .panel .box { margin-top: 24px; text-align: center; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 960px) {
+    .planer { grid-template-columns: 1fr; }
+    .stage { top: 58px; z-index: 2; background: #fff; padding: 12px 0 8px; border-bottom: 1px solid var(--line); }
+    .stage > :global(.raum) { width: auto; height: 32vh; margin: 0 auto; }
+    .modus { margin-bottom: 12px; }
+    .summe { font-size: 13px; margin-top: 8px; text-align: center; }
+    .hint { display: none; }
+  }
+</style>

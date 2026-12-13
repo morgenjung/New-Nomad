@@ -1,0 +1,705 @@
+{
+ "rahmen": {
+  "w": 1800,
+  "h": 1429
+ },
+ "stuecke": {
+  "technik": {
+   "titel": "Technikschrank Fahrerseite",
+   "b": 1840.0,
+   "t": 500.0,
+   "h": 750.0,
+   "platten": 15,
+   "beschlaege": 3,
+   "kg": 28.93,
+   "l": 18.833,
+   "o": 26.732,
+   "w": 37.833,
+   "hh": 34.64,
+   "px": [
+    681,
+    495
+   ],
+   "fuss": [
+    [
+     19.14,
+     47.38
+    ],
+    [
+     50.27,
+     61.02
+    ],
+    [
+     56.36,
+     55.87
+    ],
+    [
+     25.23,
+     42.23
+    ]
+   ],
+   "oben": [
+    37.75,
+    36.19
+   ],
+   "mitte": [
+    34.71,
+    46.48
+   ]
+  },
+  "haenge": {
+   "titel": "Hängeschrank mit Klappen",
+   "b": 1780.0,
+   "t": 235.4,
+   "h": 315.0,
+   "platten": 15,
+   "beschlaege": 6,
+   "kg": 13.27,
+   "l": 21.722,
+   "o": 1.54,
+   "w": 33.833,
+   "hh": 23.093,
+   "px": [
+    609,
+    330
+   ],
+   "fuss": [
+    [
+     22.03,
+     11.01
+    ],
+    [
+     52.14,
+     24.21
+    ],
+    [
+     55.23,
+     21.59
+    ],
+    [
+     25.13,
+     8.39
+    ]
+   ],
+   "oben": [
+    38.63,
+    9.06
+   ],
+   "mitte": [
+    37.09,
+    13.99
+   ]
+  },
+  "haenge_regal": {
+   "titel": "Hängeregal offen",
+   "b": 1230.0,
+   "t": 300.0,
+   "h": 315.0,
+   "platten": 9,
+   "beschlaege": 0,
+   "kg": 6.89,
+   "l": 21.167,
+   "o": 1.54,
+   "w": 25.111,
+   "hh": 19.454,
+   "px": [
+    452,
+    278
+   ],
+   "fuss": [
+    [
+     21.47,
+     11.48
+    ],
+    [
+     42.28,
+     20.6
+    ],
+    [
+     45.93,
+     17.51
+    ],
+    [
+     25.13,
+     8.39
+    ]
+   ],
+   "oben": [
+    33.7,
+    7.25
+   ],
+   "mitte": [
+    31.88,
+    12.42
+   ]
+  },
+  "nasszelle": {
+   "titel": "Nasszelle",
+   "b": 1134.0,
+   "t": 726.886,
+   "h": 1909.73,
+   "platten": 5,
+   "beschlaege": 0,
+   "kg": 38.02,
+   "l": 47.389,
+   "o": 14.556,
+   "w": 28.944,
+   "hh": 57.733,
+   "px": [
+    521,
+    825
+   ],
+   "fuss": [
+    [
+     47.72,
+     63.54
+    ],
+    [
+     66.9,
+     71.94
+    ],
+    [
+     75.98,
+     64.26
+    ],
+    [
+     56.8,
+     55.86
+    ]
+   ],
+   "oben": [
+    61.85,
+    19.99
+   ],
+   "mitte": [
+    57.31,
+    45.79
+   ]
+  },
+  "sitzbank": {
+   "titel": "Sitzbank",
+   "b": 854.8,
+   "t": 621.4,
+   "h": 1286.4,
+   "platten": 9,
+   "beschlaege": 1,
+   "kg": 18.71,
+   "l": 65.0,
+   "o": 35.339,
+   "w": 21.167,
+   "hh": 42.547,
+   "px": [
+    381,
+    608
+   ],
+   "fuss": [
+    [
+     75.83,
+     77.89
+    ],
+    [
+     86.24,
+     69.09
+    ],
+    [
+     75.73,
+     64.48
+    ],
+    [
+     65.32,
+     73.28
+    ]
+   ],
+   "oben": [
+    75.78,
+    41.61
+   ],
+   "mitte": [
+    81.03,
+    58.7
+   ]
+  },
+  "technik_bfs": {
+   "titel": "Technikschrank Beifahrerseite",
+   "b": 1373.2,
+   "t": 593.2,
+   "h": 662.0,
+   "platten": 11,
+   "beschlaege": 3,
+   "kg": 31.04,
+   "l": 3.444,
+   "o": 40.448,
+   "w": 31.111,
+   "hh": 30.161,
+   "px": [
+    560,
+    431
+   ],
+   "fuss": [
+    [
+     34.24,
+     64.45
+    ],
+    [
+     11.02,
+     54.27
+    ],
+    [
+     3.79,
+     60.38
+    ],
+    [
+     27.02,
+     70.56
+    ]
+   ],
+   "oben": [
+    19.02,
+    47.19
+   ],
+   "mitte": [
+    22.63,
+    51.75
+   ]
+  }
+ },
+ "einzel": {
+  "sitzbank": {
+   "titel": "Sitzbank",
+   "b": 854.8,
+   "t": 621.4,
+   "h": 1286.4,
+   "platten": 9,
+   "beschlaege": 1,
+   "kg": 18.71,
+   "w": 345,
+   "hh": 520,
+   "teile": [
+    "Außenseite links",
+    "Außenseite rechts",
+    "Front",
+    "Kopfteil",
+    "Mittelseite links",
+    "Mittelseite rechts",
+    "Rückenteil",
+    "Sitzfläche",
+    "Sockel"
+   ]
+  },
+  "nasszelle": {
+   "titel": "Nasszelle",
+   "b": 1134.0,
+   "t": 726.886,
+   "h": 1909.73,
+   "platten": 5,
+   "beschlaege": 0,
+   "kg": 38.02,
+   "w": 308,
+   "hh": 520,
+   "teile": [
+    "Deckenplatte",
+    "Front",
+    "Rückwand Dibond",
+    "Seitenwand links",
+    "Seitenwand rechts"
+   ]
+  },
+  "technik": {
+   "titel": "Technikschrank Fahrerseite",
+   "b": 1840.0,
+   "t": 500.0,
+   "h": 750.0,
+   "platten": 15,
+   "beschlaege": 3,
+   "kg": 28.93,
+   "w": 520,
+   "hh": 393,
+   "teile": [
+    "Blende Mitte",
+    "Blende links",
+    "Blende rechts",
+    "Boden",
+    "Deckel",
+    "Mittelwand",
+    "Mittelwand 2",
+    "Rücktraverse 1",
+    "Rücktraverse 2",
+    "Rücktraverse 3",
+    "Seite links",
+    "Seite links hinten (schräg)",
+    "Seite rechts",
+    "Sockelblende",
+    "Technik-Rückwand"
+   ]
+  },
+  "haenge": {
+   "titel": "Hängeschrank mit Klappen",
+   "b": 1780.0,
+   "t": 235.4,
+   "h": 315.0,
+   "platten": 15,
+   "beschlaege": 6,
+   "kg": 13.27,
+   "w": 520,
+   "hh": 305,
+   "teile": [
+    "Abschlussseite links",
+    "Abschlussseite rechts",
+    "Boden",
+    "Deckelleiste",
+    "Klappe M1",
+    "Klappe M2",
+    "Klappe M3",
+    "Seite M1 links",
+    "Seite M1 rechts",
+    "Seite M2 links",
+    "Seite M2 rechts",
+    "Seite M3 links",
+    "Seite M3 rechts",
+    "Traverse hinten oben",
+    "Traverse hinten unten"
+   ]
+  },
+  "haenge_regal": {
+   "titel": "Hängeregal offen",
+   "b": 1230.0,
+   "t": 300.0,
+   "h": 315.0,
+   "platten": 9,
+   "beschlaege": 0,
+   "kg": 6.89,
+   "w": 520,
+   "hh": 342,
+   "teile": [
+    "Alu-Flachprofil 1",
+    "Alu-Flachprofil 2",
+    "Boden",
+    "Deckelleiste",
+    "Seite links",
+    "Seite rechts",
+    "Traverse hinten oben",
+    "Traverse hinten unten",
+    "Zwischenwand 1"
+   ]
+  },
+  "technik_bfs": {
+   "titel": "Technikschrank Beifahrerseite",
+   "b": 1373.2,
+   "t": 593.2,
+   "h": 662.0,
+   "platten": 11,
+   "beschlaege": 3,
+   "kg": 31.04,
+   "w": 520,
+   "hh": 431,
+   "teile": [
+    "Blende links",
+    "Blende rechts",
+    "Boden",
+    "Deckel",
+    "Mittelwand",
+    "Rückwand",
+    "Seite links",
+    "Seite rechts",
+    "Seite rechts hinten (schräg)",
+    "Sockelblende",
+    "Technik-Rückwand"
+   ]
+  },
+  "kueche": {
+   "titel": "Küchenblock",
+   "b": 1600.0,
+   "t": 550.0,
+   "h": 920.0,
+   "platten": 9,
+   "beschlaege": 0,
+   "kg": 23.03,
+   "w": 520,
+   "hh": 488,
+   "teile": [
+    "Arbeitsplatte",
+    "Boden",
+    "Seite links",
+    "Seite rechts",
+    "Sockelleiste hinten",
+    "Sockelleiste vorn",
+    "Sockelsteg längs",
+    "Traverse hinten",
+    "Traverse vorn"
+   ]
+  }
+ },
+ "explo": {
+  "key": "technik",
+  "w": 1500,
+  "hh": 1314,
+  "teile": [
+   {
+    "name": "Boden",
+    "typ": "Boden",
+    "kat": "korpus",
+    "x": 52.91,
+    "y": 79.67,
+    "mass": [
+     1813,
+     459,
+     13
+    ]
+   },
+   {
+    "name": "Seite links",
+    "typ": "Seite",
+    "kat": "korpus",
+    "x": 11.45,
+    "y": 35.22,
+    "mass": [
+     671,
+     413,
+     13
+    ]
+   },
+   {
+    "name": "Seite links hinten (schräg)",
+    "typ": "Seite",
+    "kat": "korpus",
+    "x": 28.94,
+    "y": 26.8,
+    "mass": [
+     671,
+     76,
+     57
+    ]
+   },
+   {
+    "name": "Seite rechts",
+    "typ": "Seite",
+    "kat": "korpus",
+    "x": 90.62,
+    "y": 66.37,
+    "mass": [
+     671,
+     500,
+     13
+    ]
+   },
+   {
+    "name": "Mittelwand",
+    "typ": "Mittelwand",
+    "kat": "korpus",
+    "x": 42.86,
+    "y": 45.91,
+    "mass": [
+     644,
+     472,
+     13
+    ]
+   },
+   {
+    "name": "Mittelwand 2",
+    "typ": "Mittelwand",
+    "kat": "korpus",
+    "x": 58.76,
+    "y": 60.29,
+    "mass": [
+     644,
+     245,
+     13
+    ]
+   },
+   {
+    "name": "Technik-Rückwand",
+    "typ": "Rückwand",
+    "kat": "korpus",
+    "x": 67.74,
+    "y": 55.61,
+    "mass": [
+     1130,
+     644,
+     13
+    ]
+   },
+   {
+    "name": "Rücktraverse 1",
+    "typ": "Traverse",
+    "kat": "korpus",
+    "x": 46.27,
+    "y": 55.68,
+    "mass": [
+     655,
+     133,
+     15
+    ]
+   },
+   {
+    "name": "Rücktraverse 2",
+    "typ": "Traverse",
+    "kat": "korpus",
+    "x": 69.83,
+    "y": 40.75,
+    "mass": [
+     1785,
+     120,
+     15
+    ]
+   },
+   {
+    "name": "Rücktraverse 3",
+    "typ": "Traverse",
+    "kat": "korpus",
+    "x": 69.83,
+    "y": 16.34,
+    "mass": [
+     1785,
+     120,
+     15
+    ]
+   },
+   {
+    "name": "Deckel",
+    "typ": "Deckel",
+    "kat": "korpus",
+    "x": 52.45,
+    "y": 20.16,
+    "mass": [
+     1813,
+     473,
+     13
+    ]
+   },
+   {
+    "name": "Sockelblende",
+    "typ": "Sockel",
+    "kat": "korpus",
+    "x": 36.64,
+    "y": 83.47,
+    "mass": [
+     1813,
+     120,
+     13
+    ]
+   },
+   {
+    "name": "Blende links",
+    "typ": "Front",
+    "kat": "front",
+    "x": 12.02,
+    "y": 44.14,
+    "mass": [
+     673,
+     571,
+     12
+    ]
+   },
+   {
+    "name": "Blende Mitte",
+    "typ": "Front",
+    "kat": "front",
+    "x": 37.93,
+    "y": 55.29,
+    "mass": [
+     571,
+     569,
+     12
+    ]
+   },
+   {
+    "name": "Blende rechts",
+    "typ": "Front",
+    "kat": "front",
+    "x": 61.68,
+    "y": 65.5,
+    "mass": [
+     571,
+     569,
+     12
+    ]
+   }
+  ]
+ },
+ "dekore": [
+  {
+   "name": "Black 2110/2260",
+   "c": "#282828"
+  },
+  {
+   "name": "Bleen 2224",
+   "c": "#7fb5b5"
+  },
+  {
+   "name": "Bonsai 2325",
+   "c": "#7c765a"
+  },
+  {
+   "name": "Brick 2268",
+   "c": "#c1876b"
+  },
+  {
+   "name": "Burgundy 2158",
+   "c": "#75151e"
+  },
+  {
+   "name": "Cottage Oak 1532 PR",
+   "c": "#b08a5e"
+  },
+  {
+   "name": "Dark Steel 2315",
+   "c": "#4e5754"
+  },
+  {
+   "name": "Gris Nube 2189",
+   "c": "#d0d0d0"
+  },
+  {
+   "name": "Latte 2167",
+   "c": "#cac4b0"
+  },
+  {
+   "name": "Linen Beige 2514",
+   "c": "#d9cfc0"
+  },
+  {
+   "name": "Linen Grey 2516",
+   "c": "#a8a6a0"
+  },
+  {
+   "name": "Magnolia 2299",
+   "c": "#d36e70"
+  },
+  {
+   "name": "Mist 2251",
+   "c": "#474b4e"
+  },
+  {
+   "name": "Mustard 2298",
+   "c": "#e5be01"
+  },
+  {
+   "name": "Niebla 2191",
+   "c": "#d0d0d0"
+  },
+  {
+   "name": "Pacific Blue 2170",
+   "c": "#1e213d"
+  },
+  {
+   "name": "Petroleo 2237",
+   "c": "#256d7b"
+  },
+  {
+   "name": "Sandstone 2119",
+   "c": "#e6d2b5"
+  },
+  {
+   "name": "Shadow 2259",
+   "c": "#7d7f7d"
+  },
+  {
+   "name": "Taupe 2165",
+   "c": "#a08f7a"
+  },
+  {
+   "name": "White 2125/2261",
+   "c": "#f4f4f4"
+  }
+ ]
+}
