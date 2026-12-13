@@ -1,0 +1,51 @@
+---
+// Testseite: fünf Fassungen der Draufsicht. Nicht für Google.
+import '../../styles/global.css';
+import Grundriss from '../../components/Grundriss.astro';
+const fassungen = [
+  { stil: 'linie', name: 'Linie', text: 'So steht es jetzt auf der Interior-Seite. Deine Zeichnung in Haarlinien, die Möbel mit allen Kanten, Farbe nur auf den Möbeln.' },
+  { stil: 'flaeche', name: 'Fläche', text: 'Nur die Außenlinie und wenige ruhige Flächen. Liest sich auch sehr klein, etwa in einer Übersicht mehrerer Grundrisse.' },
+  { stil: 'tiefe', name: 'Tiefe', text: 'Das Fahrzeug tritt zurück, die Möbel werfen Schatten. Je höher das Möbel, desto länger der Schatten: Die Nasszelle steht, der Hängeschrank schwebt.' },
+  { stil: 'nacht', name: 'Nacht', text: 'Dunkler Grund, helle Linien. Die Möbel sind das Einzige, was Farbe trägt.' },
+  { stil: 'ausschnitt', name: 'Ausschnitt', text: 'Nur der Laderaum, dafür groß. Die Namen und Maße stehen direkt auf den Möbeln.' },
+] as const;
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Entwurf: Draufsicht in fünf Fassungen | New Nomad</title>
+</head>
+<body class="dr">
+  <header>
+    <a href="/entwurf/interior/">Zurück zur Interior-Seite</a>
+    <h1>Draufsicht in fünf Fassungen</h1>
+    <p>Alle fünf zeigen dasselbe: deine Sprinter-Zeichnung und die Möbel aus dem Projekt in ihrer echten Lage. Anders ist nur, wie viel die Zeichnung erzählt. Die Punkte kannst du überall antippen.</p>
+  </header>
+  <main>
+    {fassungen.map((f, i) => (
+      <section>
+        <div class="kopf"><span>{String.fromCharCode(65 + i)}</span><h2>{f.name}</h2><p>{f.text}</p></div>
+        <Grundriss stil={f.stil} nur="plan" />
+      </section>
+    ))}
+  </main>
+</body>
+</html>
+
+<style is:global>
+  .dr { --bg: #fff; --ink: #1c1c1b; --soft: #6d6b66; --line: #e6e4df; margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--font-body); }
+  .dr a { color: inherit; font-size: 13px; border-bottom: 1px solid currentColor; text-decoration: none; }
+  .dr header { padding: clamp(40px, 6vw, 80px) clamp(24px, 7vw, 104px) clamp(24px, 3vw, 40px); }
+  .dr h1, .dr h2 { font-family: var(--font-body); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; }
+  .dr h1 { font-size: clamp(22px, 1.8vw, 28px); margin: 28px 0 10px; }
+  .dr header p { color: var(--soft); max-width: 60ch; margin: 0; }
+  .dr section { padding: clamp(40px, 5vw, 72px) clamp(24px, 7vw, 104px); border-top: 1px solid var(--line); }
+  .dr .kopf { display: grid; grid-template-columns: 28px minmax(0, 220px) minmax(0, 56ch); gap: 4px 16px; align-items: baseline; max-width: 1180px; margin: 0 auto 28px; }
+  .dr .kopf span { font-size: 13px; color: var(--soft); }
+  .dr .kopf h2 { font-size: 20px; margin: 0; }
+  .dr .kopf p { margin: 0; color: var(--soft); font-size: 14px; }
+  @media (max-width: 720px) { .dr .kopf { grid-template-columns: 28px 1fr; } .dr .kopf p { grid-column: 2; } }
+</style>

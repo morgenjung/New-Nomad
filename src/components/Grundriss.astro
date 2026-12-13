@@ -7,6 +7,9 @@ import plan from '../data/interior-grundriss.json';
 import raum from '../data/interior-raum.json';
 import Zeichnung from './Zeichnung.astro';
 
+// stil: Fassung der Draufsicht (siehe /entwurf/draufsicht/). nur: 'plan' zeigt nur die Zeichnung mit einer Zeile zum gewählten Möbel.
+interface Props { stil?: 'linie' | 'flaeche' | 'nacht' | 'tiefe' | 'ausschnitt'; nur?: 'plan' }
+const { stil = 'linie', nur } = Astro.props;
 const VB = { w: 84, h: 31 };
 // Nur die Zeichnung selbst übernehmen, Farben und Strichstärken setzt diese Komponente.
 const wagen = roh.slice(roh.indexOf('</defs>') + 7, roh.lastIndexOf('</svg>'));
@@ -40,7 +43,7 @@ const platten = stuecke.reduce((a, s) => a + E[s.key].platten, 0);
 const gewicht = stuecke.reduce((a, s) => a + E[s.key].kg, 0);
 const start = 'sitzbank';
 ---
-<div class="gr" data-grundriss style={`--korpus:${farben[0].k.c};--front:${farben[0].f.c}`}>
+<div class={`gr gr--${stil}`} data-grundriss style={`--korpus:${farben[0].k.c};--front:${farben[0].f.c}`}>
   <div class="gr-blatt">
     <div class="gr-innen">
       <svg viewBox={`0 0 ${VB.w} ${VB.h}`} role="img" aria-label={`Grundriss von oben: ${stuecke.map((s) => s.titel).join(', ')} im Sprinter`}>
@@ -59,7 +62,7 @@ const start = 'sitzbank';
       </svg>
       <div class="gr-bild" style={`left:${pz(bild.x, VB.w)};top:${pz(bild.y, VB.h)};width:${pz(bild.w, VB.w)};height:${pz(bild.h, VB.h)}`}>
         {unten.map((s) => (
-          <div class="gr-stk" data-stk={s.key} style={`left:${s.bild.l}%;top:${s.bild.o}%;width:${s.bild.w}%`}>
+          <div class="gr-stk" data-stk={s.key} style={`left:${s.bild.l}%;top:${s.bild.o}%;width:${s.bild.w}%;--hoehe:${s.h}`}>
             <Zeichnung m={`g-${s.key}`} k={`gk-${s.key}`} f={`gf-${s.key}`} w={s.bild.px[0]} h={s.bild.px[1]} />
           </div>
         ))}
@@ -69,12 +72,17 @@ const start = 'sitzbank';
       </svg>
       {punkte.map((s) => (
         <button type="button" class="gr-punkt" data-zeig={s.key} aria-pressed={s.key === start ? 'true' : 'false'} aria-controls={`gr-${s.key}`}
+          data-info={`${s.titel} · ${zahl(s.b)} × ${zahl(s.t)} × ${zahl(s.h)} mm`}
           style={`left:${pz(s.px, VB.w)};top:${pz(s.py, VB.h)}`}><span class="gr-ton">{s.titel} zeigen</span></button>
+      ))}
+      {punkte.map((s) => (
+        <span class="gr-schild" style={`left:${pz(s.px, VB.w)};top:${pz(s.py, VB.h)}`}>{s.titel.replace(' mit Klappen', '').replace('Technikschrank ', 'Technik ')}<small>{zahl(s.b)} × {zahl(s.t)}</small></span>
       ))}
     </div>
   </div>
 
-  <div class="gr-unten">
+  {nur === 'plan' && <p class="gr-zeile" data-zeile aria-live="polite">{punkte.find((p) => p.key === start)!.titel}</p>}
+  {nur !== 'plan' && <div class="gr-unten">
     <div class="gr-daten">
       <h3>Grundriss 01</h3>
       <p class="gr-kurz">Sitzbank vorn, Bad in der Mitte, Technik im Heck.</p>
@@ -109,7 +117,7 @@ const start = 'sitzbank';
         </li>
       ); })}
     </ul>
-  </div>
+  </div>}
 </div>
 
 <script>
@@ -118,6 +126,8 @@ const start = 'sitzbank';
     const punkte = root.querySelectorAll<HTMLButtonElement>('[data-zeig]');
     const zeig = (key: string) => {
       punkte.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.zeig === key)));
+      const zeile = root.querySelector('[data-zeile]'), an = root.querySelector<HTMLElement>(`[data-zeig="${key}"]`);
+      if (zeile && an) zeile.textContent = an.dataset.info!;
       root.querySelectorAll<HTMLElement>('[data-karte]').forEach((k) => k.classList.toggle('is-on', k.dataset.karte === key));
       root.querySelectorAll<HTMLElement>('[data-stk]').forEach((s) => s.classList.toggle('is-on', s.dataset.stk === key));
     };
@@ -191,13 +201,71 @@ const start = 'sitzbank';
   .gr-text h3 { font-size: 16px; margin: 0 0 6px; }
   .gr-text p { margin: 0; font-size: 13px; color: var(--soft); }
 
+  .gr-zeile { max-width: 1180px; margin: 14px auto 0; font-size: 13px; color: var(--soft); min-height: 1.55em; }
+  .gr-schild { display: none; position: absolute; transform: translate(-50%, -50%); font-size: 12px; line-height: 1.25; text-align: center; pointer-events: none; white-space: nowrap; }
+  .gr-schild small { display: block; font-size: 10.5px; opacity: .65; }
+
+  /* Fassung „Fläche“: nur Außenlinie, wenige ruhige Farbflächen, keine Möbeldetails */
+  .gr--flaeche .gr-wagen :global(.st0), .gr--flaeche .gr-wagen :global(.st2), .gr--flaeche .gr-wagen :global(.st3), .gr--flaeche .gr-wagen :global(.st6) { display: none; }
+  .gr--flaeche .gr-wagen :global(.st5) { stroke-width: 2px; }
+  .gr--flaeche .gr-wagen :global(.st1) { fill: #ecebe6; stroke: none; }
+  .gr--flaeche .gr-wagen :global(.st4) { fill: #d5d3cd; }
+  .gr--flaeche .gr-boden { fill: #fff; stroke-width: 1.5px; }
+  .gr--flaeche .gr-stk :global(img) { opacity: 0; }
+  .gr--flaeche .gr-stk { --korpus: #d9d6c8; --front: #d9d6c8; }
+  .gr--flaeche .gr-stk[data-stk='nasszelle'] { --korpus: #3c3c3b; --front: #3c3c3b; }
+  .gr--flaeche .gr-stk[data-stk='sitzbank'] { --korpus: #b9b49f; --front: #b9b49f; }
+  .gr--flaeche .gr-drueber rect { stroke: #6d6b66; }
+  .gr--flaeche .gr-punkt { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .gr--flaeche .gr-punkt::before, .gr--flaeche .gr-punkt::after { left: 6px; right: 6px; top: 9px; }
+
+  /* Fassung „Nacht“: dunkler Grund, helle Linien, die Möbel tragen die Farbe */
+  .gr--nacht .gr-blatt { background: #191918; max-width: none; padding: clamp(16px, 3vw, 40px) 0; }
+  .gr--nacht .gr-innen { max-width: 1180px; margin: 0 auto; }
+  .gr--nacht .gr-wagen :global(.st5) { fill: #262625; stroke: #e8e5de; }
+  .gr--nacht .gr-wagen :global(.st0) { stroke: #6a6863; }
+  .gr--nacht .gr-wagen :global(.st2) { stroke: #45433f; }
+  .gr--nacht .gr-wagen :global(.st1) { fill: #34332f; stroke: #6a6863; }
+  .gr--nacht .gr-wagen :global(.st4) { fill: #4b4a45; }
+  .gr--nacht .gr-wagen :global(.st6) { fill: #6a6863; }
+  .gr--nacht .gr-wagen :global(.st3) { fill: #8a3b30; }
+  .gr--nacht .gr-boden { fill: #3a3935; stroke: #e8e5de; }
+  .gr--nacht .gr-drueber rect { stroke: #191918; }
+  .gr--nacht .gr-mass line { stroke: #8f8d87; }
+  .gr--nacht .gr-mass text { fill: #a9a7a0; }
+  .gr--nacht .gr-punkt { background: #fff; box-shadow: 0 0 0 3px rgba(25, 25, 24, .55); }
+  .gr--nacht .gr-punkt::before, .gr--nacht .gr-punkt::after { background: #191918; }
+  .gr--nacht .gr-punkt[aria-pressed='true'] { background: #191918; box-shadow: 0 0 0 1.5px #fff; }
+  .gr--nacht .gr-punkt[aria-pressed='true']::before, .gr--nacht .gr-punkt[aria-pressed='true']::after { background: #fff; }
+
+  /* Fassung „Tiefe“: Fahrzeug nur als Kontur, die Möbel werfen Schatten nach ihrer Höhe */
+  .gr--tiefe .gr-wagen :global(.st0), .gr--tiefe .gr-wagen :global(.st2), .gr--tiefe .gr-wagen :global(.st3), .gr--tiefe .gr-wagen :global(.st6) { display: none; }
+  .gr--tiefe .gr-wagen :global(.st5) { stroke: #b4b2ac; }
+  .gr--tiefe .gr-wagen :global(.st1) { fill: #efede8; stroke: none; }
+  .gr--tiefe .gr-wagen :global(.st4) { fill: #dddbd5; }
+  .gr--tiefe .gr-boden { fill: #ebe6da; stroke: none; }
+  .gr--tiefe .gr-stk { --s: calc(var(--hoehe) / 1900); filter: drop-shadow(calc(var(--s) * 16px) calc(var(--s) * 20px) calc(4px + var(--s) * 10px) rgba(40, 32, 20, .34)); }
+  .gr--tiefe .gr-drueber rect { stroke: none; fill: rgba(255, 255, 255, .42); filter: drop-shadow(0 .5px .6px rgba(40, 32, 20, .5)); }
+
+  /* Fassung „Ausschnitt“: nur der Laderaum, groß, mit Namen auf den Möbeln statt Punkten */
+  .gr--ausschnitt .gr-innen { width: 190%; margin-left: -24%; }
+  .gr--ausschnitt .gr-wagen :global(.st0), .gr--ausschnitt .gr-wagen :global(.st2) { stroke: #d9d7d1; }
+  .gr--ausschnitt .gr-wagen :global(.st5) { stroke: #b4b2ac; }
+  .gr--ausschnitt .gr-mass text { font-size: 0.5px; }
+  .gr--ausschnitt .gr-punkt { opacity: 0; width: 120px; height: 60px; margin: -30px 0 0 -60px; border-radius: 0; }
+  .gr--ausschnitt .gr-schild { display: block; }
+
   @media (max-width: 860px) {
     .gr-unten { grid-template-columns: 1fr; }
     .gr-karten { order: -1; }
   }
   /* Am Handy nur den Laderaum zeigen, sonst werden Möbel und Punkte zu klein */
   @media (max-width: 720px) {
-    .gr-innen { width: 178%; margin-left: -17%; }
+    .gr-innen, .gr--nacht .gr-innen, .gr--ausschnitt .gr-innen { width: 178%; margin-left: -17%; }
+    .gr--ausschnitt .gr-mass text { font-size: 1.3px; }
+    .gr--ausschnitt .gr-schild { font-size: 9.5px; }
+    .gr--ausschnitt .gr-schild small { display: none; }
+    .gr--ausschnitt .gr-punkt { width: 60px; height: 40px; margin: -20px 0 0 -30px; }
     .gr-mass text { font-size: 1.3px; }
     .gr-punkt { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
     .gr-punkt::before, .gr-punkt::after { left: 7px; right: 7px; top: 11px; }
