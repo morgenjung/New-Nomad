@@ -109,14 +109,14 @@ const f0 = fronten.find((d) => d.name === startFront) ?? fronten[0];
   .planer { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(24px, 4vw, 64px); align-items: start; }
   .stage { position: sticky; top: 80px; }
   .modus { display: inline-flex; border: 1px solid var(--ink); margin-bottom: 24px; }
-  .modus button { font: inherit; font-size: 13px; padding: 9px 14px; background: none; border: 0; cursor: pointer; color: var(--ink); }
+  .modus button { font: inherit; font-size: var(--t-s, 13px); padding: 9px 14px; background: none; border: 0; cursor: pointer; color: var(--ink); }
   .modus button[aria-checked="true"] { background: var(--ink); color: #fff; }
-  .summe { font-size: 14px; margin: 18px 0 0; font-variant-numeric: tabular-nums; }
-  .hint { color: var(--soft); font-size: 13px; margin: 6px 0 0; }
+  .summe { font-size: var(--t-s, 14px); margin: 18px 0 0; font-variant-numeric: tabular-nums; }
+  .hint { color: var(--soft); font-size: var(--t-s, 13px); margin: 6px 0 0; }
   .panel { display: grid; gap: 0; border-top: 1px solid var(--line); }
   .grp { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 18px 0; min-width: 0; }
-  .grp legend { float: left; width: 100%; font-size: 14px; margin-bottom: 10px; }
-  .opt { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--soft); padding: 3px 0; cursor: pointer; clear: both; }
+  .grp legend { float: left; width: 100%; font-size: var(--t-s, 14px); margin-bottom: 10px; }
+  .opt { display: flex; gap: 10px; align-items: center; font-size: var(--t-s, 14px); color: var(--soft); padding: 3px 0; cursor: pointer; clear: both; }
   .opt input { accent-color: var(--ink); margin: 0; }
   .opt input:checked + span { color: var(--ink); }
   .opt input:disabled + span { opacity: .45; }
@@ -127,7 +127,7 @@ const f0 = fronten.find((d) => d.name === startFront) ?? fronten[0];
   .farben i { display: block; width: 30px; height: 30px; background: var(--c); outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
   .farben input:checked + i { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--ink); }
   .farben input:focus-visible + i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
-  .farbname { font-size: 12px; color: var(--soft); margin: 10px 0 0; }
+  .farbname { font-size: var(--t-s, 12px); color: var(--soft); margin: 10px 0 0; }
   .panel .box { margin-top: 24px; text-align: center; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 960px) {
@@ -135,7 +135,7 @@ const f0 = fronten.find((d) => d.name === startFront) ?? fronten[0];
     .stage { top: 58px; z-index: 2; background: #fff; padding: 12px 0 8px; border-bottom: 1px solid var(--line); }
     .stage > :global(.raum) { width: auto; height: 32vh; margin: 0 auto; }
     .modus { margin-bottom: 12px; }
-    .summe { font-size: 13px; margin-top: 8px; text-align: center; }
+    .summe { font-size: var(--t-s, 13px); margin-top: 8px; text-align: center; }
     .hint { display: none; }
   }
 </style>

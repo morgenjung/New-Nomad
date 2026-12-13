@@ -22,10 +22,10 @@ const kg = (v: number) => v.toLocaleString('de-DE', { minimumFractionDigits: 1, 
 <style>
   .explo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; --front: #7c765a; }
   figure { margin: 0; }
-  h3 { font-size: 17px; margin: 0 0 4px; }
-  .kopf { color: var(--soft); font-size: 13px; margin: 0 0 18px; }
+  h3 { font-size: var(--t-m, 17px); margin: 0 0 4px; }
+  .kopf { color: var(--soft); font-size: var(--t-s, 13px); margin: 0 0 18px; }
   ol { list-style: none; margin: 0; padding: 0; counter-reset: t; border-top: 1px solid var(--line); }
-  li { counter-increment: t; display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
+  li { counter-increment: t; display: grid; grid-template-columns: 2.2em 1fr auto; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--t-s, 13px); font-variant-numeric: tabular-nums; }
   li::before { content: counter(t, decimal-leading-zero); color: var(--soft); }
   li span:last-child { color: var(--soft); }
   @media (max-width: 960px) { .explo { grid-template-columns: 1fr; } }
