@@ -37,3 +37,10 @@ Die Draufsicht des Fahrzeugs ist Levents eigene Zeichnung (`src/assets/entwurf/s
 `src/data/interior-grundriss.json`. Gezeichnet wird in `src/components/Grundriss.astro`.
 Die Möbel im Grundriss sind senkrecht von oben gerechnet: `grund.mjs` (Kamera von oben, Bug rechts) schreibt je Möbel
 Linien und zwei Masken, `grund_post.py` schneidet zu, legt `g-*.webp`, `gf-*.webp`, `gk-*.webp` ab und ergänzt die Lagen.
+
+## Küche zum Verändern
+
+`export_kueche.py` baut den Küchenblock (Vorlage `kueche_beispiel.json`) in acht Fassungen: mit oder ohne Kühlschublade
+in der Stirnseite, mittleres Fach als Tür oder Schubkästen, mit oder ohne Kochfeld. Spülenrand, Becken und Glasplatte
+werden aus den Ausschnitten der Arbeitsplatte ergänzt. `kueche.mjs` zeichnet jede Fassung von vorn links oben,
+`kueche_post.py` legt `kv-*.webp` ab und schreibt `src/data/interior-kueche.json`. Gezeigt in `src/components/Kueche.astro`.

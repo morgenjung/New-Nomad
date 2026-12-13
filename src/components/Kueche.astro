@@ -1,0 +1,105 @@
+---
+// Die Küche zum Verändern: acht Fassungen des Küchenblocks, alle aus dem Planungswerkzeug gerechnet
+// (tools/interior-zeichnung/export_kueche.py, kueche.mjs, kueche_post.py). Front und Korpus werden im Browser eingefärbt.
+import daten from '../data/interior-kueche.json';
+import raum from '../data/interior-raum.json';
+const B = '/entwurf/interior/';
+const start = 'kv-1-tuer-1';
+const dekor = (name: string) => (raum.dekore as { name: string; c: string }[]).find((d) => d.name === name)!;
+const fronten = ['Bonsai 2325', 'Latte 2167', 'Brick 2268', 'Petroleo 2237', 'Mustard 2298', 'Dark Steel 2315', 'Black 2110/2260', 'White 2125/2261'].map(dekor);
+const gruppen = [
+  { name: 'kuehl', titel: 'Kühlschrank', wahl: [{ v: '1', t: 'Kühlschublade in der Stirnseite' }, { v: '0', t: 'Ohne, dafür drei Schubkästen' }] },
+  { name: 'mitte', titel: 'Fach in der Mitte', wahl: [{ v: 'tuer', t: 'Tür mit Fachboden' }, { v: 'schub', t: 'Drei Schubkästen' }] },
+  { name: 'koch', titel: 'Auf der Arbeitsplatte', wahl: [{ v: '1', t: 'Spüle und Induktionsfeld' }, { v: '0', t: 'Nur die Spüle' }] },
+];
+const an: Record<string, string> = { kuehl: '1', mitte: 'tuer', koch: '1' };
+---
+<div class="ku" data-kueche data-fassungen={JSON.stringify(daten.fassungen)} style={`--front:${fronten[0].c};--korpus:#fff`}>
+  <div class="ku-bild">
+    <span class="ku-zg">
+      <img data-bild src={`${B}${start}.webp`} alt="Küchenblock als Zeichnung, von vorn links gesehen" width={daten.w} height={daten.h} loading="lazy" decoding="async" />
+      <i class="ku-k" data-k style={`--m:url(${B}${start}-k.webp)`}></i>
+      <i class="ku-f" data-f style={`--m:url(${B}${start}-f.webp)`}></i>
+    </span>
+  </div>
+  <form class="ku-wahl" onsubmit="return false">
+    {gruppen.map((g) => (
+      <fieldset>
+        <legend>{g.titel}</legend>
+        {g.wahl.map((w) => (
+          <label><input type="radio" name={`ku-${g.name}`} value={w.v} checked={an[g.name] === w.v} /><span>{w.t}</span></label>
+        ))}
+      </fieldset>
+    ))}
+    <fieldset class="ku-farben">
+      <legend>Front</legend>
+      <div>{fronten.map((f, i) => (
+        <label title={f.name}><input type="radio" name="ku-front" value={f.c} data-name={f.name} checked={i === 0} /><i style={`--c:${f.c}`}></i><span class="ku-ton">{f.name}</span></label>
+      ))}</div>
+      <p data-frontname>{fronten[0].name}</p>
+    </fieldset>
+    <p class="ku-daten" data-daten aria-live="polite"></p>
+    <p class="ku-hinweis" data-hinweis></p>
+  </form>
+</div>
+
+<script>
+  const B = '/entwurf/interior/';
+  const zahl = (n: number) => Math.round(n).toLocaleString('de-DE');
+  document.querySelectorAll<HTMLElement>('[data-kueche]').forEach((root) => {
+    const fass = JSON.parse(root.dataset.fassungen!);
+    const bild = root.querySelector<HTMLImageElement>('[data-bild]')!;
+    const wert = (n: string) => root.querySelector<HTMLInputElement>(`input[name="ku-${n}"]:checked`)!.value;
+    const zeig = () => {
+      const key = `kv-${wert('kuehl')}-${wert('mitte')}-${wert('koch')}`, f = fass[key];
+      const neu = new Image();
+      neu.onload = () => {
+        bild.src = neu.src;
+        root.querySelector<HTMLElement>('[data-k]')!.style.setProperty('--m', `url(${B}${key}-k.webp)`);
+        root.querySelector<HTMLElement>('[data-f]')!.style.setProperty('--m', `url(${B}${key}-f.webp)`);
+      };
+      neu.src = `${B}${key}.webp`;
+      const fronten = [f.schubkaesten && `${f.schubkaesten} Schubkästen`, f.tueren && (f.tueren === 1 ? '1 Tür' : `${f.tueren} Türen`)].filter(Boolean).join(', ');
+      root.querySelector('[data-daten]')!.textContent = `${zahl(f.b)} × ${zahl(f.t)} × ${zahl(f.h)} mm · ${fronten} · ${f.platten} Platten · ${zahl(f.kg)} kg`;
+      root.querySelector('[data-hinweis]')!.textContent = wert('kuehl') === '1'
+        ? 'Der Kühlschrank sitzt als Schublade in der Stirnseite. Er gibt vor, wie tief die Küche wird.'
+        : 'Ohne Kühlschrank wird die Küche tiefer und bekommt links drei Schubkästen.';
+    };
+    root.querySelectorAll<HTMLInputElement>('fieldset:not(.ku-farben) input').forEach((i) => i.addEventListener('change', zeig));
+    root.querySelectorAll<HTMLInputElement>('input[name="ku-front"]').forEach((i) => i.addEventListener('change', () => {
+      root.style.setProperty('--front', i.value); root.querySelector('[data-frontname]')!.textContent = i.dataset.name!;
+    }));
+    zeig();
+  });
+</script>
+
+<style>
+  .ku { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 20px clamp(32px, 5vw, 80px); align-items: start; }
+  .ku-bild { background: var(--feld, #f4f4f2); padding: clamp(20px, 5vw, 72px); }
+  .ku-zg { position: relative; display: block; isolation: isolate; }
+  .ku-zg img { display: block; width: 100%; height: auto; }
+  .ku-zg i { position: absolute; inset: 0; mix-blend-mode: multiply; transition: background-color .35s;
+    -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+  .ku-k { background-color: var(--korpus, #fff); }
+  .ku-f { background-color: var(--front, #fff); }
+  .ku-ton { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .ku-wahl fieldset { border: 0; border-top: 1px solid var(--ink, #000); margin: 0; padding: 12px 0 22px; }
+  .ku-wahl legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; font-size: var(--t-s, 14px); }
+  .ku-wahl label { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; font-size: var(--t-s, 14px); color: var(--soft, #767676); cursor: pointer; clear: both; }
+  .ku-wahl input[type='radio'] { appearance: none; width: 11px; height: 11px; border: 1px solid var(--ink, #000); border-radius: 50%; margin: 0; flex: none; transform: translateY(1px); }
+  .ku-wahl input[type='radio']:checked { background: var(--ink, #000); }
+  .ku-wahl input:checked + span { color: var(--ink, #000); }
+  .ku-wahl input:focus-visible { outline: 2px solid var(--ink, #000); outline-offset: 3px; }
+  .ku-farben div { display: flex; flex-wrap: wrap; gap: 8px; clear: both; }
+  .ku-farben label { padding: 0; position: relative; }
+  .ku-farben input[type='radio'] { position: absolute; opacity: 0; }
+  .ku-farben i { display: block; width: 30px; height: 30px; background: var(--c); outline: 1px solid rgba(0, 0, 0, .12); outline-offset: -1px; }
+  .ku-farben input:checked + i { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--ink, #000); }
+  .ku-farben input:focus-visible + i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink, #000); }
+  .ku-farben p { margin: 10px 0 0; font-size: var(--t-s, 14px); color: var(--soft, #767676); }
+  .ku-daten { border-top: 1px solid var(--ink, #000); margin: 0; padding-top: 12px; font-size: var(--t-s, 14px); font-variant-numeric: tabular-nums; }
+  .ku-hinweis { margin: 6px 0 0; font-size: var(--t-s, 14px); color: var(--soft, #767676); min-height: 2.4em; }
+  @media (max-width: 960px) { .ku { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .ku-zg i { transition: none; } }
+</style>

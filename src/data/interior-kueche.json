@@ -1,0 +1,86 @@
+{
+ "w": 1400,
+ "h": 1217,
+ "fassungen": {
+  "kv-0-tuer-0": {
+   "b": 1600.0,
+   "t": 550.0,
+   "h": 936.4,
+   "platten": 28,
+   "kg": 49.08,
+   "beschlaege": 10,
+   "schubkaesten": 5,
+   "tueren": 1
+  },
+  "kv-0-tuer-1": {
+   "b": 1600.0,
+   "t": 550.0,
+   "h": 936.4,
+   "platten": 28,
+   "kg": 49.08,
+   "beschlaege": 10,
+   "schubkaesten": 5,
+   "tueren": 1
+  },
+  "kv-0-schub-0": {
+   "b": 1600.0,
+   "t": 550.0,
+   "h": 936.4,
+   "platten": 35,
+   "kg": 51.98,
+   "beschlaege": 16,
+   "schubkaesten": 8,
+   "tueren": 0
+  },
+  "kv-0-schub-1": {
+   "b": 1600.0,
+   "t": 550.0,
+   "h": 936.4,
+   "platten": 35,
+   "kg": 51.98,
+   "beschlaege": 16,
+   "schubkaesten": 8,
+   "tueren": 0
+  },
+  "kv-1-tuer-0": {
+   "b": 1600.0,
+   "t": 435.8,
+   "h": 936.4,
+   "platten": 25,
+   "kg": 45.44,
+   "beschlaege": 4,
+   "schubkaesten": 2,
+   "tueren": 1
+  },
+  "kv-1-tuer-1": {
+   "b": 1600.0,
+   "t": 435.8,
+   "h": 936.4,
+   "platten": 25,
+   "kg": 45.44,
+   "beschlaege": 4,
+   "schubkaesten": 2,
+   "tueren": 1
+  },
+  "kv-1-schub-0": {
+   "b": 1600.0,
+   "t": 435.8,
+   "h": 936.4,
+   "platten": 32,
+   "kg": 48.39,
+   "beschlaege": 10,
+   "schubkaesten": 5,
+   "tueren": 0
+  },
+  "kv-1-schub-1": {
+   "b": 1600.0,
+   "t": 435.8,
+   "h": 936.4,
+   "platten": 32,
+   "kg": 48.39,
+   "beschlaege": 10,
+   "schubkaesten": 5,
+   "tueren": 0
+  }
+ }
+}

@@ -9,6 +9,7 @@ import Raum from '../../components/Raum.astro';
 import RaumSchritte from '../../components/RaumSchritte.astro';
 import MoebelExplo from '../../components/MoebelExplo.astro';
 import Konzept from '../../components/Konzept.astro';
+import Kueche from '../../components/Kueche.astro';
 import type { Stueck } from '../../components/Konzept.astro';
 import Zeichnung from '../../components/Zeichnung.astro';
 import raum from '../../data/interior-raum.json';
@@ -145,6 +146,12 @@ const oberflaechen = [
         <li><strong>Bad</strong>Mit Dusche oder ohne. Der Platz geht dann an etwas, das dir wichtiger ist.</li>
         <li><strong>Farben und Oberflächen</strong>Sie machen aus jedem Grundriss deinen, auch beim N°6 und N°7.</li>
       </ul>
+    </section>
+
+    <section class="block" id="kueche">
+      <h2>Die Küche</h2>
+      <p class="sub">An der Küche siehst du am besten, was Anpassen bei uns heißt. Stell sie dir zusammen: Jede Fassung ist in unserem Planungswerkzeug gerechnet, mit jeder Platte.</p>
+      <Kueche />
     </section>
 
     <section class="block">
