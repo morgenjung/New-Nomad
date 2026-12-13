@@ -4,31 +4,19 @@
 // Eigenständige Testseite (noindex). Bildflächen sind Platzhalter in Materialtönen, bis Renderings/Fotos da sind.
 import '../../styles/global.css';
 import { business } from '../../site';
-import IsoSchritte from '../../components/IsoSchritte.astro';
-import IsoPlaner from '../../components/IsoPlaner.astro';
+import Raum from '../../components/Raum.astro';
+import RaumSchritte from '../../components/RaumSchritte.astro';
+import RaumPlaner from '../../components/RaumPlaner.astro';
+import MoebelEinzeln from '../../components/MoebelEinzeln.astro';
+import MoebelExplo from '../../components/MoebelExplo.astro';
 
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
 
-const fronten = [
-  { name: 'Eiche, natur geölt', note: 'Furnier auf Leichtbauplatte', tone: '#c8a77d', ink: '#3b2c1b' },
-  { name: 'Birke Multiplex', note: 'Kante sichtbar geschliffen', tone: '#e4d6bb', ink: '#4a3f2c' },
-  { name: 'Fenix, nero', note: 'Matt, fingerabdruckfrei', tone: '#2f2f2d', ink: '#e8e5de' },
-];
-
-const platten = [
-  { name: 'Fenix, nero', tone: '#2f2f2d', ink: '#e8e5de' },
-  { name: 'Eiche massiv', tone: '#b98f5f', ink: '#2e2113' },
-  { name: 'Linoleum, pistazie', tone: '#b9bfa3', ink: '#33372a' },
-  { name: 'Edelstahl gebürstet', tone: '#c9c9c6', ink: '#333' },
-];
-
-const bausteine = [
-  { gruppe: 'Schlafen', optionen: ['Querbett', 'Längsbetten', 'Hubbett über der Sitzgruppe'] },
-  { gruppe: 'Kochen', optionen: ['Küchenzeile', 'L-Küche', 'Auszugsküche nach außen'] },
-  { gruppe: 'Sitzen', optionen: ['Halbdinette', 'Sitzbank längs', 'Drehsitze mit Klapptisch'] },
-  { gruppe: 'Bad', optionen: ['Nasszelle', 'Trockentoilette im Schrank', 'Außendusche'] },
-  { gruppe: 'Stauraum', optionen: ['Heckgarage', 'Hängeschränke', 'Unterflurfächer'] },
-  { gruppe: 'Licht', optionen: ['Indirekte Leisten', 'Leseleuchten', 'Dimmbar nach Zonen'] },
+// Oberflächen aus der Materialdatenbank des Planungswerkzeugs (Farbtöne: Näherung, bis Fotos da sind)
+const oberflaechen = [
+  { name: 'HPL, matt', note: '21 Dekore, von Weiß über Sand, Ziegel und Petrol bis Schwarz', tone: '#7c765a', ink: '#f1efe9' },
+  { name: 'Echtholzfurnier', note: 'Eiche, Asteiche, Esche, Nussbaum, Kastanie, Zirbe', tone: '#b08a5e', ink: '#2e2113' },
+  { name: 'Extrem matt', note: 'Samtige Oberfläche in Weiß, Grau, Petrol und Schwarz', tone: '#2f2f2d', ink: '#e8e5de' },
 ];
 ---
 <!doctype html>
@@ -64,7 +52,8 @@ const bausteine = [
     </section>
 
     <figure class="full">
-      <div class="img" style="--t:#d9cbb3"><span>Rendering folgt: Wohnraum N° ONE, Blick durch die Schiebetür, Morgenlicht</span></div>
+      <div class="full-raum"><Raum label="Sprinter L3H2 von innen: Sitzbank, Nasszelle, zwei Technikschränke und Hängeschrank als Zeichnung" stuecke={['technik', 'haenge', 'nasszelle', 'sitzbank', 'technik_bfs']} lazy={false} klein="handy" /></div>
+      <figcaption>Sprinter L3H2 mit Sitzbank, Nasszelle, zwei Technikschränken und Hängeschrank. Karosserie nach Herstellerdaten, Möbel aus unserem Planungswerkzeug, Stand Dezember 2026.</figcaption>
     </figure>
 
     <section class="intro">
@@ -74,17 +63,25 @@ const bausteine = [
 
     <section class="block tinted">
       <h2>So entsteht dein ONE</h2>
-      <p class="sub">Alle fangen mit demselben Fahrzeug an. Was danach passiert, zeigen wir dir Linie für Linie.</p>
-      <IsoSchritte />
+      <p class="sub">Alle fangen mit demselben Fahrzeug an. Was danach passiert, zeigen wir dir Linie für Linie. Die Zeichnungen sind nicht gemalt: Sie kommen aus demselben Werkzeug wie später die Fertigungsdaten.</p>
+      <RaumSchritte />
     </section>
 
     <section class="block">
-      <h2>Fronten</h2>
-      <p class="sub">Jede Front gibt es in drei Ausführungen. Alle sind leicht gebaut und verschraubt, nicht nur geklebt.</p>
+      <h2>Jedes Möbel für sich</h2>
+      <p class="sub">Im fertigen Van siehst du ein Möbel nur von vorn. Hier steht jedes so da, wie wir es zeichnen: mit Maß, Plattenzahl und Gewicht. Die Front trägt jedes Mal eine andere Farbe aus unserer Kollektion.</p>
+      <MoebelEinzeln />
+    </section>
+
+    <hr />
+
+    <section class="block">
+      <h2>Oberflächen</h2>
+      <p class="sub">Fast alle Platten haben einen Kern aus leichtem Sperrholz. Das spart Gewicht, das du lieber für Wasser und Ausrüstung hast.</p>
       <div class="variants" data-variants>
-        {fronten.map((f, i) => (
+        {oberflaechen.map((f, i) => (
           <figure class={i === 0 ? 'is-on' : ''}>
-            <div class="img img--tall" style={`--t:${f.tone};--i:${f.ink}`}><span>Foto folgt: Front {f.name}</span></div>
+            <div class="img img--tall" style={`--t:${f.tone};--i:${f.ink}`}><span>Foto folgt: {f.name}</span></div>
             <figcaption><strong>{f.name}</strong>{f.note}</figcaption>
           </figure>
         ))}
@@ -95,34 +92,34 @@ const bausteine = [
 
     <section class="block split">
       <div>
-        <h2>Griffe</h2>
-        <p class="sub">Eine Griffmulde aus dem Vollen gefräst, oder ein Lederband, das du mit einer Hand greifst. Unterwegs klappert nichts: Jede Tür hat einen Schnapper, der auch auf Wellblech hält.</p>
+        <h2>Beschläge</h2>
+        <p class="sub">Die Klappen der Hängeschränke öffnen mit Free-space-Beschlägen von Häfele, Schubkästen laufen in Legrabox von Blum. Die Sitzbank ist mit Cabineo von Lamello verbunden, also verschraubt und nicht nur geklebt. Die Blenden am Technikschrank hängen in Winkeln und halten mit Magneten.</p>
       </div>
       <div class="pair">
-        <figure><div class="img img--sq" style="--t:#cdb491"><span>Detail: gefräste Griffmulde in Eiche</span></div><figcaption>Griffmulde, gefräst</figcaption></figure>
-        <figure><div class="img img--sq" style="--t:#8a5a3c;--i:#f2e6da"><span>Detail: Lederband, vernietet</span></div><figcaption>Lederband, cognac</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#cac4b0"><span>Foto folgt: Klappe mit Beschlag, offen</span></div><figcaption>Klappe, Hängeschrank</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#4e5754;--i:#f2efe9"><span>Foto folgt: Blende mit Magnet und Winkel</span></div><figcaption>Blende, Technikschrank</figcaption></figure>
       </div>
     </section>
 
     <hr />
 
-
     <section class="block" id="planer">
       <h2>Stell deinen Innenraum zusammen</h2>
-      <p class="sub">Auch Serienmöbel werden deine, wenn Farbe und Material stimmen. Beim N° ONE kommt der Grundriss dazu. Probier es aus, die Zeichnung baut sich mit.</p>
-      <IsoPlaner />
+      <p class="sub">Auch Serienmöbel werden deine, wenn Farbe und Material stimmen. Beim N° ONE kommt der Grundriss dazu. Probier es aus: Die Zeichnung zeigt echte Möbel im echten Fahrzeug.</p>
+      <RaumPlaner />
     </section>
 
     <hr />
 
     <section class="block">
       <h2>Aus der Nähe</h2>
-      <p class="sub">Andere fotografieren den fertigen Van von weitem. Wir zeigen dir die Stellen, die du jeden Tag in der Hand hast. Hier entscheidet sich, ob ein Möbel nach Jahren noch sitzt.</p>
+      <p class="sub">Andere fotografieren den fertigen Van von weitem. Wir zeigen dir, woraus ein Möbel besteht. Hier ist der Technikschrank von der Fahrerseite, einmal auseinandergezogen.</p>
+      <MoebelExplo />
       <div class="macro">
-        <figure><div class="img img--sq" style="--t:#d9c7a6"><span>Makro folgt</span></div><figcaption><strong>Kante</strong>Birke Multiplex, sichtbar geschliffen und geölt</figcaption></figure>
-        <figure><div class="img img--sq" style="--t:#c8a77d"><span>Makro folgt</span></div><figcaption><strong>Fuge</strong>Drei Millimeter, rundum gleich</figcaption></figure>
-        <figure><div class="img img--sq" style="--t:#bdbcb8"><span>Makro folgt</span></div><figcaption><strong>Beschlag</strong>Schließt leise und bleibt auf der Piste zu</figcaption></figure>
-        <figure><div class="img img--sq" style="--t:#2f2f2d;--i:#e8e5de"><span>Makro folgt</span></div><figcaption><strong>Oberfläche</strong>Fenix, matt und unempfindlich</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#d9cfc0"><span>Makro folgt</span></div><figcaption><strong>Kante</strong>Foto aus der Werkstatt folgt</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#cac4b0"><span>Makro folgt</span></div><figcaption><strong>Fuge</strong>Foto aus der Werkstatt folgt</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#a8a6a0"><span>Makro folgt</span></div><figcaption><strong>Beschlag</strong>Foto aus der Werkstatt folgt</figcaption></figure>
+        <figure><div class="img img--sq" style="--t:#282828;--i:#e8e5de"><span>Makro folgt</span></div><figcaption><strong>Oberfläche</strong>Foto aus der Werkstatt folgt</figcaption></figure>
       </div>
       <p class="center"><a class="box" href="/kontakt/?thema=Muster">Muster in der Werkstatt ansehen</a></p>
     </section>
@@ -204,7 +201,9 @@ const bausteine = [
   .img--wide { aspect-ratio: 4 / 3; }
   .img--port { aspect-ratio: 4 / 5; }
   .ix figure { margin: 0; }
-  .full .img { aspect-ratio: 21 / 10; }
+  .full { background: #f6f4ee; padding: clamp(24px, 4vw, 56px) clamp(16px, 7vw, 104px) 20px; --front: #7c765a; }
+  .full-raum { max-width: 1180px; margin: 0 auto; }
+  .full figcaption { max-width: 1180px; margin: 14px auto 0; font-size: 12px; color: var(--soft); }
 
   .intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); padding: clamp(72px, 9vw, 140px) clamp(24px, 7vw, 104px); }
   .lede { font-size: clamp(20px, 1.7vw, 26px); line-height: 1.4; margin: 0; }
@@ -227,37 +226,13 @@ const bausteine = [
   .split--rev > figure { order: 0; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
-  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  .chip { aspect-ratio: 1; background: var(--t); }
-  .swatches span { display: block; font-size: 13px; margin-top: 10px; }
 
-  .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .cell { padding: 28px 28px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .cell h3 { font-size: 17px; margin-bottom: 14px; }
-  .cell ul { list-style: none; margin: 0; padding: 0; color: var(--soft); }
-  .cell li { padding: 4px 0; }
-  .cell li::before { content: '+ '; color: var(--ink); }
 
   .tinted { background: #f6f4ee; }
   .macro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .macro figcaption { display: flex; flex-direction: column; font-size: 13px; margin-top: 12px; color: var(--soft); }
   .macro figcaption strong { font-weight: 400; color: var(--ink); font-size: 14px; }
-  /* Umrisszeichnungen */
-  .ix svg .shell { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .55; }
-  .ix svg .shell--front { stroke-dasharray: 4 4; opacity: .4; }
-  .ix svg .floor { fill: #f3f1ec; }
-  .ix svg .floor-dark { fill: #2f2f2d; }
-  .ix svg polygon[class^="f-"], .ix svg .zone { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .35s; }
-  .ix svg .f-line { fill: #fff; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 3; }
-  .ix svg .zone { fill: #e9e4d6; stroke-dasharray: 3 3; }
-  .ix svg text { font: 400 230px/1 var(--font-body); fill: var(--ink); }
-  .ix svg .f-top { fill: var(--top, #2f2f2d); }
-  .ix svg .f-front { fill: var(--front, #c8a77d); }
-  .ix svg .f-x { filter: brightness(.86); }
-  .ix svg .f-lid { filter: brightness(1.08); }
-  .ix svg .f-soft { fill: #efeae0; } .ix svg .f-soft-s { fill: #ddd6c8; }
-  .ix svg .f-plain { fill: #fff; } .ix svg .f-plain-s { fill: #e7e5e0; }
-  .ix svg .off { display: none; }
+  .macro { margin-top: clamp(48px, 6vw, 88px); }
   .designer .split { margin-top: 28px; grid-template-columns: minmax(0, 420px) 1fr; }
   .designer .sub { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: var(--ink); align-self: end; }
 
@@ -276,14 +251,11 @@ const bausteine = [
     .bar-actions .box:last-child { display: none; }
     .intro, .split, .pair, .designer .split { grid-template-columns: 1fr; }
     .variants { grid-template-columns: 1fr 1fr; }
-    .swatches, .macro { grid-template-columns: 1fr 1fr; }
-    .grid6 { grid-template-columns: 1fr 1fr; }
-    .full .img { min-height: 0; aspect-ratio: 4 / 3; }
-    .plan .img { min-height: 560px; aspect-ratio: auto; }
+    .macro { grid-template-columns: 1fr 1fr; }
+      .plan .img { min-height: 560px; aspect-ratio: auto; }
   }
   @media (max-width: 560px) {
-    .grid6 { grid-template-columns: 1fr; }
-    .variants { grid-template-columns: 1fr; }
+      .variants { grid-template-columns: 1fr; }
     .variants figure .img { aspect-ratio: 4 / 3; }
   }
   @media (prefers-reduced-motion: reduce) { .variants figure .img { transition: none; } }

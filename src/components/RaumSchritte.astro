@@ -1,0 +1,32 @@
+---
+// Vier Zustände derselben echten Zeichnung: leeres Fahrzeug, Zonen, Möbel als Linie, Möbel in Farbe.
+import Raum from './Raum.astro';
+const alle = ['technik', 'haenge', 'nasszelle', 'sitzbank', 'technik_bfs'];
+const schritte = [
+  { n: '01', t: 'Zuhören', p: 'Ein Sprinter ist am Anfang ein leerer Kasten. Bei allen. Wir fragen, wie du darin leben willst.' },
+  { n: '02', t: 'Zonen', p: 'Sitzen, Bad, Technik: Erst verteilen wir den Platz auf dem Boden, dann zeichnen wir Möbel.' },
+  { n: '03', t: 'Zeichnen', p: 'Jedes Möbel entsteht in 3D für genau dieses Fahrzeug, Platte für Platte. Du siehst jeden Umriss, bevor wir sägen.' },
+  { n: '04', t: 'Bauen', p: 'In der Werkstatt werden aus Linien Möbel, in deinen Farben und Materialien.' },
+];
+---
+<ol class="schritte">
+  {schritte.map((st, i) => (
+    <li class={i === 3 ? 'farbig' : ''}>
+      <Raum label={`Schritt ${st.n}: ${st.t}`} stuecke={i >= 2 ? alle : []} zonen={i === 1} klein="immer" />
+      <span class="n">{st.n}</span>
+      <h3>{st.t}</h3>
+      <p>{st.p}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+  .schritte li > :global(.raum) { margin-bottom: 20px; }
+  .farbig { --front: #7c765a; --korpus: #fff; }
+  .n { font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  h3 { font-size: 17px; margin: 4px 0 8px; }
+  p { color: var(--soft); font-size: 14px; margin: 0; max-width: 34ch; }
+  @media (max-width: 960px) { .schritte { grid-template-columns: 1fr 1fr; row-gap: 48px; } }
+  @media (max-width: 560px) { .schritte { grid-template-columns: 1fr; } }
+</style>

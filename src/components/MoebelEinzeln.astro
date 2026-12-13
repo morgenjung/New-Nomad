@@ -1,0 +1,47 @@
+---
+// Jede Baugruppe für sich, gezeichnet aus dem Planungswerkzeug, mit Maß, Plattenzahl und Gewicht.
+// Jede Karte zeigt ein anderes Dekor aus der Materialdatenbank (Farbwert: Näherung).
+import raum from '../data/interior-raum.json';
+import Zeichnung from './Zeichnung.astro';
+const E = raum.einzel as Record<string, any>;
+const farbe = (name: string) => (raum.dekore as { name: string; c: string }[]).find((d) => d.name === name)!;
+const karten = [
+  { key: 'sitzbank', dekor: 'Brick 2268' },
+  { key: 'nasszelle', dekor: 'Latte 2167' },
+  { key: 'technik', dekor: 'Bonsai 2325' },
+  { key: 'haenge', dekor: 'Petroleo 2237' },
+  { key: 'technik_bfs', dekor: 'Mustard 2298' },
+  { key: 'haenge_regal', dekor: '' },
+  { key: 'kueche', dekor: '' },
+].map((k) => ({ ...k, e: E[k.key], c: k.dekor ? farbe(k.dekor).c : '#fff' }));
+const mm = (v: number) => Math.round(v).toLocaleString('de-DE', { useGrouping: false });
+const kg = (v: number) => v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const notiz: Record<string, string> = { haenge_regal: 'Offen, ohne Front', kueche: 'Korpus mit Arbeitsplatte, Fronten nach Wahl' };
+---
+<ul class="einzeln">
+  {karten.map(({ key, dekor, e, c }) => (
+    <li>
+      <div class="bild" style={`--front:${c}`}>
+        <div class="halt" style={`width:${(Math.min(1, e.w / e.hh) * 82).toFixed(1)}%`}><Zeichnung m={`e-${key}`} k={`ek-${key}`} f={`ef-${key}`} w={e.w} h={e.hh} /></div>
+      </div>
+      <h3>{e.titel}</h3>
+      <p>{mm(e.b)} × {mm(e.t)} × {mm(e.h)} mm · {e.platten} Platten · {kg(e.kg)} kg</p>
+      <p>{dekor ? <><i class="punkt" style={`--c:${c}`}></i>Front in {dekor}</> : notiz[key]}</p>
+    </li>
+  ))}
+  <li class="frei">
+    <div class="bild"><p>Dein Möbel ist nicht dabei? Beim N° ONE zeichnen wir es.</p></div>
+    <p><a class="textlink" href="/kontakt/?thema=N%C2%B0%20ONE">Erzähl uns davon</a></p>
+  </li>
+</ul>
+
+<style>
+  .einzeln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
+  .bild { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: #f6f4ee; margin-bottom: 14px; overflow: hidden; }
+  .frei .bild { background: none; outline: 1px dashed var(--line); outline-offset: -1px; padding: 12%; }
+  .frei .bild p { font-size: 15px; color: var(--ink); text-align: center; max-width: 18ch; }
+  h3 { font-size: 14px; margin: 0 0 2px; }
+  p { font-size: 13px; color: var(--soft); margin: 0; font-variant-numeric: tabular-nums; }
+  .punkt { display: inline-block; width: 9px; height: 9px; background: var(--c); margin-right: 7px; outline: 1px solid rgba(0,0,0,.12); }
+  @media (max-width: 960px) { .einzeln { grid-template-columns: 1fr 1fr; gap: 36px 16px; } }
+</style>
