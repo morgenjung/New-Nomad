@@ -29,3 +29,9 @@ Y Beifahrerseite, Z oben). Reihenfolge der Ebenen von hinten nach vorn: technik,
 sitzbank, technik_bfs.
 
 Die Farbwerte der Dekore sind die RAL-Näherungen aus `nn_kern/farben.py`, keine gemessenen Muster.
+
+## Grundriss von oben
+
+Die Draufsicht des Fahrzeugs ist Levents eigene Zeichnung (`src/assets/entwurf/sprinter-draufsicht-1zu30.svg`, 13.12.2026).
+`grundriss.py` rechnet die Lage der Möbel und den Bodenumriss in die Einheiten dieser Zeichnung um und schreibt
+`src/data/interior-grundriss.json`. Gezeichnet wird in `src/components/Grundriss.astro`.

@@ -1,0 +1,89 @@
+---
+// Grundriss von oben: Levents eigene Draufsicht des Sprinters (1:30 angelegt) mit den Möbeln aus dem Projekt.
+// Lagen und Maße: src/data/interior-grundriss.json (tools/interior-zeichnung/grundriss.py).
+import roh from '../assets/entwurf/sprinter-draufsicht-1zu30.svg?raw';
+import plan from '../data/interior-grundriss.json';
+
+// Nur die Zeichnung selbst übernehmen, Farben und Strichstärken setzt diese Komponente.
+const wagen = roh.slice(roh.indexOf('</defs>') + 7, roh.lastIndexOf('</svg>'));
+const { laderaum: l, stuecke, mm } = plan;
+const unten = stuecke.filter((s) => !s.oben);
+const oben = stuecke.filter((s) => s.oben);
+// Hängende Möbel werden gestrichelt in das Möbel darunter gezeichnet und teilen sich dessen Nummer.
+const meter = 1000 / mm;
+const zahl = (n: number) => n.toLocaleString('de-DE');
+---
+<div class="gr">
+  <div class="gr-blatt">
+    <svg viewBox="0 0 84 31" role="img" aria-label={`Grundriss von oben: ${stuecke.map((s) => s.titel).join(', ')} im Sprinter`}>
+      <g class="gr-wagen" set:html={wagen} />
+      <polygon class="gr-boden" points={plan.boden} />
+      {unten.map((s) => {
+        const drueber = oben.filter((o) => o.x < s.x + s.w - 0.1 && o.x + o.w > s.x + 0.1 && o.y < s.y + s.hh - 0.1 && o.y + o.hh > s.y + 0.1);
+        return (
+          <g class="gr-st">
+            <rect x={s.x} y={s.y} width={s.w} height={s.hh} />
+            {drueber.map((o) => <rect class="gr-oben" x={o.x} y={o.y} width={o.w} height={o.hh} />)}
+            <text x={s.x + s.w / 2} y={s.y + s.hh / 2}>{[s, ...drueber].map((x) => x.nr).join(' + ')}</text>
+          </g>
+        );
+      })}
+      <g class="gr-mass">
+        <line x1={l.x0} y1="27.6" x2={l.x1} y2="27.6" />
+        <line x1={l.x0} y1="27.1" x2={l.x0} y2="28.1" />
+        <line x1={l.x1} y1="27.1" x2={l.x1} y2="28.1" />
+        <text x={(l.x0 + l.x1) / 2} y="29.4">Laderaum {zahl(l.laenge)} mm</text>
+        <line x1="60" y1="27.6" x2={60 + meter} y2="27.6" />
+        <line x1="60" y1="27.1" x2="60" y2="28.1" />
+        <line x1={60 + meter} y1="27.1" x2={60 + meter} y2="28.1" />
+        <text x={60 + meter / 2} y="29.4">1 m</text>
+      </g>
+    </svg>
+  </div>
+  <ol class="gr-liste">
+    {stuecke.map((s) => (
+      <li>
+        <span class="gr-nr">{s.nr}</span>
+        <span class="gr-name">{s.titel}{s.oben && <em> (hängt darüber)</em>}</span>
+        <span class="gr-m">{zahl(s.b)} × {zahl(s.t)} × {zahl(s.h)} mm</span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .gr-blatt { max-width: 1180px; margin: 0 auto; overflow: hidden; }
+  .gr svg { display: block; width: 100%; height: auto; }
+
+  /* Levents Zeichnung: Haarlinien, zurückhaltende Flächen */
+  .gr-wagen :global(*) { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .gr-wagen :global(.st0) { fill: none; stroke: #8f8d87; stroke-width: 1px; }
+  .gr-wagen :global(.st2) { fill: none; stroke: #cfcdc7; stroke-width: 1px; }
+  .gr-wagen :global(.st5) { fill: #fff; stroke: #1c1c1b; stroke-width: 1px; }
+  .gr-wagen :global(.st1) { fill: #e4e2dc; stroke: #8f8d87; stroke-width: 1px; }
+  .gr-wagen :global(.st4) { fill: #b4b2ac; stroke: none; }
+  .gr-wagen :global(.st6) { fill: #8f8d87; stroke: none; }
+  .gr-wagen :global(.st3) { fill: #c9c7c1; stroke: none; }
+
+  .gr-boden { fill: #f6f4ee; stroke: #1c1c1b; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .gr-st rect { fill: #fff; stroke: #1c1c1b; stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+  .gr-st rect.gr-oben { fill: none; stroke-dasharray: 5 4; stroke-width: 1px; }
+  .gr-st text { font: 400 1px/1 var(--font-body); text-anchor: middle; dominant-baseline: central; fill: #1c1c1b; }
+  .gr-mass line { stroke: #6d6b66; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .gr-mass text { font: 400 0.85px/1 var(--font-body); text-anchor: middle; fill: #6d6b66; }
+
+  .gr-liste { list-style: none; max-width: 1180px; margin: 28px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; font-size: 13px; }
+  .gr-liste li { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); align-content: start; }
+  .gr-nr { grid-row: span 2; }
+  .gr-name { font-size: 14px; }
+  .gr-name em { font-style: normal; color: var(--soft); }
+  .gr-m { color: var(--soft); }
+
+  /* Am Handy nur den Laderaum zeigen, sonst werden die Nummern zu klein */
+  @media (max-width: 720px) {
+    .gr-liste { grid-template-columns: 1fr; }
+    .gr svg { width: 178%; margin-left: -17%; }
+    .gr-st text { font-size: 1.5px; }
+    .gr-mass text { font-size: 1.3px; }
+  }
+</style>

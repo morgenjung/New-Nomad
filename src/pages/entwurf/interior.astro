@@ -9,6 +9,7 @@ import RaumSchritte from '../../components/RaumSchritte.astro';
 import RaumPlaner from '../../components/RaumPlaner.astro';
 import MoebelEinzeln from '../../components/MoebelEinzeln.astro';
 import MoebelExplo from '../../components/MoebelExplo.astro';
+import Grundriss from '../../components/Grundriss.astro';
 
 const tel = `tel:${business.phone.replace(/\s/g, '')}`;
 
@@ -59,6 +60,12 @@ const oberflaechen = [
     <section class="intro">
       <p class="lede">Einen Sprinter ausbauen kann jeder. Den Unterschied macht, was du jeden Tag anfasst: die Front, die leise schließt, die Platte, auf der morgens der Kaffee steht, das Licht am Abend.</p>
       <p>Beim N° ONE zeichnen wir jedes Möbel für dein Fahrzeug und bauen es in unserer Werkstatt in Braunschweig. Du wählst Grundriss, Fronten, Platten und Griffe. Wir sorgen dafür, dass alles zusammenpasst und auf der Piste hält.</p>
+    </section>
+
+    <section class="block">
+      <h2>Von oben</h2>
+      <p class="sub">Derselbe Innenraum als Grundriss. Hier siehst du, wie viel Platz jedes Möbel am Boden braucht und wie breit der Gang bleibt.</p>
+      <Grundriss />
     </section>
 
     <section class="block tinted">
